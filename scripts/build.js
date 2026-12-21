@@ -126,6 +126,7 @@ function appPage(lang, level) {
     <div class="backdrop" aria-hidden="true"></div>
     <header class="topbar">
       <button type="button" class="btn" id="theme-btn" aria-haspopup="true" aria-expanded="false">🎨 <span>${esc(t.ui.theme)}</span></button>
+      <button type="button" class="btn icon" id="sound-btn" aria-pressed="false" aria-label="${esc(t.eggs.mute)}">🔊</button>
       <button type="button" class="btn" id="install-btn" hidden>⬇️ <span>${esc(t.ui.install)}</span></button>
       <span class="offline-pill" id="offline-pill" role="status" hidden>📴 ${esc(t.ui.offline)}</span>
       <details class="lang">
@@ -184,7 +185,7 @@ function appPage(lang, level) {
     <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>
     <div class="update-banner" id="update-banner" role="status" hidden><span>✨ ${esc(t.ui.updateAvailable)}</span><button type="button" class="btn small" id="update-btn">${esc(t.ui.update)}</button></div>
     <div class="ios-hint" id="ios-hint" role="note" hidden><span>📲 ${esc(t.ui.iosHint)}</span><button type="button" class="btn small" id="ios-hint-close" aria-label="${esc(t.ui.close)}">×</button></div>
-    <script>window.__APP__=${jsonForScript({ lang, level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, site: SITE })}</script>
+    <script>window.__APP__=${jsonForScript({ lang, level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, eggs: t.eggs, site: SITE })}</script>
   </body>
 </html>
 `;
@@ -281,12 +282,17 @@ await emitAsset("fonts.css", fontsCss((pkg, w) => fontUrls[`${pkg}-${w}`]));
 await emitAsset("shared.js", await readFile(join(ROOT, "src/shared.js")));
 for (const [name, data] of Object.entries(appIcons())) await emitAsset(`icons/${name}`, data);
 for (const level of SHORTCUT_LEVELS) await emitAsset(`icons/shortcut-${level}.png`, shortcutIcon(level));
-for (const name of await readdir(join(ROOT, "src/assets"))) {
+// app.js last: it imports eggs.js (and shared.js) by their hashed names.
+const assetNames = (await readdir(join(ROOT, "src/assets"))).sort((a, b) => (a === "app.js") - (b === "app.js"));
+for (const name of assetNames) {
   let data = await readFile(join(ROOT, "src/assets", name));
   if (name === "app.js") {
-    const src = data.toString();
-    if (!src.includes('from "./shared.js"')) throw new Error('app.js must import "./shared.js"');
-    data = src.replace('from "./shared.js"', `from "${asset("shared.js")}"`);
+    let src = data.toString();
+    for (const dep of ["shared.js", "eggs.js"]) {
+      if (!src.includes(`from "./${dep}"`)) throw new Error(`app.js must import "./${dep}"`);
+      src = src.replace(`from "./${dep}"`, `from "${asset(dep)}"`);
+    }
+    data = src;
   }
   await emitAsset(name, data);
 }

@@ -60,5 +60,31 @@
   ],
   "footer": "Fait partie du web inutile. Pas de compte, pas de cookies, rien d'enregistré à part vos choix dans ce navigateur.",
   "disclaimer": "Projet de fan sans aucun lien avec les entreprises ou marques citées. Tous les noms, marques et images appartiennent à leurs propriétaires respectifs.",
-  "chooseLanguage": "Choisissez votre langue"
+  "chooseLanguage": "Choisissez votre langue",
+  "eggs": {
+    "overcharge": "⚠️ Surcharge sociale. Déconseillé.",
+    "charging": "🔌 Chargement… charge émotionnelle insuffisante.",
+    "panic": "C'était beaucoup trop rapide. Qui a fait ça ?",
+    "xpTitle": "Batterie sociale faible",
+    "xpText": "Votre batterie sociale est extrêmement faible. Enregistrez vos conversations et filez à l'anglaise.",
+    "sudo": "Permission denied : vous n'êtes pas l'administrateur de cette personne.",
+    "over9000": "PLUS DE 8000 !",
+    "wild": "Un INTROVERTI sauvage apparaît !",
+    "change": "MONNAIE : 0 de patience",
+    "airplaneTitle": "Mode Avion",
+    "airplane": "Indisponible sur toutes les fréquences.",
+    "airplaneHint": "Touchez ✈️ pour revenir.",
+    "devToast": "Vous êtes maintenant développeur ! 🛠️",
+    "devTitle": "Mode développeur",
+    "dev": [
+      "Interactions sociales aujourd'hui : {n}. Recommandé : 0.",
+      "Excuses toutes prêtes en stock : {e}.",
+      "Chances qu'un « on se fait un truc » devienne un plan : {p} %.",
+      "Temps moyen avant de vouloir partir : {m} min."
+    ],
+    "introvertDay": "Joyeuse Journée mondiale des introvertis ! 🎉 Fêtez-la en silence.",
+    "lateNight": "100 % à {time} ? Va dormir.",
+    "mute": "Couper les effets",
+    "unmute": "Activer les effets sonores"
+  }
 }
