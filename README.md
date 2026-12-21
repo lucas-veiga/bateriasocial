@@ -6,7 +6,7 @@ A useless-web style site: a social battery meter you set, flip your phone around
 
 - **Static** pages per language and level: `/{lang}/` and `/{lang}/{level}/` (levels 100, 75, 50, 25, 5, 0).
 - **Share images** (1200×630 PNG) are pre-rendered for each language × theme × level: `/og/{lang}/{theme}/{level}.png`.
-- **Shared links** look like `/{lang}/{level}/?s=1&t={theme}&m={message}`. Link-preview crawlers don't run JavaScript, so a Pages Function (`functions/_middleware.js`, routed only for `/{lang}/*`) rewrites `og:image` to the theme's image and puts the message in front of the description.
+- **Shared links** look like `/{lang}/{level}/?s=1&t={theme}&m={message}`. Link-preview crawlers don't run JavaScript, so a small Cloudflare Worker (`src/worker/index.js`, run only for `/{lang}/*` — see `run_worker_first` in `wrangler.jsonc`) rewrites `og:image` to the theme's image and puts the message in front of the description. Everything else is static assets.
 - **i18n / SEO**: each language has its own URLs with `hreflang` alternates, `x-default`, a canonical URL, and a sitemap with alternates. `/` sends visitors to their browser's language.
 - **Themes** are tributes and parodies: some are named after the franchise or brand they nod to, but every look is drawn in CSS — no official logos or images. Add one in `src/shared.js` (`THEMES`) and style it in `src/assets/app.css` under `html[data-theme="…"]`.
 
@@ -15,13 +15,14 @@ A useless-web style site: a social battery meter you set, flip your phone around
 ```sh
 npm install
 npm run build    # → dist/ (SITE_URL=… sets the absolute URLs; SKIP_OG=1 skips images)
-npm run serve    # wrangler pages dev on :8788, Function included
+npm run serve    # wrangler dev on :8788 (Worker + static assets)
+npm run check    # checks dist/: asset references, hashes, preview versions, Worker routes
 npm run dev      # build + serve
 ```
 
 Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Code under the [MIT license](LICENSE).
 
-Deploy: `npx wrangler pages deploy dist --project-name bateriasocial` (the `functions/` folder is picked up automatically).
+Deploy: Cloudflare Workers Builds is connected to this repo — every merge to `main` runs `npm run build` and `npx wrangler deploy`. Pull requests from forks are never built or deployed.
 
 ## Layout
 
@@ -29,9 +30,11 @@ Deploy: `npx wrangler pages deploy dist --project-name bateriasocial` (the `func
 src/shared.js        levels, languages, themes (used by the build, the browser and the Function)
 src/i18n/*.json      translations
 src/assets/          app.js, app.css, favicon
-scripts/build.js     pages, sitemap, robots, _routes.json, _headers, 404
+scripts/build.js     pages, sitemap, robots, _headers, 404
+scripts/check.js     sanity checks on dist/ (run in CI)
 scripts/og.js        share images (satori + resvg)
-functions/           Pages Function for shared links
+src/worker/index.js  Worker that rewrites the preview of shared links
+wrangler.jsonc       Worker + static assets config
 ```
 
 ## Disclaimer

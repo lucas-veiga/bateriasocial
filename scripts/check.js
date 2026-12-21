@@ -35,6 +35,12 @@ for await (const file of walk(DIST)) {
 }
 if (pages === 0) errors.push("no pages found — did the build run?");
 
+// The Worker must run for every language page, or shared links lose their preview.
+const { LANGS } = await import("../src/shared.js");
+const wrangler = JSON.parse((await readFile(join(import.meta.dirname, "..", "wrangler.jsonc"), "utf8")).replace(/^\s*\/\/.*$/gm, ""));
+const routed = wrangler.assets?.run_worker_first ?? [];
+for (const l of LANGS) if (!routed.includes(`/${l}/*`)) errors.push(`wrangler.jsonc: run_worker_first is missing "/${l}/*"`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

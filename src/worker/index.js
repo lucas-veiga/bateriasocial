@@ -1,8 +1,10 @@
-// Cloudflare Pages Function, routed only for /{lang}/* (see dist/_routes.json).
+// Cloudflare Worker in front of the static site (dist/). It only runs for the
+// language pages (run_worker_first in wrangler.jsonc); everything else is served
+// straight from the static assets.
 // Shared links carry the theme (?t=) and an optional message (?m=). Link-preview
 // crawlers don't run JavaScript, so the preview tags are rewritten here: the
 // image follows the theme and the description leads with the message.
-import { DEFAULT_LEVEL, LANGS, LEVELS, THEMES } from "../src/shared.js";
+import { DEFAULT_LEVEL, LANGS, LEVELS, THEMES } from "../shared.js";
 
 const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:(\\d+)/?)?$`);
 
@@ -11,7 +13,11 @@ const prefixContent = (prefix) => ({
   element: (el) => el.setAttribute("content", `${prefix} ${el.getAttribute("content") ?? ""}`.trim()),
 });
 
-export async function onRequest({ request, next }) {
+export default {
+  fetch: (request, env) => handle(request, () => env.ASSETS.fetch(request)),
+};
+
+async function handle(request, next) {
   const url = new URL(request.url);
   const match = url.pathname.match(PATH);
   const theme = url.searchParams.get("t");
