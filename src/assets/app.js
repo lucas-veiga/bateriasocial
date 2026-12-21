@@ -1,4 +1,4 @@
-import { DEFAULT_THEME, LEVELS, THEMES, THEME_IDS, tier } from "./shared.js";
+import { DEFAULT_THEME, LEVELS, SOS, THEMES, THEME_IDS, TIER_COLORS, tier } from "./shared.js";
 import { initEggs, isIntrovertDay } from "./eggs.js";
 
 const app = window.__APP__;
@@ -239,8 +239,9 @@ $("ios-hint-close").addEventListener("click", (e) => {
 });
 
 eggs = initEggs({
-  app, root, $, store, toast, THEMES, LEVELS,
+  app, root, $, store, toast, THEMES, LEVELS, SOS,
   getLevel: () => level, getTheme: () => theme, setLevel, rerender: () => render(),
+  tierColor: (l) => TIER_COLORS[tier(l)],
 });
 render();
 

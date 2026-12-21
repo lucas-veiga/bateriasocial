@@ -4,7 +4,18 @@
 // Shared links carry the theme (?t=) and an optional message (?m=). Link-preview
 // crawlers don't run JavaScript, so the preview tags are rewritten here: the
 // image follows the theme and the description leads with the message.
-import { DEFAULT_LEVEL, LANGS, LEVELS, THEMES } from "../shared.js";
+import { DEFAULT_LEVEL, LANGS, LEVELS, SOS, THEMES } from "../shared.js";
+import pt from "../i18n/pt.json" with { type: "json" };
+import en from "../i18n/en.json" with { type: "json" };
+import es from "../i18n/es.json" with { type: "json" };
+import fr from "../i18n/fr.json" with { type: "json" };
+import de from "../i18n/de.json" with { type: "json" };
+import it from "../i18n/it.json" with { type: "json" };
+
+const I18N = { pt, en, es, fr, de, it };
+
+// The preview text for a shared message: an SOS gets the joke.
+export const sharedDescription = (msg, lang) => (SOS.test(msg) ? `“${msg}” — ${I18N[lang].eggs.sos}` : `“${msg}” —`);
 
 const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:(\\d+)/?)?$`);
 
@@ -53,10 +64,14 @@ async function handle(request, next) {
       element: (el) => el.setAttribute("content", (el.getAttribute("content") ?? "").replace(/\/og\/([a-z]{2})\/[a-z0-9]+\//, `/og/$1/${theme}/`)),
     });
   }
-  if (msg) {
+  if (msg && SOS.test(msg)) {
     rw = rw
-      .on('meta[property="og:description"]', prefixContent(`“${msg}” —`))
-      .on('meta[name="description"]', prefixContent(`“${msg}” —`));
+      .on('meta[property="og:description"]', setContent(sharedDescription(msg, lang)))
+      .on('meta[name="description"]', setContent(sharedDescription(msg, lang)));
+  } else if (msg) {
+    rw = rw
+      .on('meta[property="og:description"]', prefixContent(sharedDescription(msg, lang)))
+      .on('meta[name="description"]', prefixContent(sharedDescription(msg, lang)));
   }
   const out = rw.transform(res);
   const headers = new Headers(out.headers);

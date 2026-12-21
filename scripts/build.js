@@ -305,7 +305,8 @@ for (const lang of LANGS) {
 }
 await out("404.html", `<!DOCTYPE html>
 <html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 — 0%</title><link rel="stylesheet" href="${asset("fonts.css")}"><link rel="stylesheet" href="${asset("app.css")}"></head>
-<body><main class="stage"><section class="card"><p class="card-title">user@social:~$ cd ???: page not found</p><p class="readout">404</p><p class="phrase">${LANGS.map((l) => `<a href="/${l}/" lang="${l}" style="color:inherit;margin:0 .4em">${esc(i18n[l].siteName)}</a>`).join(" ")}</p></section></main></body></html>
+<body><main class="stage"><section class="card"><p class="card-title">user@social:~$ cd ???: page not found</p><p class="readout">404</p><p class="phrase">${LANGS.map((l) => `<a href="/${l}/" lang="${l}" style="color:inherit;margin:0 .4em">${esc(i18n[l].siteName)}</a>`).join(" ")}</p></section></main>
+<script>(function(){var T=${jsonForScript(Object.fromEntries(LANGS.map((l) => [l, i18n[l].eggs.tooMuch])))};var s=location.pathname.split("/"),l=s[1],n=Number(s[2]);if(!T[l]||!(n>100)||s.length>4||(s.length===4&&s[3]))return;document.documentElement.lang=l;document.title=n+"%";document.querySelector(".readout").textContent=n+"%";var p=document.createElement("p");p.className="phrase";p.textContent=T[l].replace("{n}",n);document.querySelector(".readout").after(p)})()</script></body></html>
 `);
 await out("sitemap.xml", sitemap());
 await out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -85,6 +85,32 @@
     "introvertDay": "Happy World Introvert Day! 🎉 Celebrate quietly.",
     "lateNight": "100% at {time}? Go to sleep.",
     "mute": "Mute effects",
-    "unmute": "Turn sound effects on"
+    "unmute": "Turn sound effects on",
+    "saver": "🪫 Social battery saver on.",
+    "pop": "💥 Pop! The battery burst. We swapped in a new one.",
+    "friday": "100% on a Friday night? Who are you?",
+    "monday": "Normal. It's Monday.",
+    "away": "You were away for {t}. Recharged?",
+    "birthday": {
+      "one": "🎂 Social Battery turns {n} today! Celebrate without a party.",
+      "other": "🎂 Social Battery turns {n} today! Celebrate without a party."
+    },
+    "signature": "— sent from my social battery",
+    "sneakOut": "👋 Slipped out",
+    "console": "Curious, huh? 🔋 The code is open and welcomes new themes: {repo}",
+    "farm0": "You passed out. You woke up at home and lost 10% of your social money.",
+    "orkut100": "💬 Someone wrote you a testimonial: “very sociable person ❤️”",
+    "orkut0": "You have 0 fans.",
+    "news0": "BREAKING: person cancels all plans",
+    "leafletBtn": "📄 Leaflet",
+    "leafletTitle": "Patient leaflet",
+    "leaflet": [
+      "Indications: long days, big groups, “just a minute”.",
+      "Contraindications: surprise parties, unannounced video calls, 5-minute voice messages.",
+      "Dosage: 1 outing per week, at least 7 days apart.",
+      "Side effects: sudden urge to leave."
+    ],
+    "sos": "🆘 Social SOS received. Send silence, a snack and no questions.",
+    "tooMuch": "{n}% doesn't exist. Nobody has that much energy."
   }
 }

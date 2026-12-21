@@ -85,6 +85,32 @@
     "introvertDay": "Joyeuse Journée mondiale des introvertis ! 🎉 Fêtez-la en silence.",
     "lateNight": "100 % à {time} ? Va dormir.",
     "mute": "Couper les effets",
-    "unmute": "Activer les effets sonores"
+    "unmute": "Activer les effets sonores",
+    "saver": "🪫 Mode économie de batterie sociale activé.",
+    "pop": "💥 Pop ! La batterie a éclaté. On l'a remplacée.",
+    "friday": "100 % un vendredi soir ? Qui es-tu ?",
+    "monday": "Normal. On est lundi.",
+    "away": "{t} d'absence. Recharge terminée ?",
+    "birthday": {
+      "one": "🎂 Batterie Sociale a {n} an aujourd'hui ! À fêter sans fête.",
+      "other": "🎂 Batterie Sociale a {n} ans aujourd'hui ! À fêter sans fête."
+    },
+    "signature": "— envoyé depuis ma batterie sociale",
+    "sneakOut": "👋 Filé à l'anglaise",
+    "console": "Curieux ? 🔋 Le code est ouvert et accueille de nouveaux thèmes : {repo}",
+    "farm0": "Évanouissement. Réveil à la maison, et 10 % de ton argent social en moins.",
+    "orkut100": "💬 Quelqu'un t'a écrit un témoignage : « personne très sociable ❤️ »",
+    "orkut0": "Tu as 0 fan.",
+    "news0": "URGENT : une personne annule tous ses rendez-vous",
+    "leafletBtn": "📄 Notice",
+    "leafletTitle": "Notice",
+    "leaflet": [
+      "Indications : longues journées, grands groupes, « juste une minute ».",
+      "Contre-indications : fêtes surprises, appels vidéo imprévus, vocaux de 5 minutes.",
+      "Posologie : 1 sortie par semaine, à 7 jours d'intervalle minimum.",
+      "Effets indésirables : envie soudaine de partir."
+    ],
+    "sos": "🆘 Appel au secours social reçu. Envoyez du silence, un goûter et aucune question.",
+    "tooMuch": "{n} % n'existe pas. Personne n'a autant d'énergie."
   }
 }

@@ -21,3 +21,10 @@ test("branch previews, the real domain and local dev are served as is", async ()
     assert.equal(await res.text(), "asset", url);
   }
 });
+
+test("a shared SOS gets the joke in the preview; other messages are kept", async () => {
+  const { sharedDescription } = await import("../src/worker/index.js");
+  assert.match(sharedDescription("socorro!", "pt"), /^“socorro!” — 🆘 Pedido de socorro social recebido/);
+  assert.match(sharedDescription("HELP", "en"), /Social SOS received/);
+  assert.equal(sharedDescription("até as 22h", "pt"), "“até as 22h” —");
+});

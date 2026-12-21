@@ -128,3 +128,121 @@ test("nothing happens while the meter is being shown", async ({ page }) => {
   await expect(html(page)).not.toHaveClass(/egg-airplane/);
   await expect(page.locator("#sound-btn")).toBeHidden();
 });
+
+// ---------- second batch ----------
+const hide = (page, hidden) => page.evaluate((h) => {
+  Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (h ? "hidden" : "visible") });
+  document.dispatchEvent(new Event("visibilitychange"));
+}, hidden);
+
+test("2 minutes idle at 5% turns on battery saver", async ({ page }) => {
+  await page.clock.install({ time: new Date("2027-03-10T15:00:00Z") });
+  await open(page, "/pt/5/");
+  await page.clock.runFor(121000);
+  await expect(html(page)).toHaveClass(/egg-saver/);
+  await expect(page.locator("#toast")).toHaveText(/Modo economia/);
+  await page.mouse.click(5, 300);
+  await expect(html(page)).not.toHaveClass(/egg-saver/);
+});
+
+test("20 fast taps burst the battery", async ({ page }) => {
+  await open(page, "/pt/50/");
+  const box = await page.locator(".battery").boundingBox();
+  for (let i = 0; i < 20; i++) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.locator("#toast")).toHaveText(/A bateria estourou/);
+});
+
+test("Friday night at 100% and Monday morning at 0% have their own lines", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-03-12T20:00:00Z")); // Friday
+  await open(page, "/pt/100/");
+  await expect(page.locator("#phrase")).toHaveText("100% numa sexta à noite? Quem é você?");
+  await page.clock.setFixedTime(new Date("2027-03-15T09:00:00Z")); // Monday
+  await open(page, "/pt/0/");
+  await expect(page.locator("#phrase")).toHaveText("Normal. É segunda-feira.");
+});
+
+test("leaving the tab at 0% sneaks out; coming back hours later asks if you recharged", async ({ page }) => {
+  await page.clock.install({ time: new Date("2027-03-10T15:00:00Z") });
+  await open(page, "/pt/0/");
+  const title = await page.title();
+  await hide(page, true);
+  await expect(page).toHaveTitle("👋 Saí de fininho");
+  await page.clock.fastForward("03:00:00");
+  await hide(page, false);
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator("#toast")).toHaveText("Você ficou fora por 3 horas. Recarregou?");
+});
+
+test("on the site's birthday there is a banner", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2028-12-21T12:00:00Z"));
+  await open(page, "/pt/");
+  await expect(page.locator(".egg-banner")).toHaveText(/faz 2 anos/);
+});
+
+test("copying the phrase signs it", async ({ page }) => {
+  await open(page, "/pt/50/");
+  const copied = await page.evaluate(() => {
+    getSelection().selectAllChildren(document.getElementById("phrase"));
+    const ev = new ClipboardEvent("copy", { clipboardData: new DataTransfer(), cancelable: true, bubbles: true });
+    document.getElementById("phrase").dispatchEvent(ev);
+    return ev.clipboardData.getData("text/plain");
+  });
+  expect(copied).toBe("Só com gente que eu já conheço.\n— enviado da minha bateria social");
+});
+
+test("the favicon shows the level, and the console greets the curious", async ({ page }) => {
+  const logs = [];
+  page.on("console", (m) => logs.push(m.text()));
+  await open(page, "/pt/25/");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /^data:image\/svg\+xml,.*f28a30/);
+  expect(logs.join("\n")).toContain("github.com/lucas-veiga/bateriasocial");
+});
+
+test("themed lines at 0% and 100%: Stardew, Orkut, newspaper", async ({ page }) => {
+  await open(page, "/pt/0/?t=farm");
+  await expect(page.locator("#phrase")).toHaveText(/Você desmaiou/);
+  await open(page, "/pt/0/?t=newspaper");
+  await expect(page.locator("#phrase")).toHaveText("URGENTE: pessoa cancela todos os compromissos");
+  await open(page, "/pt/0/?t=social2005");
+  await expect(page.locator(".egg-line")).toHaveText("Você tem 0 fãs.");
+  await open(page, "/pt/100/?t=social2005");
+  await expect(page.locator(".egg-line")).toHaveText(/depoimento/);
+});
+
+test("the pill box has a leaflet", async ({ page }) => {
+  await open(page, "/pt/50/?t=medicine");
+  await page.locator(".egg-leaflet-btn").click();
+  await expect(page.locator("#egg-leaflet li")).toHaveCount(4);
+  await expect(page.locator("#egg-leaflet")).toContainText("Contraindicações");
+  await open(page, "/pt/50/?t=classic");
+  await expect(page.locator(".egg-leaflet-btn")).toBeHidden();
+});
+
+test("aquarium: a tapped fish flees; at 0% the fish are gone", async ({ page }) => {
+  await open(page, "/pt/50/?t=aquarium");
+  await page.locator(".egg-fish.a").evaluate((f) => f.click());
+  await expect(page.locator(".egg-fish.a")).toHaveClass(/flee/);
+  await open(page, "/pt/0/?t=aquarium");
+  await expect(page.locator(".egg-fish.a")).toBeHidden();
+});
+
+test("Harry Potter: lumos lights up, nox puts it out", async ({ page }) => {
+  await open(page, "/pt/50/?t=wizard");
+  await page.keyboard.type("lumos");
+  await expect(html(page)).toHaveClass(/egg-lumos/);
+  await page.keyboard.type("nox");
+  await expect(html(page)).toHaveClass(/egg-nox/);
+  await expect(html(page)).not.toHaveClass(/egg-lumos/);
+});
+
+test("a shared SOS shows the joke", async ({ page }) => {
+  await open(page, "/pt/0/?s=1&t=classic&m=socorro");
+  await expect(page.locator(".egg-sos")).toHaveText(/Pedido de socorro social recebido/);
+});
+
+test("101% does not exist", async ({ page }) => {
+  const res = await page.goto(server.url + "/pt/101/");
+  expect(res.status()).toBe(404);
+  await expect(page.locator(".readout")).toHaveText("101%");
+  await expect(page.locator(".phrase").first()).toHaveText("101% não existe. Ninguém tem tanta energia assim.");
+});
