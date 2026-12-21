@@ -27,7 +27,10 @@
     "mine": "Check mine",
     "less": "Less",
     "more": "More",
-    "meter": "Social battery level"
+    "meter": "Social battery level",
+    "install": "Install",
+    "iosHint": "To install: tap Share, then “Add to Home Screen”.",
+    "close": "Close"
   },
   "about": {
     "h2": "What is a social battery?",

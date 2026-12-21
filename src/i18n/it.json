@@ -27,7 +27,10 @@
     "mine": "Misura la mia",
     "less": "Meno",
     "more": "Più",
-    "meter": "Livello della batteria sociale"
+    "meter": "Livello della batteria sociale",
+    "install": "Installa",
+    "iosHint": "Per installare: tocca Condividi e poi “Aggiungi alla schermata Home”.",
+    "close": "Chiudi"
   },
   "about": {
     "h2": "Cos'è la batteria sociale?",

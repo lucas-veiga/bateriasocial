@@ -27,7 +27,10 @@
     "mine": "Meine messen",
     "less": "Weniger",
     "more": "Mehr",
-    "meter": "Stand der sozialen Batterie"
+    "meter": "Stand der sozialen Batterie",
+    "install": "Installieren",
+    "iosHint": "Zum Installieren: Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
+    "close": "Schließen"
   },
   "about": {
     "h2": "Was ist eine soziale Batterie?",

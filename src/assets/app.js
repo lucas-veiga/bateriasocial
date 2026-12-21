@@ -25,6 +25,7 @@ store.set("lang", lang);
 function render() {
   const th = THEMES[theme];
   root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", th.og.bg);
   root.dataset.level = level;
   root.dataset.tier = tier(level);
   root.style.setProperty("--level", level);
@@ -191,4 +192,39 @@ $("share-btn").addEventListener("click", async () => {
   catch { prompt(ui.share, url); }
 });
 
+// ---------- install as an app ----------
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  $("install-btn").hidden = false;
+});
+$("install-btn").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => {});
+  installPrompt = null;
+  $("install-btn").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("install-btn").hidden = true; });
+
+// iPhone/iPad Safari has no install prompt: from the second visit on, show how
+// to add it to the Home Screen, until dismissed.
+const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const visits = Number(store.get("visits") ?? 0) + 1;
+store.set("visits", visits);
+if (isIos && !standalone && visits >= 2 && !store.get("iosHintClosed")) $("ios-hint").hidden = false;
+$("ios-hint-close").addEventListener("click", (e) => {
+  e.stopPropagation();
+  $("ios-hint").hidden = true;
+  store.set("iosHintClosed", "1");
+});
+
 render();
+
+// App shortcuts open a level straight in show mode (/pt/25/?show=1).
+if (params.has("show")) {
+  history.replaceState(null, "", `/${lang}/${level}/`);
+  enterShow();
+}

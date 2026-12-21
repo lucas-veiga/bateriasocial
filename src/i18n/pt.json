@@ -27,7 +27,10 @@
     "mine": "Medir a minha",
     "less": "Menos",
     "more": "Mais",
-    "meter": "Nível da bateria social"
+    "meter": "Nível da bateria social",
+    "install": "Instalar",
+    "iosHint": "Para instalar: toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
+    "close": "Fechar"
   },
   "about": {
     "h2": "O que é bateria social?",
