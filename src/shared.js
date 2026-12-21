@@ -22,8 +22,9 @@ const word = (theme, lang) => theme.words[lang] ?? theme.words.en;
 // Optional: og.frame (battery outline color),
 // bodyFont (share image text under the header), words (localized
 // strings for header/readout), og.fill (single bar color), og.bgImage, og.titlebar.
-// Every theme is an original parody of a genre or era: no logos, characters or
-// names that belong to someone else.
+// Themes may name the franchise or brand they pay tribute to, but every look is
+// made here in CSS: no official logos, images, sprites or ripped assets. Names and
+// trademarks belong to their owners (see the disclaimer in the README).
 export const THEMES = {
   classic: {
     name: { pt: "Clássico", en: "Classic", es: "Clásico", fr: "Classique", de: "Klassisch", it: "Classico" },
@@ -40,53 +41,55 @@ export const THEMES = {
     header: (t) => t.siteName,
   },
   pocket: {
-    name: { pt: "Batalha de Bolso", en: "Pocket Battle", es: "Batalla de Bolsillo", fr: "Combat de Poche", de: "Taschenkampf", it: "Battaglia Tascabile" },
+    name: { en: "Pokemão" },
     font: "Press Start 2P",
     og: { bg: "#e8f0d8", card: "#f8f8f0", ink: "#303030", border: "#303030", accent: "#303030", radius: 18 },
     readout: (level) => `HP ${level}/100`,
     header: (t, level) => `${t.siteName.toUpperCase()} Lv${level}`,
   },
   desktop: {
-    name: { en: "Desktop 2001" },
+    name: { en: "Windows XP" },
     font: "Nunito",
     og: { bg: "#3a6ea5", card: "#ece9d8", ink: "#000000", border: "#0a246a", accent: "#0a58ca", radius: 10, titlebar: true },
     readout: (level) => `${level}%`,
     header: (t) => `${t.fileName}.exe`,
   },
   power: {
-    name: { pt: "Nível de Poder", en: "Power Level", es: "Nivel de Poder", fr: "Niveau de Puissance", de: "Kampfkraft", it: "Livello di Potenza" },
+    name: { en: "Dragon Ball" },
+    words: { pt: "Nível de Poder", en: "Power Level", es: "Nivel de Poder", fr: "Niveau de Puissance", de: "Kampfkraft", it: "Livello di Potenza" },
     font: "Anton",
     og: { bg: "#06130a", card: "#0b2a12", ink: "#7dff8a", border: "#36ff5a", accent: "#36ff5a", radius: 120 },
     readout: (level, lang) => fmt(lang, POWER[level]),
-    header: (t, level, lang, theme) => theme.name[lang] ?? theme.name.en,
+    header: (t, level, lang, theme) => word(theme, lang),
   },
   ninja: {
-    name: { en: "Ninja" },
+    name: { en: "Naruto" },
     font: "Bangers",
     og: { bg: "#1b1f3a", card: "#2a2f55", ink: "#ffffff", border: "#ff7a1a", accent: "#ff7a1a", radius: 14 },
     readout: (level) => `${level}% CHAKRA`,
     header: (t) => t.siteName,
   },
   magical: {
-    name: { pt: "Garota Mágica", en: "Magical Girl", es: "Chica Mágica", it: "Maghetta" },
+    name: { en: "Sailor Moon" },
     font: "Fredoka",
     og: { bg: "#c9b6ff", card: "#fff0fb", ink: "#6a2c91", border: "#ff7ac8", accent: "#ff4fb4", radius: 60 },
     readout: (level) => `${level}%`,
     header: (t) => t.siteName,
   },
   mecha: {
-    name: { en: "Mecha" },
+    name: { en: "Evangelion" },
     font: "Anton",
     og: { bg: "#120d0d", card: "#1d1414", ink: "#ff8c1a", border: "#ff3b1a", accent: "#ff8c1a", radius: 0 },
     readout: (level) => `SYNC ${level}%`,
     header: (t) => `${t.siteName.toUpperCase()} // STATUS`,
   },
   pirate: {
-    name: { pt: "Procurado", en: "Wanted", es: "Se Busca", fr: "Avis de Recherche", de: "Gesucht", it: "Ricercato" },
+    name: { en: "One Piece" },
+    words: { pt: "Procurado", en: "Wanted", es: "Se Busca", fr: "Avis de Recherche", de: "Gesucht", it: "Ricercato" },
     font: "Pirata One",
     og: { bg: "#3b2414", card: "#e9d3a6", ink: "#3b2414", border: "#3b2414", accent: "#7a1f12", radius: 4 },
     readout: (level, lang) => `$ ${fmt(lang, level * 10_000_000)}`,
-    header: (t, level, lang, theme) => (theme.name[lang] ?? theme.name.en).toUpperCase(),
+    header: (t, level, lang, theme) => word(theme, lang).toUpperCase(),
   },
   terminal: {
     name: { en: "Terminal" },
@@ -128,22 +131,22 @@ export const THEMES = {
     header: (t, level, lang, theme) => word(theme, lang),
   },
   wizard: {
-    name: { pt: "Jornal Bruxo", en: "Wizard Paper", es: "Periódico Mágico", fr: "Gazette Sorcière", de: "Zauberzeitung", it: "Giornale Magico" },
+    name: { pt: "Harry Potter (Profeta Diário)", en: "Harry Potter (Daily Prophet)", es: "Harry Potter (El Profeta)", fr: "Harry Potter (Gazette du sorcier)", de: "Harry Potter (Tagesprophet)", it: "Harry Potter (La Gazzetta del Profeta)" },
     font: "UnifrakturMaguntia", bodyFont: "Libre Baskerville",
-    words: { pt: "A Gazeta Encantada", en: "The Enchanted Gazette", es: "La Gaceta Encantada", fr: "La Gazette Enchantée", de: "Die Verzauberte Zeitung", it: "La Gazzetta Incantata" },
+    words: { pt: "O Profeta Diário", en: "The Daily Prophet", es: "El Profeta", fr: "La Gazette du sorcier", de: "Der Tagesprophet", it: "La Gazzetta del Profeta" },
     og: { bg: "#3b2f22", card: "#e8dcc0", ink: "#2b2118", border: "#2b2118", accent: "#2b2118", radius: 2, fill: "#6b4a2b" },
     readout: (level) => `${level}%`,
     header: (t, level, lang, theme) => word(theme, lang),
   },
   spooky: {
-    name: { pt: "Anos 80 Sinistro", en: "Spooky 80s", es: "Años 80 Siniestros", fr: "Années 80 Sinistres", de: "Gruselige 80er", it: "Anni 80 Sinistri" },
+    name: { en: "Stranger Things" },
     font: "Libre Baskerville",
     og: { bg: "#050505", card: "#0a0a0a", ink: "#ff2a1a", border: "#ff2a1a", accent: "#ff2a1a", radius: 0, fill: "#ff2a1a" },
     readout: (level) => `${level}%`,
     header: (t) => t.siteName.toUpperCase(),
   },
   social2005: {
-    name: { pt: "Rede Social 2005", en: "Social Network 2005", es: "Red Social 2005", fr: "Réseau Social 2005", de: "Soziales Netzwerk 2005", it: "Social Network 2005" },
+    name: { en: "Orkut" },
     font: "Nunito",
     og: { bg: "#d4dded", card: "#ffffff", ink: "#333333", border: "#a5bedb", accent: "#e3007a", radius: 10 },
     readout: (level) => `${level}%`,

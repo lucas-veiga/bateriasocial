@@ -123,6 +123,8 @@ html[data-level="0"] .fill { width: 0; }
 .about h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
 .about p { margin: 0 0 .8rem; }
 .about footer { font-size: .85rem; opacity: .75; }
+.about footer p { margin: 0 0 .4rem; }
+.about .disclaimer { font-size: .78rem; }
 
 .show-hint { display: none; }
 /* Patterned backgrounds: put the text on a card so it stays readable. */
@@ -161,7 +163,7 @@ html.showing .show-hint {
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* =====================================================================
-   THEMES — original parodies of genres and eras. No logos or characters.
+   THEMES — tributes and parodies, drawn in CSS. No official logos or images.
    ===================================================================== */
 
 /* ---------- cherry ---------- */
@@ -176,7 +178,7 @@ html[data-theme="cherry"] .card-title::before { content: "🍒 "; }
 html[data-theme="cherry"] .card-title::after { content: " 🍒"; }
 html[data-theme="cherry"] .fill { background-image: radial-gradient(circle at 12px 50%, #ffffff55 4px, transparent 5px); background-size: 24px 100%; }
 
-/* ---------- pocket battle (handheld RPG battle box) ---------- */
+/* ---------- Pokemão (handheld monster-battle box) ---------- */
 html[data-theme="pocket"] {
   --bg: #e8f0d8; --card: #f8f8f0; --ink: #303030; --border: #303030; --accent: #303030; --radius: 10px; --border-w: 4px;
   --font: "Press Start 2P", monospace; --btn-bg: #f8f8f0; --btn-primary: #303030; --btn-primary-ink: #f8f8f0;
@@ -197,7 +199,7 @@ html[data-theme="pocket"] .btn, html[data-theme="pocket"] .step { font-size: .7r
 html[data-theme="pocket"] .step { font-family: "Press Start 2P", monospace; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* ---------- desktop 2001 (glossy early-2000s window) ---------- */
+/* ---------- Windows XP (glossy early-2000s window) ---------- */
 html[data-theme="desktop"] {
   --bg: #3a6ea5; --card: #ece9d8; --ink: #000; --border: #0a246a; --accent: #0a58ca; --radius: 8px; --border-w: 3px;
   --font: Tahoma, "Trebuchet MS", "Nunito", sans-serif; --btn-bg: #f4f3ee; --btn-primary: #3c9a2e; --btn-primary-ink: #fff;
@@ -223,7 +225,7 @@ html[data-theme="desktop"] .backdrop::after { content: ""; position: absolute; l
 html[data-theme="desktop"] .backdrop::before { content: "▶"; position: absolute; left: 0; bottom: 0; height: 34px; width: 92px; z-index: 1; display: grid; place-items: center; color: #fff; font-weight: 900; background: linear-gradient(180deg, #5ec85e, #2e9a2e 45%, #237c23); border-radius: 0 14px 14px 0; font-style: italic; }
 html[data-theme="desktop"] .stage { padding-bottom: 1rem; } html[data-theme="desktop"] body { padding-bottom: 40px; }
 
-/* ---------- power level (green visor HUD) ---------- */
+/* ---------- Dragon Ball (power-level visor HUD) ---------- */
 html[data-theme="power"] {
   color-scheme: dark;
   --bg: #06130a; --card: #0b2a12cc; --ink: #7dff8a; --border: #36ff5a; --accent: #36ff5a; --radius: 60px; --border-w: 3px;
@@ -241,7 +243,7 @@ html[data-theme="power"][data-level="100"] .readout::after { content: "!!"; }
 html[data-theme="power"][data-level="100"] .readout { animation: shake .25s linear 3; }
 @keyframes shake { 25% { transform: translateX(-4px) rotate(-1deg); } 75% { transform: translateX(4px) rotate(1deg); } }
 
-/* ---------- ninja (metal headband plate) ---------- */
+/* ---------- Naruto (ninja headband plate) ---------- */
 html[data-theme="ninja"] {
   color-scheme: dark;
   --bg: #1b1f3a; --card: #2a2f55; --ink: #fff; --border: #ff7a1a; --accent: #ff7a1a; --radius: 14px;
@@ -260,7 +262,7 @@ html[data-theme="ninja"] .phrase { color: #1b1f3a; }
 html[data-theme="ninja"] .fill { box-shadow: 0 0 14px var(--fill); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- magical girl (sparkles, hearts, transformation) ---------- */
+/* ---------- Sailor Moon (sparkles, hearts, transformation) ---------- */
 html[data-theme="magical"] {
   --bg: #c9b6ff; --card: #fff0fb; --ink: #6a2c91; --border: #ff7ac8; --accent: #ff4fb4; --radius: 48px;
   --font: "Fredoka", "Nunito", sans-serif; --btn-bg: #fff; --btn-primary: #ff4fb4;
@@ -279,7 +281,7 @@ html[data-theme="magical"] .battery { border-radius: 40px; }
 html[data-theme="magical"] .fill { border-radius: 30px; }
 @keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
 
-/* ---------- mecha (giant robot cockpit readout) ---------- */
+/* ---------- Evangelion (cockpit sync readout) ---------- */
 html[data-theme="mecha"] {
   color-scheme: dark;
   --bg: #120d0d; --card: #1d1414; --ink: #ff8c1a; --border: #ff3b1a; --accent: #ff8c1a; --radius: 0px; --border-w: 4px;
@@ -302,7 +304,7 @@ html[data-theme="mecha"] .btn, html[data-theme="mecha"] .step, html[data-theme="
 html[data-theme="mecha"][data-tier="critical"] .card, html[data-theme="mecha"][data-tier="empty"] .card { animation: alarm .8s steps(1) infinite; }
 @keyframes alarm { 50% { border-color: #ffd21a; } }
 
-/* ---------- wanted poster (pirates) ---------- */
+/* ---------- One Piece (wanted poster) ---------- */
 html[data-theme="pirate"] {
   --bg: #3b2414; --card: #e9d3a6; --ink: #3b2414; --border: #3b2414; --accent: #7a1f12; --radius: 3px; --border-w: 4px;
   --font: "Nunito", sans-serif; --title-font: "Pirata One", serif; --readout-font: "Pirata One", serif;
@@ -437,7 +439,7 @@ html[data-theme="newspaper"] .readout { font-size: clamp(3.5rem, 18vw, 7rem); }
 html[data-theme="newspaper"] .phrase { font-weight: 700; max-width: 34ch; border-top: 1px solid #111; padding-top: .5em; }
 html[data-theme="newspaper"] .btn, html[data-theme="newspaper"] .step, html[data-theme="newspaper"] .arrow { border-radius: 0; border-width: 2px; }
 
-/* ---------- enchanted wizard newspaper (the photo moves) ---------- */
+/* ---------- Harry Potter: Daily Prophet (the photo moves) ---------- */
 html[data-theme="wizard"] {
   color-scheme: dark;
   --bg: #2a2018; --card: #e8dcc0; --ink: #2b2118; --border: #2b2118; --accent: #2b2118; --radius: 2px; --border-w: 2px;
@@ -457,7 +459,7 @@ html[data-theme="wizard"] .fill { animation: wiggle 2.2s ease-in-out infinite; t
 html[data-theme="wizard"] .phrase { font-style: italic; font-weight: 400; }
 html[data-theme="wizard"] .about, html[data-theme="wizard"] .msg, html[data-theme="wizard"] .toast { color: #e8dcc0; }
 
-/* ---------- spooky 80s (christmas lights, red glowing serif) ---------- */
+/* ---------- Stranger Things (christmas lights, red glowing serif) ---------- */
 html[data-theme="spooky"] {
   color-scheme: dark;
   --bg: #050505; --card: #0a0a0acc; --ink: #ff2a1a; --border: #ff2a1a; --accent: #ff2a1a; --radius: 0px; --border-w: 2px;
@@ -483,7 +485,7 @@ html[data-theme="spooky"] .cap { border-radius: 0; }
 html[data-theme="spooky"] .readout { text-shadow: 0 0 22px #ff2a1a; font-weight: 700; }
 html[data-theme="spooky"] .btn, html[data-theme="spooky"] .step, html[data-theme="spooky"] .arrow { border-radius: 0; border-width: 2px; }
 
-/* ---------- social network, 2005 edition ---------- */
+/* ---------- Orkut (2005 social network profile) ---------- */
 html[data-theme="social2005"] {
   --bg: #d4dded; --card: #fff; --ink: #333; --border: #a5bedb; --accent: #e3007a; --radius: 8px; --border-w: 1px;
   --font: Verdana, Tahoma, "Nunito", sans-serif; --title-font: Verdana, Tahoma, sans-serif;
