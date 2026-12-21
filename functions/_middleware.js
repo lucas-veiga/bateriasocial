@@ -27,8 +27,10 @@ export async function onRequest({ request, next }) {
 
   let rw = new HTMLRewriter().on('meta[property="og:url"]', setContent(url.href));
   if (THEMES[theme]) {
-    const image = `${url.origin}/og/${lang}/${theme}/${level}.png`;
-    rw = rw.on('meta[property="og:image"]', setContent(image));
+    // Keep the page's image URL (host, level and ?v= version); swap only the theme.
+    rw = rw.on('meta[property="og:image"]', {
+      element: (el) => el.setAttribute("content", (el.getAttribute("content") ?? "").replace(/\/og\/([a-z]{2})\/[a-z0-9]+\//, `/og/$1/${theme}/`)),
+    });
   }
   if (msg) {
     rw = rw
