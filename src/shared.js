@@ -13,11 +13,15 @@ export const tier = (level) =>
 const POWER = { 100: 9001, 75: 5000, 50: 1200, 25: 300, 5: 8, 0: 0 };
 
 const fmt = (lang, n) => new Intl.NumberFormat(lang).format(n);
+const word = (theme, lang) => theme.words[lang] ?? theme.words.en;
 
 // Readouts and headers use only plain glyphs, so the share-image fonts can draw them;
 // decorative symbols live in CSS.
 // Each theme: localized name (falls back to en), font for the share image,
 // palette for the share image, and how the big readout and header look.
+// Optional: og.frame (battery outline color),
+// bodyFont (share image text under the header), words (localized
+// strings for header/readout), og.fill (single bar color), og.bgImage, og.titlebar.
 // Every theme is an original parody of a genre or era: no logos, characters or
 // names that belong to someone else.
 export const THEMES = {
@@ -90,6 +94,91 @@ export const THEMES = {
     og: { bg: "#000000", card: "#030803", ink: "#33ff66", border: "#33ff66", accent: "#33ff66", radius: 6 },
     readout: (level) => `[${"#".repeat(level / 10 | 0).padEnd(10, ".")}] ${level}%`,
     header: () => "user@social:~$ battery --status",
+  },
+  synth: {
+    name: { pt: "Retrô Synth", en: "Retro Synth", es: "Retro Synth", fr: "Rétro Synth", de: "Retro-Synth", it: "Retro Synth" },
+    font: "Audiowide",
+    og: { bg: "#1a0b2e", card: "#2b1055", ink: "#ffe6ff", border: "#ff2fd6", accent: "#29f0ff", radius: 16, fill: "#ff2fd6",
+      bgImage: "linear-gradient(180deg, #1a0b2e 0%, #4a1466 40%, #ff2fd6 75%, #ffb84d 100%)" },
+    readout: (level) => `${level}%`,
+    header: (t) => t.siteName.toUpperCase(),
+  },
+  cyberpunk: {
+    name: { en: "Cyberpunk" },
+    font: "Orbitron",
+    og: { bg: "#0d0d12", card: "#fcee0a", ink: "#0d0d12", border: "#00f0ff", accent: "#ff003c", radius: 0, fill: "#ff003c",
+      bgImage: "repeating-linear-gradient(0deg, #0d0d12 0px, #0d0d12 6px, #00f0ff22 6px, #00f0ff22 7px)" },
+    readout: (level) => `${level}%`,
+    header: (t) => `SYS://${t.fileName.toUpperCase()}`,
+  },
+  rpg: {
+    name: { pt: "Ficha de RPG", en: "RPG Sheet", es: "Hoja de Personaje", fr: "Fiche de Perso", de: "Charakterbogen", it: "Scheda del Personaggio" },
+    font: "Cinzel", bodyFont: "Libre Baskerville",
+    words: { pt: "Carisma", en: "Charisma", es: "Carisma", fr: "Charisme", de: "Charisma", it: "Carisma" },
+    og: { bg: "#5a3a22", card: "#f1e4c8", ink: "#3a2614", border: "#3a2614", accent: "#8b1a1a", radius: 8, fill: "#8b1a1a" },
+    readout: (level) => `${level}/100`,
+    header: (t, level, lang, theme) => `${word(theme, lang)} · ${t.siteName}`,
+  },
+  newspaper: {
+    name: { pt: "Jornal Impresso", en: "Newspaper", es: "Periódico", fr: "Journal", de: "Zeitung", it: "Giornale" },
+    font: "Playfair Display", bodyFont: "Libre Baskerville",
+    words: { pt: "Diário Social", en: "The Social Times", es: "El Diario Social", fr: "Le Quotidien Social", de: "Soziale Rundschau", it: "Il Corriere Sociale" },
+    og: { bg: "#d9d4c7", card: "#f4f1e8", ink: "#111111", border: "#111111", accent: "#111111", radius: 0, fill: "#111111" },
+    readout: (level) => `${level}%`,
+    header: (t, level, lang, theme) => word(theme, lang),
+  },
+  wizard: {
+    name: { pt: "Jornal Bruxo", en: "Wizard Paper", es: "Periódico Mágico", fr: "Gazette Sorcière", de: "Zauberzeitung", it: "Giornale Magico" },
+    font: "UnifrakturMaguntia", bodyFont: "Libre Baskerville",
+    words: { pt: "A Gazeta Encantada", en: "The Enchanted Gazette", es: "La Gaceta Encantada", fr: "La Gazette Enchantée", de: "Die Verzauberte Zeitung", it: "La Gazzetta Incantata" },
+    og: { bg: "#3b2f22", card: "#e8dcc0", ink: "#2b2118", border: "#2b2118", accent: "#2b2118", radius: 2, fill: "#6b4a2b" },
+    readout: (level) => `${level}%`,
+    header: (t, level, lang, theme) => word(theme, lang),
+  },
+  spooky: {
+    name: { pt: "Anos 80 Sinistro", en: "Spooky 80s", es: "Años 80 Siniestros", fr: "Années 80 Sinistres", de: "Gruselige 80er", it: "Anni 80 Sinistri" },
+    font: "Libre Baskerville",
+    og: { bg: "#050505", card: "#0a0a0a", ink: "#ff2a1a", border: "#ff2a1a", accent: "#ff2a1a", radius: 0, fill: "#ff2a1a" },
+    readout: (level) => `${level}%`,
+    header: (t) => t.siteName.toUpperCase(),
+  },
+  social2005: {
+    name: { pt: "Rede Social 2005", en: "Social Network 2005", es: "Red Social 2005", fr: "Réseau Social 2005", de: "Soziales Netzwerk 2005", it: "Social Network 2005" },
+    font: "Nunito",
+    og: { bg: "#d4dded", card: "#ffffff", ink: "#333333", border: "#a5bedb", accent: "#e3007a", radius: 10 },
+    readout: (level) => `${level}%`,
+    header: (t) => t.siteName.toLowerCase(),
+  },
+  cdrom: {
+    name: { en: "CD-ROM 1997" },
+    font: "Comic Neue",
+    words: { pt: "Instalando", en: "Installing", es: "Instalando", fr: "Installation", de: "Installiere", it: "Installazione" },
+    og: { bg: "#008080", card: "#c0c0c0", ink: "#000000", border: "#000000", accent: "#000080", radius: 0, fill: "#000080", titlebar: "95" },
+    readout: (level, lang, theme) => `${word(theme, lang)}... ${level}%`,
+    header: () => "SETUP.EXE",
+  },
+  medicine: {
+    name: { pt: "Caixa de Remédio", en: "Pill Box", es: "Caja de Remedio", fr: "Boîte de Médicaments", de: "Medikamentenschachtel", it: "Scatola di Medicine" },
+    font: "Nunito",
+    og: { bg: "#dfe9ef", card: "#ffffff", ink: "#1b2a4a", border: "#1b2a4a", accent: "#e30613", radius: 6, stripe: true },
+    readout: (level) => `${level} mg`,
+    header: (t) => t.siteName.toUpperCase(),
+  },
+  receipt: {
+    name: { pt: "Nota Fiscal", en: "Receipt", es: "Ticket", fr: "Ticket de Caisse", de: "Kassenbon", it: "Scontrino" },
+    font: "Courier Prime",
+    words: { pt: "CUPOM NÃO FISCAL", en: "NOT A REAL RECEIPT", es: "TICKET NO FISCAL", fr: "TICKET NON FISCAL", de: "KEIN ECHTER BELEG", it: "SCONTRINO NON FISCALE" },
+    og: { bg: "#8a8a8a", card: "#fbfbf7", ink: "#222222", border: "#fbfbf7", frame: "#222222", accent: "#222222", radius: 0, fill: "#222222" },
+    readout: (level) => `TOTAL ${level}%`,
+    header: (t, level, lang, theme) => word(theme, lang),
+  },
+  aquarium: {
+    name: { pt: "Aquário", en: "Aquarium", es: "Acuario", fr: "Aquarium", de: "Aquarium", it: "Acquario" },
+    font: "Fredoka",
+    og: { bg: "#0b5c8a", card: "#d9f4fb", ink: "#063a57", border: "#ffffff", accent: "#ff8c42", radius: 40, fill: "#2aa7e0",
+      bgImage: "linear-gradient(180deg, #3bb6e6 0%, #0b5c8a 60%, #063a57 100%)" },
+    readout: (level) => `${level}%`,
+    header: (t) => t.siteName,
   },
 };
 

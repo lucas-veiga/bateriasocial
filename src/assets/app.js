@@ -30,7 +30,7 @@ function render() {
   root.style.setProperty("--level", level);
 
   $("card-title").textContent = theme === DEFAULT_THEME ? app.h1 : th.header(app, level, lang, th);
-  $("readout").textContent = th.readout(level, lang);
+  $("readout").textContent = th.readout(level, lang, th);
   $("phrase").textContent = app.levels[level];
 
   const meter = $("meter");
@@ -106,23 +106,38 @@ for (const a of document.querySelectorAll(".step")) {
 
 // ---------- themes ----------
 const panel = $("theme-panel");
+const langMenu = document.querySelector(".lang");
+const closeMenus = ({ except } = {}) => {
+  if (except !== panel) { panel.hidden = true; $("theme-btn").setAttribute("aria-expanded", "false"); }
+  if (except !== langMenu) langMenu.open = false;
+};
 $("theme-btn").addEventListener("click", () => {
+  closeMenus({ except: panel });
   panel.hidden = !panel.hidden;
   $("theme-btn").setAttribute("aria-expanded", String(!panel.hidden));
 });
+langMenu.addEventListener("toggle", () => { if (langMenu.open) closeMenus({ except: langMenu }); });
+// Close the menus on a click outside them or on Escape.
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".lang, #theme-panel, #theme-btn")) closeMenus();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
 panel.addEventListener("click", (e) => {
   const b = e.target.closest(".theme-chip");
   if (!b) return;
-  theme = b.dataset.themeId;
-  store.set("theme", theme);
-  render();
+  setTheme(b.dataset.themeId);
 });
+function setTheme(id) {
+  theme = id;
+  store.set("theme", theme);
+  // A shared link pins the sender's theme in ?t=; once you pick your own, drop it.
+  if (sharedVisible) { hideShared(); history.replaceState(null, "", `/${lang}/${level}/`); }
+  render();
+}
 // Shortcut for the curious: T cycles themes.
 document.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() !== "t" || e.target.closest("input")) return;
-  theme = THEME_IDS[(THEME_IDS.indexOf(theme) + 1) % THEME_IDS.length];
-  store.set("theme", theme);
-  render();
+  if (e.key.toLowerCase() !== "t" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input")) return;
+  setTheme(THEME_IDS[(THEME_IDS.indexOf(theme) + 1) % THEME_IDS.length]);
 });
 document.querySelector(".lang nav").addEventListener("click", (e) => {
   const a = e.target.closest("a");
@@ -155,6 +170,7 @@ document.addEventListener("visibilitychange", async () => {
 });
 
 // ---------- share ----------
+$("msg").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("share-btn").click(); } });
 let toastTimer;
 function toast(text) {
   $("toast").textContent = text;

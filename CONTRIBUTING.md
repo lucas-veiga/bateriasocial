@@ -15,7 +15,8 @@ npm run dev        # builds and serves on http://localhost:8788
 
 1. **`src/shared.js`** — add an entry to `THEMES`:
    - `name`: per language (falls back to `en`, so `{ en: "…" }` is enough for a name that doesn't translate);
-   - `font`: one of the fonts loaded in `scripts/og.js` (to add a font, install it from `@fontsource`, load it there and add its `@font-face` in `app.css` and the copy list in `scripts/build.js`);
+   - `font`: a family listed in `scripts/fonts.js` (to add one: `npm i -D @fontsource/<name>` and add a line there — the build serves it to the page and loads it for the share images);
+   - optional: `bodyFont` (share image text under the header), `words` (localized strings for header/readout), `og.fill`, `og.frame`, `og.bgImage`;
    - `og`: colors and radius for the share image;
    - `readout(level, lang)` and `header(t, level, lang, theme)`: the big number and the card title. Use plain characters only (no emoji or symbols): the share images can only draw what the font has. Put decorative symbols in CSS instead.
 2. **`src/assets/app.css`** — add a block under `THEMES`, scoped with `html[data-theme="your-id"]`. Start from the CSS variables (`--bg`, `--card`, `--ink`, `--border`, `--accent`, `--font`, `--c-full` … `--c-empty`) and add decorations after.
