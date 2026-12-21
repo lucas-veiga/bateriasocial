@@ -156,6 +156,7 @@ async function enterShow() {
 }
 function exitShow() {
   root.classList.remove("showing");
+  maybeShowUpdate();
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   wakeLock?.release?.().catch(() => {});
   wakeLock = null;
@@ -227,4 +228,57 @@ render();
 if (params.has("show")) {
   history.replaceState(null, "", `/${lang}/${level}/`);
   enterShow();
+}
+
+// ---------- offline indicator ----------
+const syncOnline = () => { $("offline-pill").hidden = navigator.onLine; };
+window.addEventListener("online", syncOnline);
+window.addEventListener("offline", syncOnline);
+syncOnline();
+
+// ---------- service worker: offline support and updates ----------
+// A new version waits until it's safe to switch: the "Update" button applies it,
+// and so does the app going to the background (outside show mode). The banner is
+// never shown, and nothing reloads, while the meter is being shown to someone.
+let waitingWorker = null;
+let reloading = false;
+
+function maybeShowUpdate() {
+  $("update-banner").hidden = !waitingWorker || root.classList.contains("showing");
+}
+function applyUpdate() {
+  if (!waitingWorker) return;
+  reloading = true;
+  waitingWorker.postMessage({ type: "SKIP_WAITING" });
+}
+function track(reg) {
+  const offer = (worker) => { waitingWorker = worker; maybeShowUpdate(); };
+  if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+  reg.addEventListener("updatefound", () => {
+    const worker = reg.installing;
+    worker?.addEventListener("statechange", () => {
+      // "installed" with a controller = an update (the first install has no controller)
+      if (worker.state === "installed" && navigator.serviceWorker.controller) offer(worker);
+    });
+  });
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) location.reload();
+  });
+  $("update-btn").addEventListener("click", (e) => { e.stopPropagation(); applyUpdate(); });
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+      track(reg);
+      // An installed app can stay open for days: look for a new version whenever it comes back.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update().catch(() => {});
+      });
+    } catch {}
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && waitingWorker && !root.classList.contains("showing")) applyUpdate();
+  });
 }

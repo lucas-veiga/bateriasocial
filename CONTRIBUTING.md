@@ -43,4 +43,5 @@ All names and trademarks belong to their owners; see the disclaimer in the READM
 ## Pull requests
 
 - Keep each PR to one theme, one language or one fix.
-- `npm run build` must pass — CI runs it on every PR.
+- `npm run build`, `npm test` and `npm run e2e` must pass — CI runs them on every PR.
+- Don't hand-edit anything about the service worker's version or cache names: the build derives them.

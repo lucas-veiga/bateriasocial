@@ -105,6 +105,7 @@ function appPage(lang, level) {
     <header class="topbar">
       <button type="button" class="btn" id="theme-btn" aria-haspopup="true" aria-expanded="false">🎨 <span>${esc(t.ui.theme)}</span></button>
       <button type="button" class="btn" id="install-btn" hidden>⬇️ <span>${esc(t.ui.install)}</span></button>
+      <span class="offline-pill" id="offline-pill" role="status" hidden>📴 ${esc(t.ui.offline)}</span>
       <details class="lang">
         <summary class="btn">🌐 <span>${esc(t.langName)}</span></summary>
         <nav aria-label="${esc(t.ui.language)}">${langLinks}</nav>
@@ -158,6 +159,7 @@ function appPage(lang, level) {
     </article>
 
     <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>
+    <div class="update-banner" id="update-banner" role="status" hidden><span>✨ ${esc(t.ui.updateAvailable)}</span><button type="button" class="btn small" id="update-btn">${esc(t.ui.update)}</button></div>
     <div class="ios-hint" id="ios-hint" role="note" hidden><span>📲 ${esc(t.ui.iosHint)}</span><button type="button" class="btn small" id="ios-hint-close" aria-label="${esc(t.ui.close)}">×</button></div>
     <script>window.__APP__=${jsonForScript({ lang, level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, site: SITE })}</script>
   </body>
@@ -278,7 +280,32 @@ await out("404.html", `<!DOCTYPE html>
 `);
 await out("sitemap.xml", sitemap());
 await out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-await out("_headers", `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n/:lang/manifest.webmanifest\n  Cache-Control: public, max-age=0, must-revalidate\n  Content-Type: application/manifest+json\n`);
+await out("_headers", `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n/sw.js\n  Cache-Control: no-cache\n/:lang/manifest.webmanifest\n  Cache-Control: public, max-age=0, must-revalidate\n  Content-Type: application/manifest+json\n`);
+
+// ---------- service worker ----------
+// Generated last, from what was just built: its VERSION is a hash of every file it
+// precaches plus its own code, so any change anywhere ships a new service worker.
+async function listFiles(dir) {
+  const files = [];
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) files.push(...await listFiles(p));
+    else files.push(p);
+  }
+  return files;
+}
+if (process.env.SW_KILL === "1") {
+  await out("sw.js", await readFile(join(ROOT, "src/sw/sw-kill.js")));
+  console.warn("SW_KILL=1: shipping the emergency service worker that unregisters itself");
+} else {
+  const pageUrls = ["/", ...LANGS.flatMap((l) => [null, ...LEVELS].map((level) => pagePath(l, level)))];
+  const assetUrls = (await listFiles(join(DIST, "assets"))).map((f) => "/" + f.slice(DIST.length + 1).split("\\").join("/")).sort();
+  const precache = [...pageUrls, ...assetUrls];
+  const template = await readFile(join(ROOT, "src/sw/sw.js"), "utf8");
+  const contents = await Promise.all(precache.map((u) => readFile(join(DIST, u.endsWith("/") ? `${u}index.html` : u))));
+  const version = hash(Buffer.concat([Buffer.from(template), ...contents]));
+  await out("sw.js", `const VERSION = ${JSON.stringify(version)};\nconst PRECACHE = ${JSON.stringify(precache, null, 1)};\n\n${template}`);
+}
 
 let images = 0;
 if (!SKIP_OG) {
