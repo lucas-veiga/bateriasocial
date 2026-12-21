@@ -30,7 +30,10 @@
     "meter": "Nivel de batería social",
     "install": "Instalar",
     "iosHint": "Para instalar: toca Compartir y luego “Añadir a pantalla de inicio”.",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "updateAvailable": "Nueva versión disponible",
+    "update": "Actualizar",
+    "offline": "Estás sin conexión"
   },
   "about": {
     "h2": "¿Qué es la batería social?",

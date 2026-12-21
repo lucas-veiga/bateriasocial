@@ -137,6 +137,15 @@ html[data-level="0"] .fill { width: 0; }
 .ios-hint span { flex: 1; }
 .ios-hint .btn { background: #fff; color: #1d1d1f; border-color: #fff; box-shadow: none; }
 html.showing .ios-hint { display: none !important; }
+#update-banner[hidden], #offline-pill[hidden] { display: none; }
+.update-banner {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 21;
+  display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem .55rem .9rem; border-radius: 999px; max-width: calc(100% - 1.6rem);
+  background: #1d1d1f; color: #fff; font: 800 .92rem/1.2 "Nunito", system-ui, sans-serif; box-shadow: 0 8px 24px #0005;
+}
+.update-banner .btn { background: #2fbf4a; color: #fff; border-color: #2fbf4a; box-shadow: none; }
+.offline-pill { align-self: center; padding: .3em .7em; border-radius: 999px; background: #1d1d1f; color: #fff; font: 800 .8rem/1.2 "Nunito", system-ui, sans-serif; }
+html.showing .update-banner, html.showing .offline-pill { display: none !important; }
 /* Patterned backgrounds: put the text on a card so it stays readable. */
 html[data-theme="cherry"] .about, html[data-theme="pocket"] .about, html[data-theme="desktop"] .about,
 html[data-theme="magical"] .about { background: var(--card); color: var(--ink); text-shadow: none; border: 3px solid var(--border); border-radius: 16px; width: calc(100% - 2rem); margin-bottom: 3rem; padding: 1rem 1.2rem; }
