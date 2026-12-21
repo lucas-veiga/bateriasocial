@@ -1,0 +1,219 @@
+// Builds the static site into dist/: one page per language and level, share
+// images per language × theme × level, sitemap, robots and Pages config.
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_THEME, LANGS, LEVELS, THEMES, THEME_IDS, themeName, tier } from "../src/shared.js";
+import { renderOg } from "./og.js";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = join(ROOT, "dist");
+const SITE = (process.env.SITE_URL ?? "https://bateriasocial.lucasveiga.dev").replace(/\/$/, "");
+const SKIP_OG = process.env.SKIP_OG === "1";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const jsonForScript = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
+
+const i18n = Object.fromEntries(
+  await Promise.all(LANGS.map(async (l) => [l, JSON.parse(await readFile(join(ROOT, "src/i18n", `${l}.json`), "utf8"))])),
+);
+
+const pagePath = (lang, level) => (level == null ? `/${lang}/` : `/${lang}/${level}/`);
+const ogPath = (lang, theme, level) => `/og/${lang}/${theme}/${level}.png`;
+
+const alternates = (level) =>
+  [
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${pagePath(l, level)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${level == null ? "/" : pagePath(DEFAULT_LANG, level)}">`,
+  ].join("\n    ");
+
+const head = ({ lang, title, description, path, image, level }) => `<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}">
+    <link rel="canonical" href="${SITE}${path}">
+    ${alternates(level)}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="${esc(i18n[lang].siteName)}">
+    <meta property="og:locale" content="${lang}">
+    <meta property="og:title" content="${esc(title)}">
+    <meta property="og:description" content="${esc(description)}">
+    <meta property="og:url" content="${SITE}${path}">
+    <meta property="og:image" content="${SITE}${image}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1d1d1f">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">`;
+
+function appPage(lang, level) {
+  const t = i18n[lang];
+  const shown = level ?? DEFAULT_LEVEL;
+  const title = level == null ? t.title : `${t.levelTitle.replace("{level}", level)} — ${t.levels[level]}`;
+  const description = level == null ? t.description : `${t.levels[level]} ${t.description}`;
+  const path = pagePath(lang, level);
+  const langLinks = LANGS.map(
+    (l) => `<a href="${pagePath(l, level)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${esc(i18n[l].langName)}</a>`,
+  ).join("");
+  const themeButtons = THEME_IDS.map(
+    (id) => `<button type="button" class="theme-chip" data-theme-id="${id}"><span class="swatch" style="--sw-bg:${THEMES[id].og.bg};--sw-accent:${THEMES[id].og.accent}"></span>${esc(themeName(id, lang))}</button>`,
+  ).join("");
+  const steps = LEVELS.map(
+    (l) => `<a class="step" href="${pagePath(lang, l)}" data-level="${l}" aria-label="${l}%">${l}</a>`,
+  ).join("");
+
+  return `<!DOCTYPE html>
+<html lang="${lang}" data-theme="${DEFAULT_THEME}" data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
+  <head>
+    ${head({ lang, title, description, path, image: ogPath(lang, DEFAULT_THEME, shown), level })}
+    <link rel="stylesheet" href="/assets/app.css">
+    <script>try{var t=new URLSearchParams(location.search).get("t")||localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <header class="topbar">
+      <button type="button" class="btn" id="theme-btn" aria-haspopup="true" aria-expanded="false">🎨 <span>${esc(t.ui.theme)}</span></button>
+      <details class="lang">
+        <summary class="btn">🌐 <span>${esc(t.langName)}</span></summary>
+        <nav aria-label="${esc(t.ui.language)}">${langLinks}</nav>
+      </details>
+    </header>
+
+    <div class="theme-panel" id="theme-panel" hidden>${themeButtons}</div>
+
+    <main class="stage">
+      <p class="shared-banner" id="shared-banner" hidden>
+        <span>${esc(t.ui.sharedWithYou)}</span>
+        <q id="shared-msg" hidden></q>
+        <a class="btn small" id="mine-link" href="${pagePath(lang)}">${esc(t.ui.mine)}</a>
+      </p>
+
+      <section class="card" aria-labelledby="card-title">
+        <div class="card-head"><h1 id="card-title" class="card-title">${esc(t.h1)}</h1><span class="win-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="meter-row">
+          <button type="button" class="arrow" id="less" aria-label="${esc(t.ui.less)}">‹</button>
+          <div class="meter" id="meter" role="slider" tabindex="0" aria-label="${esc(t.ui.meter)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${shown}" aria-valuetext="${shown}% — ${esc(t.levels[shown])}">
+            <div class="battery"><div class="fill"></div><div class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="cap" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="arrow" id="more" aria-label="${esc(t.ui.more)}">›</button>
+        </div>
+        <p class="readout" id="readout">${shown}%</p>
+        <p class="phrase" id="phrase">${esc(t.levels[shown])}</p>
+      </section>
+
+      <nav class="steps" aria-label="${esc(t.ui.meter)}">${steps}</nav>
+
+      <div class="actions">
+        <button type="button" class="btn big" id="show-btn">📱 ${esc(t.ui.show)}</button>
+        <button type="button" class="btn big primary" id="share-btn">🔗 ${esc(t.ui.share)}</button>
+      </div>
+      <label class="msg">
+        <span>${esc(t.ui.message)}</span>
+        <input id="msg" type="text" maxlength="80" placeholder="${esc(t.ui.messagePlaceholder)}" autocomplete="off">
+      </label>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+
+    <article class="about">
+      <h2>${esc(t.about.h2)}</h2>
+      <p>${esc(t.about.p1)}</p>
+      <p>${esc(t.about.p2)}</p>
+      <footer>${esc(t.footer)}</footer>
+    </article>
+
+    <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>
+    <script>window.__APP__=${jsonForScript({ lang, level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, site: SITE })}</script>
+  </body>
+</html>
+`;
+}
+
+function rootPage() {
+  const t = i18n[DEFAULT_LANG];
+  const links = LANGS.map((l) => `<li><a href="/${l}/" hreflang="${l}" lang="${l}">${esc(i18n[l].siteName)} · ${esc(i18n[l].langName)}</a></li>`).join("\n        ");
+  return `<!DOCTYPE html>
+<html lang="${DEFAULT_LANG}" data-theme="${DEFAULT_THEME}">
+  <head>
+    ${head({ lang: DEFAULT_LANG, title: t.title, description: t.description, path: "/", image: ogPath(DEFAULT_LANG, DEFAULT_THEME, DEFAULT_LEVEL), level: null })}
+    <link rel="stylesheet" href="/assets/app.css">
+    <script>(function(){var L=${jsonForScript(LANGS)};var p;try{p=localStorage.getItem("lang")}catch(e){}if(!p){var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length&&!p;i++){var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0)p=c}}location.replace("/"+(p||${jsonForScript(DEFAULT_LANG)})+"/"+location.search)})()</script>
+  </head>
+  <body class="chooser">
+    <main class="stage">
+      <section class="card">
+        <h1 class="card-title">${LANGS.map((l) => esc(i18n[l].chooseLanguage)).join(" · ")}</h1>
+        <ul class="lang-list">
+        ${links}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+`;
+}
+
+function sitemap() {
+  const urls = [];
+  for (const level of [null, ...LEVELS]) {
+    for (const lang of LANGS) {
+      const alts = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${pagePath(l, level)}"/>`).join("");
+      urls.push(`<url><loc>${SITE}${pagePath(lang, level)}</loc>${alts}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${level == null ? "/" : pagePath(DEFAULT_LANG, level)}"/></url>`);
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
+async function out(path, content) {
+  const file = join(DIST, path);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, content);
+}
+
+const t0 = Date.now();
+await rm(DIST, { recursive: true, force: true });
+await cp(join(ROOT, "src/assets"), join(DIST, "assets"), { recursive: true });
+await cp(join(ROOT, "src/shared.js"), join(DIST, "assets/shared.js"));
+await cp(join(ROOT, "src/i18n"), join(DIST, "assets/i18n"), { recursive: true });
+
+// Web fonts (woff2, latin subset) used by the themes.
+const FONTS = { "nunito": [400, 800, 900], "fredoka": [500, 700], "press-start-2p": [400], "vt323": [400], "bangers": [400], "anton": [400], "pirata-one": [400] };
+for (const [pkg, weights] of Object.entries(FONTS)) {
+  for (const w of weights) {
+    await cp(join(ROOT, `node_modules/@fontsource/${pkg}/files/${pkg}-latin-${w}-normal.woff2`), join(DIST, `assets/fonts/${pkg}-${w}.woff2`));
+  }
+}
+
+await out("index.html", rootPage());
+for (const lang of LANGS) {
+  await out(`${lang}/index.html`, appPage(lang, null));
+  for (const level of LEVELS) await out(`${lang}/${level}/index.html`, appPage(lang, level));
+}
+await out("404.html", `<!DOCTYPE html>
+<html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 — 0%</title><link rel="stylesheet" href="/assets/app.css"></head>
+<body><main class="stage"><section class="card"><p class="card-title">user@social:~$ cd ???: page not found</p><p class="readout">404</p><p class="phrase">${LANGS.map((l) => `<a href="/${l}/" lang="${l}" style="color:inherit;margin:0 .4em">${esc(i18n[l].siteName)}</a>`).join(" ")}</p></section></main></body></html>
+`);
+await out("sitemap.xml", sitemap());
+await out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+// Only the language pages go through the Pages Function (it rewrites the preview
+// tags of shared links); assets, images and the root stay purely static.
+await out("_routes.json", JSON.stringify({ version: 1, include: LANGS.map((l) => `/${l}/*`), exclude: [] }, null, 2));
+await out("_headers", `/assets/*\n  Cache-Control: public, max-age=3600\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n`);
+
+let images = 0;
+if (!SKIP_OG) {
+  for (const lang of LANGS) {
+    for (const theme of THEME_IDS) {
+      for (const level of LEVELS) {
+        await out(ogPath(lang, theme, level).slice(1), await renderOg({ lang, theme, level, t: i18n[lang] }));
+        images++;
+      }
+    }
+  }
+}
+console.log(`built ${LANGS.length * (LEVELS.length + 1) + 1} pages, ${images} share images in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${SITE}`);

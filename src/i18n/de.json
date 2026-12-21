@@ -1,0 +1,39 @@
+{
+  "langName": "Deutsch",
+  "siteName": "Soziale Batterie",
+  "fileName": "soziale_batterie",
+  "title": "Soziale Batterie — zeig, wie viel soziale Energie dir noch bleibt",
+  "description": "Eine nutzlose (aber sehr ehrliche) Anzeige. Wähl deinen Stand der sozialen Batterie, dreh dein Handy um oder schick den Link.",
+  "h1": "Meine soziale Batterie",
+  "levelTitle": "Soziale Batterie bei {level} %",
+  "levels": {
+    "100": "Voll geladen. Ladet mich zu allem ein.",
+    "75": "Bin dabei. Nur kein Karaoke.",
+    "50": "Nur mit Leuten, die ich schon kenne.",
+    "25": "Ich bin da, aber bitte kein Smalltalk.",
+    "5": "Akku schwach. Ich verschwinde gleich ohne Tschüss.",
+    "0": "Ausgeschaltet. Versuch's morgen wieder."
+  },
+  "ui": {
+    "theme": "Design",
+    "language": "Sprache",
+    "show": "Zeigen",
+    "showHint": "Irgendwo tippen zum Beenden",
+    "share": "Teilen",
+    "copied": "Link kopiert!",
+    "message": "Optionale Nachricht",
+    "messagePlaceholder": "z. B. bis 22 Uhr",
+    "sharedWithYou": "Jemand hat seine soziale Batterie mit dir geteilt",
+    "mine": "Meine messen",
+    "less": "Weniger",
+    "more": "Mehr",
+    "meter": "Stand der sozialen Batterie"
+  },
+  "about": {
+    "h2": "Was ist eine soziale Batterie?",
+    "p1": "Die soziale Batterie ist die Idee, dass Zeit mit anderen Menschen Energie kostet — manche verbrauchen sie schneller als andere. Ist sie leer, will man nur noch Ruhe, eine Decke und null Benachrichtigungen.",
+    "p2": "Diese Seite kann genau eins: Sie lässt dich sagen, wie viel noch übrig ist, ohne es erklären zu müssen. Wähl Stand und Design und dreh dein Handy um, oder tipp auf Teilen, um einen Link mit Vorschau zu schicken."
+  },
+  "footer": "Teil des nutzlosen Internets. Kein Login, keine Cookies, gespeichert wird nur deine Auswahl in diesem Browser.",
+  "chooseLanguage": "Wähle deine Sprache"
+}

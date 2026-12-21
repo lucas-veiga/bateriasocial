@@ -1,0 +1,39 @@
+{
+  "langName": "English",
+  "siteName": "Social Battery",
+  "fileName": "social_battery",
+  "title": "Social Battery — show how much social energy you have left",
+  "description": "A useless (but very honest) meter. Pick your social battery level, flip your phone around or send the link.",
+  "h1": "My social battery",
+  "levelTitle": "Social battery at {level}%",
+  "levels": {
+    "100": "Fully charged. Invite me to everything.",
+    "75": "Up for plans. Just not karaoke.",
+    "50": "Only with people I already know.",
+    "25": "I'm here, but please don't start a conversation.",
+    "5": "Low battery. Leaving soon, without saying goodbye.",
+    "0": "Shut down. Try again tomorrow."
+  },
+  "ui": {
+    "theme": "Theme",
+    "language": "Language",
+    "show": "Show",
+    "showHint": "Tap anywhere to exit",
+    "share": "Share",
+    "copied": "Link copied!",
+    "message": "Optional message",
+    "messagePlaceholder": "e.g. until 10pm",
+    "sharedWithYou": "Someone shared their social battery with you",
+    "mine": "Check mine",
+    "less": "Less",
+    "more": "More",
+    "meter": "Social battery level"
+  },
+  "about": {
+    "h2": "What is a social battery?",
+    "p1": "Social battery is the idea that being around people spends energy — for some of us faster than for others. When it runs low, all you want is silence, a blanket and zero notifications.",
+    "p2": "This site does one thing: lets you say how much is left without having to explain. Pick a level, pick a theme and flip your phone around, or tap Share to send a link with a preview."
+  },
+  "footer": "Part of the useless web. No login, no cookies, nothing saved but your choices in this browser.",
+  "chooseLanguage": "Choose your language"
+}

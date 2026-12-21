@@ -1,0 +1,25 @@
+{
+  "name": "bateriasocial",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && wrangler pages dev dist --ip 0.0.0.0 --port 8788",
+    "serve": "wrangler pages dev dist --ip 0.0.0.0 --port 8788"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/pirata-one": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.67.1",
+    "wrangler": "^4.176.1"
+  },
+  "private": true,
+  "description": "Social battery meter — useless web"
+}

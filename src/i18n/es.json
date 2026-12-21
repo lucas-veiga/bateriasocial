@@ -1,0 +1,39 @@
+{
+  "langName": "Español",
+  "siteName": "Batería Social",
+  "fileName": "bateria_social",
+  "title": "Batería Social — muestra cuánta energía social te queda",
+  "description": "Un medidor inútil (pero muy sincero). Elige tu nivel de batería social, gira el móvil o envía el enlace.",
+  "h1": "Mi batería social",
+  "levelTitle": "Batería social al {level}%",
+  "levels": {
+    "100": "Carga completa. Invítame a todo.",
+    "75": "Me apunto a planes. Pero karaoke no.",
+    "50": "Solo con gente que ya conozco.",
+    "25": "Estoy aquí, pero no me saques conversación.",
+    "5": "Batería baja. Me voy sin despedirme.",
+    "0": "Apagado. Vuelve a intentarlo mañana."
+  },
+  "ui": {
+    "theme": "Tema",
+    "language": "Idioma",
+    "show": "Mostrar",
+    "showHint": "Toca en cualquier parte para salir",
+    "share": "Compartir",
+    "copied": "¡Enlace copiado!",
+    "message": "Mensaje opcional",
+    "messagePlaceholder": "p. ej.: hasta las 22 h",
+    "sharedWithYou": "Alguien compartió su batería social contigo",
+    "mine": "Medir la mía",
+    "less": "Menos",
+    "more": "Más",
+    "meter": "Nivel de batería social"
+  },
+  "about": {
+    "h2": "¿Qué es la batería social?",
+    "p1": "La batería social es la idea de que estar con otras personas gasta energía — a algunos más rápido que a otros. Cuando se agota, solo quieres silencio, una manta y cero notificaciones.",
+    "p2": "Este sitio hace una sola cosa: te deja decir cuánta te queda sin tener que explicarlo. Elige el nivel y el tema y gira el móvil, o toca Compartir para enviar un enlace con vista previa."
+  },
+  "footer": "Parte de la web inútil. Sin registro, sin cookies, nada guardado salvo tus elecciones en este navegador.",
+  "chooseLanguage": "Elige tu idioma"
+}

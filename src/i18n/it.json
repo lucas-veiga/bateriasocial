@@ -1,0 +1,39 @@
+{
+  "langName": "Italiano",
+  "siteName": "Batteria Sociale",
+  "fileName": "batteria_sociale",
+  "title": "Batteria Sociale — mostra quanta energia sociale ti resta",
+  "description": "Un indicatore inutile (ma molto sincero). Scegli il livello della tua batteria sociale, gira il telefono o manda il link.",
+  "h1": "La mia batteria sociale",
+  "levelTitle": "Batteria sociale al {level}%",
+  "levels": {
+    "100": "Carica al massimo. Invitatemi a tutto.",
+    "75": "Ci sto per uscire. Ma niente karaoke.",
+    "50": "Solo con gente che conosco già.",
+    "25": "Ci sono, ma non attaccare bottone.",
+    "5": "Batteria scarica. Me ne vado senza salutare.",
+    "0": "Spento. Riprova domani."
+  },
+  "ui": {
+    "theme": "Tema",
+    "language": "Lingua",
+    "show": "Mostra",
+    "showHint": "Tocca ovunque per uscire",
+    "share": "Condividi",
+    "copied": "Link copiato!",
+    "message": "Messaggio facoltativo",
+    "messagePlaceholder": "es.: fino alle 22",
+    "sharedWithYou": "Qualcuno ha condiviso con te la sua batteria sociale",
+    "mine": "Misura la mia",
+    "less": "Meno",
+    "more": "Più",
+    "meter": "Livello della batteria sociale"
+  },
+  "about": {
+    "h2": "Cos'è la batteria sociale?",
+    "p1": "La batteria sociale è l'idea che stare con gli altri consumi energia — ad alcuni più in fretta che ad altri. Quando si scarica, vuoi solo silenzio, una coperta e zero notifiche.",
+    "p2": "Questo sito fa una cosa sola: ti fa dire quanta ne resta senza doverlo spiegare. Scegli livello e tema e gira il telefono, oppure tocca Condividi per mandare un link con anteprima."
+  },
+  "footer": "Parte del web inutile. Niente login, niente cookie, nulla salvato se non le tue scelte in questo browser.",
+  "chooseLanguage": "Scegli la tua lingua"
+}

@@ -1,0 +1,39 @@
+{
+  "langName": "Français",
+  "siteName": "Batterie Sociale",
+  "fileName": "batterie_sociale",
+  "title": "Batterie Sociale — montrez combien d'énergie sociale il vous reste",
+  "description": "Une jauge inutile (mais très honnête). Choisissez votre niveau de batterie sociale, retournez votre téléphone ou envoyez le lien.",
+  "h1": "Ma batterie sociale",
+  "levelTitle": "Batterie sociale à {level} %",
+  "levels": {
+    "100": "Chargée à bloc. Invitez-moi partout.",
+    "75": "Partant pour sortir. Mais pas de karaoké.",
+    "50": "Seulement avec des gens que je connais.",
+    "25": "Je suis là, mais ne me parlez pas.",
+    "5": "Batterie faible. Je vais filer à l'anglaise.",
+    "0": "Éteint. Réessayez demain."
+  },
+  "ui": {
+    "theme": "Thème",
+    "language": "Langue",
+    "show": "Montrer",
+    "showHint": "Touchez n'importe où pour quitter",
+    "share": "Partager",
+    "copied": "Lien copié !",
+    "message": "Message facultatif",
+    "messagePlaceholder": "ex. : jusqu'à 22 h",
+    "sharedWithYou": "Quelqu'un a partagé sa batterie sociale avec vous",
+    "mine": "Mesurer la mienne",
+    "less": "Moins",
+    "more": "Plus",
+    "meter": "Niveau de batterie sociale"
+  },
+  "about": {
+    "h2": "Qu'est-ce que la batterie sociale ?",
+    "p1": "La batterie sociale, c'est l'idée qu'être avec les autres consomme de l'énergie — plus vite chez certains que chez d'autres. Quand elle est vide, on ne veut que du silence, un plaid et zéro notification.",
+    "p2": "Ce site ne fait qu'une chose : vous laisser dire ce qu'il en reste sans avoir à vous justifier. Choisissez le niveau et le thème puis retournez votre téléphone, ou touchez Partager pour envoyer un lien avec aperçu."
+  },
+  "footer": "Fait partie du web inutile. Pas de compte, pas de cookies, rien d'enregistré à part vos choix dans ce navigateur.",
+  "chooseLanguage": "Choisissez votre langue"
+}

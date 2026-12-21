@@ -1,0 +1,178 @@
+import { DEFAULT_THEME, LEVELS, THEMES, THEME_IDS, tier } from "./shared.js";
+
+const app = window.__APP__;
+const { lang, ui } = app;
+const root = document.documentElement;
+const $ = (id) => document.getElementById(id);
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+
+const params = new URLSearchParams(location.search);
+const isShared = params.has("s");
+const levelInPath = /^\/[a-z]{2}\/\d+\/?$/.test(location.pathname);
+
+let theme = THEMES[params.get("t")] ? params.get("t") : THEMES[store.get("theme")] ? store.get("theme") : DEFAULT_THEME;
+let level = app.level;
+if (!levelInPath && !isShared) {
+  const saved = Number(store.get("level"));
+  if (LEVELS.includes(saved) && store.get("level") !== null) level = saved;
+}
+store.set("lang", lang);
+
+// ---------- render ----------
+function render() {
+  const th = THEMES[theme];
+  root.dataset.theme = theme;
+  root.dataset.level = level;
+  root.dataset.tier = tier(level);
+  root.style.setProperty("--level", level);
+
+  $("card-title").textContent = theme === DEFAULT_THEME ? app.h1 : th.header(app, level, lang, th);
+  $("readout").textContent = th.readout(level, lang);
+  $("phrase").textContent = app.levels[level];
+
+  const meter = $("meter");
+  meter.setAttribute("aria-valuenow", level);
+  meter.setAttribute("aria-valuetext", `${level}% — ${app.levels[level]}`);
+  $("less").disabled = level === LEVELS.at(-1);
+  $("more").disabled = level === LEVELS[0];
+  for (const a of document.querySelectorAll(".step")) {
+    a.setAttribute("aria-current", String(Number(a.dataset.level) === level));
+  }
+  for (const b of document.querySelectorAll(".theme-chip")) {
+    b.setAttribute("aria-pressed", String(b.dataset.themeId === theme));
+  }
+  for (const a of document.querySelectorAll(".lang nav a")) {
+    a.href = `/${a.hreflang}/${level}/`;
+  }
+}
+
+function setLevel(next, { user = true } = {}) {
+  if (!LEVELS.includes(next) || next === level) return;
+  level = next;
+  if (user) {
+    store.set("level", level);
+    if (isShared) hideShared();
+    history.replaceState(null, "", `/${lang}/${level}/${sharedQuery()}`);
+    navigator.vibrate?.(8);
+  }
+  render();
+}
+
+const step = (dir) => {
+  const i = LEVELS.indexOf(level) + dir; // LEVELS is ordered high → low
+  if (i >= 0 && i < LEVELS.length) setLevel(LEVELS[i]);
+};
+
+// ---------- shared link view ----------
+let sharedVisible = isShared;
+function sharedQuery() { return sharedVisible ? location.search : ""; }
+function hideShared() { sharedVisible = false; $("shared-banner").hidden = true; }
+if (isShared) {
+  $("shared-banner").hidden = false;
+  const msg = (params.get("m") ?? "").trim().slice(0, 80);
+  if (msg) { $("shared-msg").textContent = msg; $("shared-msg").hidden = false; }
+  $("mine-link").addEventListener("click", () => store.set("theme", theme));
+}
+
+// ---------- controls ----------
+$("less").addEventListener("click", () => step(1));
+$("more").addEventListener("click", () => step(-1));
+$("meter").addEventListener("keydown", (e) => {
+  const map = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 };
+  if (e.key in map) { e.preventDefault(); step(map[e.key]); }
+  if (e.key === "Home") setLevel(LEVELS.at(-1));
+  if (e.key === "End") setLevel(LEVELS[0]);
+});
+// Tap or drag on the battery: pick the level nearest to the pointer.
+const meter = $("meter");
+const pick = (e) => {
+  const r = meter.querySelector(".battery").getBoundingClientRect();
+  const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+  setLevel(LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a)));
+};
+meter.addEventListener("pointerdown", (e) => {
+  if (root.classList.contains("showing")) return;
+  pick(e);
+  const move = (ev) => pick(ev);
+  meter.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", () => meter.removeEventListener("pointermove", move), { once: true });
+});
+for (const a of document.querySelectorAll(".step")) {
+  a.addEventListener("click", (e) => { e.preventDefault(); setLevel(Number(a.dataset.level)); });
+}
+
+// ---------- themes ----------
+const panel = $("theme-panel");
+$("theme-btn").addEventListener("click", () => {
+  panel.hidden = !panel.hidden;
+  $("theme-btn").setAttribute("aria-expanded", String(!panel.hidden));
+});
+panel.addEventListener("click", (e) => {
+  const b = e.target.closest(".theme-chip");
+  if (!b) return;
+  theme = b.dataset.themeId;
+  store.set("theme", theme);
+  render();
+});
+// Shortcut for the curious: T cycles themes.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "t" || e.target.closest("input")) return;
+  theme = THEME_IDS[(THEME_IDS.indexOf(theme) + 1) % THEME_IDS.length];
+  store.set("theme", theme);
+  render();
+});
+document.querySelector(".lang nav").addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (a) store.set("lang", a.hreflang);
+});
+
+// ---------- show mode: full screen, screen kept awake ----------
+let wakeLock = null;
+async function enterShow() {
+  root.classList.add("showing");
+  $("theme-btn").setAttribute("aria-expanded", "false");
+  panel.hidden = true;
+  try { await document.documentElement.requestFullscreen?.({ navigationUI: "hide" }); } catch {}
+  try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {}
+}
+function exitShow() {
+  root.classList.remove("showing");
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  wakeLock?.release?.().catch(() => {});
+  wakeLock = null;
+}
+$("show-btn").addEventListener("click", (e) => { e.stopPropagation(); enterShow(); });
+document.addEventListener("click", () => { if (root.classList.contains("showing")) exitShow(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("showing")) exitShow(); });
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && root.classList.contains("showing")) exitShow(); });
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && root.classList.contains("showing") && !wakeLock) {
+    try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {}
+  }
+});
+
+// ---------- share ----------
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $("toast").textContent = ""; }, 2500);
+}
+$("share-btn").addEventListener("click", async () => {
+  const msg = $("msg").value.trim().slice(0, 80);
+  const q = new URLSearchParams({ s: "1", t: theme });
+  if (msg) q.set("m", msg);
+  const url = `${location.origin}/${lang}/${level}/?${q}`;
+  const text = `${app.siteName}: ${level}% — ${app.levels[level]}${msg ? `\n“${msg}”` : ""}`;
+  const mobile = matchMedia("(pointer: coarse)").matches;
+  if (navigator.share && mobile) {
+    try { await navigator.share({ title: app.siteName, text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast(ui.copied); }
+  catch { prompt(ui.share, url); }
+});
+
+render();

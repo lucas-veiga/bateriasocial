@@ -1,0 +1,42 @@
+// Cloudflare Pages Function, routed only for /{lang}/* (see dist/_routes.json).
+// Shared links carry the theme (?t=) and an optional message (?m=). Link-preview
+// crawlers don't run JavaScript, so the preview tags are rewritten here: the
+// image follows the theme and the description leads with the message.
+import { DEFAULT_LEVEL, LANGS, LEVELS, THEMES } from "../src/shared.js";
+
+const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:(\\d+)/?)?$`);
+
+const setContent = (value) => ({ element: (el) => el.setAttribute("content", value) });
+const prefixContent = (prefix) => ({
+  element: (el) => el.setAttribute("content", `${prefix} ${el.getAttribute("content") ?? ""}`.trim()),
+});
+
+export async function onRequest({ request, next }) {
+  const url = new URL(request.url);
+  const match = url.pathname.match(PATH);
+  const theme = url.searchParams.get("t");
+  const msg = (url.searchParams.get("m") ?? "").trim().slice(0, 80);
+  if (!match || (!THEMES[theme] && !msg)) return next();
+
+  const res = await next();
+  if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return res;
+
+  const [, lang, levelStr] = match;
+  const level = levelStr == null ? DEFAULT_LEVEL : Number(levelStr);
+  if (!LEVELS.includes(level)) return res;
+
+  let rw = new HTMLRewriter().on('meta[property="og:url"]', setContent(url.href));
+  if (THEMES[theme]) {
+    const image = `${url.origin}/og/${lang}/${theme}/${level}.png`;
+    rw = rw.on('meta[property="og:image"]', setContent(image));
+  }
+  if (msg) {
+    rw = rw
+      .on('meta[property="og:description"]', prefixContent(`“${msg}” —`))
+      .on('meta[name="description"]', prefixContent(`“${msg}” —`));
+  }
+  const out = rw.transform(res);
+  const headers = new Headers(out.headers);
+  headers.set("Cache-Control", "public, max-age=300");
+  return new Response(out.body, { status: out.status, headers });
+}
