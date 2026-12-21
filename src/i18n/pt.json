@@ -40,6 +40,24 @@
     "p1": "Bateria social é a ideia de que estar com outras pessoas gasta energia — pra alguns, mais rápido que pra outros. Quando ela acaba, tudo o que você quer é silêncio, coberta e zero notificações.",
     "p2": "Este site faz uma coisa só: deixa você dizer quanto ainda resta sem precisar explicar. Escolha o nível e o tema e vire o celular pra pessoa perto de você, ou toque em Compartilhar para mandar um link com prévia."
   },
+  "faq": [
+    {
+      "q": "Bateria social é um termo científico?",
+      "a": "Não. É uma metáfora popular, não um diagnóstico. Ela descreve algo que muita gente sente: depois de um tempo convivendo com outras pessoas, a energia acaba e é preciso ficar um pouco sozinho para recuperar."
+    },
+    {
+      "q": "Só introvertidos têm bateria social?",
+      "a": "Todo mundo tem. Introvertidos costumam gastar a bateria mais rápido em grupos grandes ou barulhentos, e extrovertidos às vezes até recarregam no meio das pessoas, mas qualquer um pode chegar a 0% depois de um dia cheio de reuniões, festas ou conversas."
+    },
+    {
+      "q": "Como recarregar a bateria social?",
+      "a": "Cada pessoa tem seu jeito, mas os mais comuns são: tempo sozinho, dormir bem, silenciar as notificações, um hobby tranquilo ou companhia de quem não exige conversa."
+    },
+    {
+      "q": "Como avisar que a bateria acabou sem parecer grosseiro?",
+      "a": "É para isso que este site existe: escolha o nível, vire o celular para a pessoa ou mande o link. Um número e uma frase engraçada explicam sem precisar de justificativa."
+    }
+  ],
   "footer": "Parte da internet inútil. Sem login, sem cookies, nada guardado além das suas escolhas neste navegador.",
   "disclaimer": "Projeto de fã, sem vínculo com nenhuma das empresas ou marcas citadas. Todos os nomes, marcas e imagens pertencem aos respectivos donos.",
   "chooseLanguage": "Escolha seu idioma"

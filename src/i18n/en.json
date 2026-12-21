@@ -40,6 +40,24 @@
     "p1": "Social battery is the idea that being around people spends energy — for some of us faster than for others. When it runs low, all you want is silence, a blanket and zero notifications.",
     "p2": "This site does one thing: lets you say how much is left without having to explain. Pick a level, pick a theme and flip your phone around to the person next to you, or tap Share to send a link with a preview."
   },
+  "faq": [
+    {
+      "q": "Is social battery a scientific term?",
+      "a": "No. It's a popular metaphor, not a diagnosis. It describes something many people feel: after a while around other people, your energy runs out and you need some time alone to recover."
+    },
+    {
+      "q": "Do only introverts have a social battery?",
+      "a": "Everyone has one. Introverts tend to drain it faster in big or noisy groups, and extroverts sometimes even recharge around people, but anyone can hit 0% after a day full of meetings, parties or small talk."
+    },
+    {
+      "q": "How do you recharge your social battery?",
+      "a": "It's different for everyone, but the usual ways are: time alone, good sleep, muting notifications, a quiet hobby, or company that doesn't need conversation."
+    },
+    {
+      "q": "How do I say my battery is empty without being rude?",
+      "a": "That's what this site is for: pick your level, turn your phone toward the person or send the link. A number and a funny line say it without any explaining."
+    }
+  ],
   "footer": "Part of the useless web. No login, no cookies, nothing saved but your choices in this browser.",
   "disclaimer": "Fan project with no affiliation with any of the companies or brands mentioned. All names, trademarks and images belong to their respective owners.",
   "chooseLanguage": "Choose your language"

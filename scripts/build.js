@@ -53,6 +53,26 @@ const alternates = (level) =>
     `<link rel="alternate" hreflang="x-default" href="${SITE}${level == null ? "/" : pagePath(DEFAULT_LANG, level)}">`,
   ].join("\n    ");
 
+// Open Graph wants language_TERRITORY.
+const OG_LOCALE = { pt: "pt_BR", en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT" };
+
+const ldScript = (data) => `<script type="application/ld+json">${jsonForScript(data)}</script>`;
+
+// Structured data for a language's home page: the site (its name in results), the
+// app, and the questions shown on the page.
+function homeLd(lang) {
+  const t = i18n[lang];
+  const url = `${SITE}${pagePath(lang)}`;
+  return ldScript({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: t.siteName, alternateName: LANGS.filter((l) => l !== lang).map((l) => i18n[l].siteName).filter((n, i, a) => n !== t.siteName && a.indexOf(n) === i), url: `${SITE}/`, inLanguage: LANGS },
+      { "@type": "WebApplication", name: t.siteName, url, description: t.description, inLanguage: lang, applicationCategory: "EntertainmentApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      { "@type": "FAQPage", url, inLanguage: lang, mainEntity: t.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ],
+  });
+}
+
 const head = ({ lang, title, description, path, image, level }) => `<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(title)}</title>
@@ -61,7 +81,8 @@ const head = ({ lang, title, description, path, image, level }) => `<meta charse
     ${alternates(level)}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${esc(i18n[lang].siteName)}">
-    <meta property="og:locale" content="${lang}">
+    <meta property="og:locale" content="${OG_LOCALE[lang]}">
+    ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("\n    ")}
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:url" content="${SITE}${path}">
@@ -99,6 +120,7 @@ function appPage(lang, level) {
     <link rel="stylesheet" href="${asset("app.css")}">
     <script>try{var t=new URLSearchParams(location.search).get("t")||localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <script type="module" src="${asset("app.js")}"></script>
+    ${level == null ? homeLd(lang) : ""}
   </head>
   <body>
     <div class="backdrop" aria-hidden="true"></div>
@@ -152,6 +174,7 @@ function appPage(lang, level) {
       <h2>${esc(t.about.h2)}</h2>
       <p>${esc(t.about.p1)}</p>
       <p>${esc(t.about.p2)}</p>
+      ${t.faq.map(({ q, a }) => `<h3>${esc(q)}</h3>\n      <p>${esc(a)}</p>`).join("\n      ")}
       <footer>
         <p>${esc(t.footer)}</p>
         <p class="disclaimer">${esc(t.disclaimer)}</p>
