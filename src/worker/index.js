@@ -13,8 +13,23 @@ const prefixContent = (prefix) => ({
   element: (el) => el.setAttribute("content", `${prefix} ${el.getAttribute("content") ?? ""}`.trim()),
 });
 
+// The Worker's own workers.dev address serves the same site; send it to the real
+// domain so search engines see one copy. Branch previews (<branch>-bateriasocial.…)
+// and local dev are left alone.
+const CANONICAL_HOST = "bateriasocial.lucasveiga.dev";
+const isWorkersDevAlias = (host) => host.startsWith("bateriasocial.") && host.endsWith(".workers.dev");
+
 export default {
-  fetch: (request, env) => handle(request, () => env.ASSETS.fetch(request)),
+  fetch: (request, env) => {
+    const url = new URL(request.url);
+    if (isWorkersDevAlias(url.hostname)) {
+      url.hostname = CANONICAL_HOST;
+      url.protocol = "https:";
+      url.port = "";
+      return Response.redirect(url.href, 301);
+    }
+    return handle(request, () => env.ASSETS.fetch(request));
+  },
 };
 
 async function handle(request, next) {

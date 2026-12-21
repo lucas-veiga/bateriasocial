@@ -122,6 +122,7 @@ html[data-level="0"] .fill { width: 0; }
 .about { width: 100%; max-width: 760px; padding: 1rem 1.4rem 3rem; color: var(--ink); font-family: "Nunito", system-ui, sans-serif; line-height: 1.55; }
 .about h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
 .about p { margin: 0 0 .8rem; }
+.about h3 { font-size: 1.05em; margin: 1.1rem 0 .25rem; }
 .about footer { font-size: .85rem; opacity: .75; }
 .about footer p { margin: 0 0 .4rem; }
 .about .disclaimer { font-size: .78rem; }
