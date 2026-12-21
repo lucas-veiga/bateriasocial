@@ -147,7 +147,10 @@ function appPage(lang, level) {
       <h2>${esc(t.about.h2)}</h2>
       <p>${esc(t.about.p1)}</p>
       <p>${esc(t.about.p2)}</p>
-      <footer>${esc(t.footer)}</footer>
+      <footer>
+        <p>${esc(t.footer)}</p>
+        <p class="disclaimer">${esc(t.disclaimer)}</p>
+      </footer>
     </article>
 
     <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>

@@ -8,7 +8,7 @@ A useless-web style site: a social battery meter you set, flip your phone around
 - **Share images** (1200×630 PNG) are pre-rendered for each language × theme × level: `/og/{lang}/{theme}/{level}.png`.
 - **Shared links** look like `/{lang}/{level}/?s=1&t={theme}&m={message}`. Link-preview crawlers don't run JavaScript, so a Pages Function (`functions/_middleware.js`, routed only for `/{lang}/*`) rewrites `og:image` to the theme's image and puts the message in front of the description.
 - **i18n / SEO**: each language has its own URLs with `hreflang` alternates, `x-default`, a canonical URL, and a sitemap with alternates. `/` sends visitors to their browser's language.
-- **Themes** are original parodies of genres and eras (no logos, characters or trademarked names). Add one in `src/shared.js` (`THEMES`) and style it in `src/assets/app.css` under `html[data-theme="…"]`.
+- **Themes** are tributes and parodies: some are named after the franchise or brand they nod to, but every look is drawn in CSS — no official logos or images. Add one in `src/shared.js` (`THEMES`) and style it in `src/assets/app.css` under `html[data-theme="…"]`.
 
 ## Commands
 
@@ -33,3 +33,9 @@ scripts/build.js     pages, sitemap, robots, _routes.json, _headers, 404
 scripts/og.js        share images (satori + resvg)
 functions/           Pages Function for shared links
 ```
+
+## Disclaimer
+
+This is a fan project with no affiliation with, endorsement by or sponsorship from any of the companies or brands mentioned, including Microsoft, Nintendo, The Pokémon Company, Warner Bros., Netflix, Google, Toei Animation, Shueisha, Kodansha, Studio Pierrot, Khara and their licensors. All names, trademarks and images belong to their respective owners.
+
+Rights holders who want something removed can [open an issue](https://github.com/lucas-veiga/bateriasocial/issues); requests are handled promptly.

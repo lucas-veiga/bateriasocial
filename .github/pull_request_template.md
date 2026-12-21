@@ -9,5 +9,5 @@
 ## Checklist
 
 - [ ] `npm run build` passes
-- [ ] Theme is an original parody: no logos, characters, official names or ripped art
+- [ ] No official assets (logos, sprites, character art, ripped fonts or sounds) — looks are made in CSS
 - [ ] Checked on a phone-sized screen and in show mode

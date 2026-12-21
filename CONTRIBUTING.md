@@ -23,9 +23,16 @@ npm run dev        # builds and serves on http://localhost:8788
 3. Check it on a phone-sized screen, in show mode, and look at a few of its images in `dist/og/*/your-id/`.
 4. Put a screenshot in the PR.
 
-### The one rule for themes
+### Rules for themes
 
-Themes are **original parodies of a genre, an era or a vibe** — never a copy of a specific franchise. No logos, characters, official names, screenshots or ripped assets. "Pocket Battle" is fine; a certain yellow electric mouse is not. PRs that use someone else's trademarks or art will be closed, however good they look.
+Themes are **tributes and parodies**. A theme may carry the name of the franchise, game, show or brand it nods to (e.g. "Windows XP", "Naruto"), but:
+
+- **No official assets**: no logos, sprites, screenshots, character art, ripped fonts, sounds or any file taken from the original. Recreate the *feel* with CSS, gradients, free fonts and emoji.
+- **No implied endorsement**: nothing that looks like the site is made, sponsored or approved by the rights holder.
+- **Some names stay parodies on purpose** — e.g. "Pokemão". Keep existing theme names unless the maintainer asks otherwise.
+- **Removal requests win**: if a rights holder asks for a theme to be changed or removed, it will be, without debate.
+
+All names and trademarks belong to their owners; see the disclaimer in the README.
 
 ## Adding a language
 
