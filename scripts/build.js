@@ -6,6 +6,7 @@ import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_THEME, LANGS, LEVELS, THEMES, THEME_IDS, themeName, tier } from "../src/shared.js";
 import { FONTS, fontFile, fontsCss } from "./fonts.js";
+import { appIcons, shortcutIcon } from "./icons.js";
 import { renderOg } from "./og.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -68,8 +69,10 @@ const head = ({ lang, title, description, path, image, level }) => `<meta charse
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#1d1d1f">
-    <link rel="icon" href="${asset("favicon.svg")}" type="image/svg+xml">`;
+    <meta name="theme-color" content="${THEMES[DEFAULT_THEME].og.bg}">
+    <link rel="icon" href="${asset("favicon.svg")}" type="image/svg+xml">
+    <link rel="manifest" href="/${lang}/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="${asset("icons/apple-touch-icon-180.png")}">`;
 
 function appPage(lang, level) {
   const t = i18n[lang];
@@ -101,6 +104,7 @@ function appPage(lang, level) {
     <div class="backdrop" aria-hidden="true"></div>
     <header class="topbar">
       <button type="button" class="btn" id="theme-btn" aria-haspopup="true" aria-expanded="false">🎨 <span>${esc(t.ui.theme)}</span></button>
+      <button type="button" class="btn" id="install-btn" hidden>⬇️ <span>${esc(t.ui.install)}</span></button>
       <details class="lang">
         <summary class="btn">🌐 <span>${esc(t.langName)}</span></summary>
         <nav aria-label="${esc(t.ui.language)}">${langLinks}</nav>
@@ -154,6 +158,7 @@ function appPage(lang, level) {
     </article>
 
     <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>
+    <div class="ios-hint" id="ios-hint" role="note" hidden><span>📲 ${esc(t.ui.iosHint)}</span><button type="button" class="btn small" id="ios-hint-close" aria-label="${esc(t.ui.close)}">×</button></div>
     <script>window.__APP__=${jsonForScript({ lang, level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, site: SITE })}</script>
   </body>
 </html>
@@ -183,6 +188,40 @@ function rootPage() {
   </body>
 </html>
 `;
+}
+
+// Levels offered as app shortcuts (long-press on the icon). Android launchers often
+// show only the first 4, so the order matters.
+const SHORTCUT_LEVELS = [0, 25, 50, 75, 100];
+
+function manifest(lang) {
+  const t = i18n[lang];
+  return JSON.stringify({
+    id: "/",
+    name: t.siteName,
+    short_name: t.siteName,
+    description: t.description,
+    lang,
+    dir: "ltr",
+    start_url: `/${lang}/`,
+    scope: "/",
+    display: "standalone",
+    orientation: "any",
+    background_color: THEMES[DEFAULT_THEME].og.bg,
+    theme_color: THEMES[DEFAULT_THEME].og.bg,
+    icons: [
+      { src: asset("icons/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: asset("icons/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: asset("icons/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+    shortcuts: SHORTCUT_LEVELS.map((level) => ({
+      name: `${t.ui.show} ${level}%`,
+      short_name: `${level}%`,
+      description: t.levels[level],
+      url: `/${lang}/${level}/?show=1`,
+      icons: [{ src: asset(`icons/shortcut-${level}.png`), sizes: "96x96", type: "image/png" }],
+    })),
+  }, null, 2);
 }
 
 function sitemap() {
@@ -215,6 +254,8 @@ for (const { pkg, weights } of FONTS) {
 }
 await emitAsset("fonts.css", fontsCss((pkg, w) => fontUrls[`${pkg}-${w}`]));
 await emitAsset("shared.js", await readFile(join(ROOT, "src/shared.js")));
+for (const [name, data] of Object.entries(appIcons())) await emitAsset(`icons/${name}`, data);
+for (const level of SHORTCUT_LEVELS) await emitAsset(`icons/shortcut-${level}.png`, shortcutIcon(level));
 for (const name of await readdir(join(ROOT, "src/assets"))) {
   let data = await readFile(join(ROOT, "src/assets", name));
   if (name === "app.js") {
@@ -228,6 +269,7 @@ for (const name of await readdir(join(ROOT, "src/assets"))) {
 await out("index.html", rootPage());
 for (const lang of LANGS) {
   await out(`${lang}/index.html`, appPage(lang, null));
+  await out(`${lang}/manifest.webmanifest`, manifest(lang));
   for (const level of LEVELS) await out(`${lang}/${level}/index.html`, appPage(lang, level));
 }
 await out("404.html", `<!DOCTYPE html>
@@ -236,7 +278,7 @@ await out("404.html", `<!DOCTYPE html>
 `);
 await out("sitemap.xml", sitemap());
 await out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-await out("_headers", `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n`);
+await out("_headers", `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n/:lang/manifest.webmanifest\n  Cache-Control: public, max-age=0, must-revalidate\n  Content-Type: application/manifest+json\n`);
 
 let images = 0;
 if (!SKIP_OG) {

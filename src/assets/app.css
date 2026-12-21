@@ -127,6 +127,16 @@ html[data-level="0"] .fill { width: 0; }
 .about .disclaimer { font-size: .78rem; }
 
 .show-hint { display: none; }
+.topbar #theme-btn { margin-right: auto; }
+#install-btn[hidden], .ios-hint[hidden] { display: none; }
+.ios-hint {
+  position: fixed; left: .8rem; right: .8rem; bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 20;
+  display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem; border-radius: 14px;
+  background: #1d1d1f; color: #fff; font: 700 .92rem/1.35 "Nunito", system-ui, sans-serif; box-shadow: 0 8px 24px #0005;
+}
+.ios-hint span { flex: 1; }
+.ios-hint .btn { background: #fff; color: #1d1d1f; border-color: #fff; box-shadow: none; }
+html.showing .ios-hint { display: none !important; }
 /* Patterned backgrounds: put the text on a card so it stays readable. */
 html[data-theme="cherry"] .about, html[data-theme="pocket"] .about, html[data-theme="desktop"] .about,
 html[data-theme="magical"] .about { background: var(--card); color: var(--ink); text-shadow: none; border: 3px solid var(--border); border-radius: 16px; width: calc(100% - 2rem); margin-bottom: 3rem; padding: 1rem 1.2rem; }

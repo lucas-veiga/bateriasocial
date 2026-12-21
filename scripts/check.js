@@ -21,7 +21,7 @@ let pages = 0, refs = 0;
 for await (const file of walk(DIST)) {
   const rel = "/" + relative(DIST, file);
   if (rel.startsWith("/assets/") && !HASHED.test(rel)) errors.push(`${rel}: asset without a content hash`);
-  if (!/\.(html|css|js)$/.test(rel) || rel.startsWith("/og/")) continue;
+  if (!/\.(html|css|js|webmanifest)$/.test(rel) || rel.startsWith("/og/")) continue;
 
   const text = await readFile(file, "utf8");
   if (rel.endsWith(".html")) pages++;
