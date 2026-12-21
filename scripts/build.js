@@ -236,9 +236,6 @@ await out("404.html", `<!DOCTYPE html>
 `);
 await out("sitemap.xml", sitemap());
 await out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-// Only the language pages go through the Pages Function (it rewrites the preview
-// tags of shared links); assets, images and the root stay purely static.
-await out("_routes.json", JSON.stringify({ version: 1, include: LANGS.map((l) => `/${l}/*`), exclude: [] }, null, 2));
 await out("_headers", `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n`);
 
 let images = 0;

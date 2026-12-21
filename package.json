@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node scripts/build.js",
-    "dev": "node scripts/build.js && wrangler pages dev dist --ip 0.0.0.0 --port 8788",
-    "serve": "wrangler pages dev dist --ip 0.0.0.0 --port 8788",
+    "dev": "node scripts/build.js && wrangler dev --ip 0.0.0.0 --port 8788",
+    "serve": "wrangler dev --ip 0.0.0.0 --port 8788",
     "check": "node scripts/check.js"
   },
   "license": "MIT",
