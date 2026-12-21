@@ -29,7 +29,7 @@
     "more": "Plus",
     "meter": "Niveau de batterie sociale",
     "install": "Installer",
-    "iosHint": "Pour installer : touchez Partager, puis « Sur l’écran d’accueil ».",
+    "iosHint": "Pour installer : touchez le partage du navigateur (↑ dans la barre d’adresse ou le menu ⋯), pas le bouton du site, puis « Sur l’écran d’accueil » (faites défiler ou ouvrez « Plus »).",
     "close": "Fermer",
     "updateAvailable": "Nouvelle version disponible",
     "update": "Mettre à jour",

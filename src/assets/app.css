@@ -500,8 +500,8 @@ html[data-theme="spooky"] .backdrop::after { content: ""; position: absolute; le
 @keyframes lights { 0% { opacity: 1; } 20% { opacity: .2; } 25% { opacity: 1; } 60% { opacity: .5; } 65% { opacity: 1; } }
 html[data-theme="spooky"] .topbar { margin-top: 30px; }
 html[data-theme="spooky"] .card { box-shadow: 0 0 30px #ff2a1a55; }
-html[data-theme="spooky"] .card-title { color: transparent; -webkit-text-stroke: 1.5px #ff2a1a; text-shadow: 0 0 18px #ff2a1a; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1.8rem, 8vw, 3rem); line-height: 1; border-top: 2px solid #ff2a1a; border-bottom: 2px solid #ff2a1a; padding: .15em 0; animation: flicker 5s infinite; }
-@keyframes flicker { 0%, 19%, 22%, 62%, 64%, 100% { opacity: 1; } 20%, 63% { opacity: .35; } }
+html[data-theme="spooky"] .card-title { color: transparent; -webkit-text-stroke: 1.5px #ff2a1a; text-shadow: 0 0 18px #ff2a1a; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1.8rem, 8vw, 3rem); line-height: 1; border-top: 2px solid #ff2a1a; border-bottom: 2px solid #ff2a1a; padding: .15em 0; animation: flicker 10s infinite; }
+@keyframes flicker { 0%, 17%, 25%, 60%, 68%, 100% { opacity: 1; } 21%, 64% { opacity: .45; } }
 html[data-theme="spooky"] .battery { border-radius: 0; box-shadow: 0 0 14px #ff2a1a88; }
 html[data-theme="spooky"] .fill { border-radius: 0; box-shadow: 0 0 18px #ff2a1a; }
 html[data-theme="spooky"] .cap { border-radius: 0; }
@@ -679,7 +679,8 @@ html.egg-aura .card { animation: aura 1.8s ease-out; }
 }
 /* Stranger Things at 0%: the Upside Down */
 html.egg-upside body { transform: rotate(180deg); transition: transform .5s; }
-html.egg-upside .stage { animation: flicker .35s steps(2) 6; }
+html.egg-upside .stage { animation: flicker-slow 2s ease-in-out 1; }
+@keyframes flicker-slow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 /* shake */
 html.egg-shake .card { animation: shake .15s linear 4; }
 /* airplane mode (Konami code) */

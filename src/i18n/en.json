@@ -29,7 +29,7 @@
     "more": "More",
     "meter": "Social battery level",
     "install": "Install",
-    "iosHint": "To install: tap Share, then “Add to Home Screen”.",
+    "iosHint": "To install: tap the browser’s share icon (↑ in the address bar or the ⋯ menu), not the site’s button, then “Add to Home Screen” (scroll the list or open “More”).",
     "close": "Close",
     "updateAvailable": "New version available",
     "update": "Update",
