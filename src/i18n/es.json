@@ -29,7 +29,7 @@
     "more": "Más",
     "meter": "Nivel de batería social",
     "install": "Instalar",
-    "iosHint": "Para instalar: en Safari, toca el icono de compartir del navegador (cuadrado con ↑, en la barra o en el menú ⋯), no el botón del sitio, desplaza la lista y toca “Añadir a pantalla de inicio”.",
+    "iosHint": "Para instalar: toca el compartir del navegador (↑ en la barra de direcciones o en el menú ⋯), no el botón del sitio, y luego “Añadir a pantalla de inicio” (desplaza la lista o abre “Más”).",
     "close": "Cerrar",
     "updateAvailable": "Nueva versión disponible",
     "update": "Actualizar",
