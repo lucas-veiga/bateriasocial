@@ -607,9 +607,6 @@ html[data-theme="aquarium"] {
 }
 html[data-theme="aquarium"] .backdrop { background-image: radial-gradient(circle, #ffffff55 3px, transparent 4px), radial-gradient(circle, #ffffff33 6px, transparent 7px); background-size: 90px 140px, 170px 230px; animation: bubbles 9s linear infinite; }
 @keyframes bubbles { to { background-position: 0 -140px, 0 -460px; } }
-html[data-theme="aquarium"] .backdrop::before, html[data-theme="aquarium"] .backdrop::after { position: absolute; font-size: 2.6rem; }
-html[data-theme="aquarium"] .backdrop::before { content: "🐟"; top: 22%; animation: swim-r 14s linear infinite; }
-html[data-theme="aquarium"] .backdrop::after { content: "🐠"; top: 68%; animation: swim-l 19s linear infinite; }
 @keyframes swim-r { from { left: -10%; transform: scaleX(-1); } to { left: 110%; transform: scaleX(-1); } }
 @keyframes swim-l { from { left: 110%; } to { left: -10%; } }
 html[data-theme="aquarium"] .card { backdrop-filter: blur(4px); box-shadow: inset 0 -40px 0 #f2d59a, 0 10px 30px #0004; padding-bottom: 3rem; }
@@ -703,3 +700,31 @@ html.egg-airplane .readout { font-size: clamp(4rem, 20vw, 8rem); cursor: pointer
 .egg-dev ul { margin: 0; padding-left: 1.1rem; }
 .egg-dev .btn { justify-self: end; background: #0b0f0b; color: #33ff66; border-color: #33ff66; }
 @media (prefers-reduced-motion: reduce) { html.egg-upside body { transform: none; } }
+
+/* battery saver (2 min idle at 5%) */
+html.egg-saver { filter: grayscale(1); transition: filter 1.5s; }
+/* 20 fast taps: confetti */
+.egg-confetti { position: fixed; z-index: 50; width: 9px; height: 14px; margin: -7px 0 0 -4px; border-radius: 2px; pointer-events: none; }
+html.egg-burst .battery { animation: swell .5s ease-out; }
+/* pill box leaflet */
+.egg-leaflet-btn { margin-top: .6rem; }
+.egg-dev.egg-leaflet { background: #fff; color: #1b2a4a; border-color: #1b2a4a; border-top: 10px solid #e30613; font: 400 .95rem/1.45 "Nunito", system-ui, sans-serif; }
+.egg-dev.egg-leaflet .btn { background: #fff; color: #1b2a4a; border-color: #1b2a4a; }
+/* Harry Potter: lumos / nox */
+html.egg-lumos .backdrop { background: radial-gradient(circle at 50% 30%, #fff6d0ee, #ffe9a055 45%, transparent 75%); }
+html.egg-nox .backdrop { background: #000d; }
+/* shared SOS */
+.egg-sos { flex-basis: 100%; font-weight: 700; }
+/* aquarium fish (tap to scare); at 0% only a bubble is left */
+.egg-tank { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+html[data-theme="aquarium"] .egg-tank { display: block; }
+.egg-fish { position: absolute; font-size: 2.6rem; pointer-events: auto; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.egg-fish.a { top: 22%; animation: swim-r 14s linear infinite; }
+.egg-fish.b { top: 68%; animation: swim-l 19s linear infinite; }
+.egg-fish.flee { animation: flee .7s ease-in forwards; }
+@keyframes flee { to { transform: translate(60vw, -30vh) scale(.3); opacity: 0; } }
+html[data-theme="aquarium"][data-level="0"] .egg-fish { display: none; }
+html[data-theme="aquarium"][data-level="0"] .backdrop { background-image: radial-gradient(circle, #ffffff77 9px, transparent 10px); background-size: 100% 100%; background-repeat: no-repeat; animation: one-bubble 7s ease-in infinite; }
+@keyframes one-bubble { from { background-position: 50% 120vh; } to { background-position: 50% -20vh; } }
+html.showing .egg-leaflet-btn, html.showing .egg-tank { display: none !important; }
+

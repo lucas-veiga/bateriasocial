@@ -85,6 +85,32 @@
     "introvertDay": "Feliz Dia Mundial do Introvertido! 🎉 Comemore em silêncio.",
     "lateNight": "100% às {time}? Vai dormir.",
     "mute": "Silenciar efeitos",
-    "unmute": "Ativar efeitos sonoros"
+    "unmute": "Ativar efeitos sonoros",
+    "saver": "🪫 Modo economia de bateria social ativado.",
+    "pop": "💥 Pop! A bateria estourou. Já trocamos por uma nova.",
+    "friday": "100% numa sexta à noite? Quem é você?",
+    "monday": "Normal. É segunda-feira.",
+    "away": "Você ficou fora por {t}. Recarregou?",
+    "birthday": {
+      "one": "🎂 Hoje a Bateria Social faz {n} ano! Comemore sem festa.",
+      "other": "🎂 Hoje a Bateria Social faz {n} anos! Comemore sem festa."
+    },
+    "signature": "— enviado da minha bateria social",
+    "sneakOut": "👋 Saí de fininho",
+    "console": "Curioso, né? 🔋 O código é aberto e aceita temas novos: {repo}",
+    "farm0": "Você desmaiou. Acordou em casa e perdeu 10% do seu dinheiro social.",
+    "orkut100": "💬 Alguém escreveu um depoimento: “pessoa muito sociável ❤️”",
+    "orkut0": "Você tem 0 fãs.",
+    "news0": "URGENTE: pessoa cancela todos os compromissos",
+    "leafletBtn": "📄 Bula",
+    "leafletTitle": "Bula",
+    "leaflet": [
+      "Indicações: dias longos, grupos grandes, “só um minutinho”.",
+      "Contraindicações: festas surpresa, chamadas de vídeo sem aviso, áudios de 5 minutos.",
+      "Posologia: 1 rolê por semana, com intervalo mínimo de 7 dias.",
+      "Efeitos colaterais: vontade súbita de ir embora."
+    ],
+    "sos": "🆘 Pedido de socorro social recebido. Envie silêncio, um lanche e nenhuma pergunta.",
+    "tooMuch": "{n}% não existe. Ninguém tem tanta energia assim."
   }
 }

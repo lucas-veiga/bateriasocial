@@ -85,6 +85,32 @@
     "introvertDay": "¡Feliz Día Mundial del Introvertido! 🎉 Celébralo en silencio.",
     "lateNight": "¿100% a las {time}? Vete a dormir.",
     "mute": "Silenciar efectos",
-    "unmute": "Activar efectos de sonido"
+    "unmute": "Activar efectos de sonido",
+    "saver": "🪫 Modo ahorro de batería social activado.",
+    "pop": "💥 ¡Pum! La batería explotó. Ya la cambiamos por una nueva.",
+    "friday": "¿100% un viernes por la noche? ¿Quién eres?",
+    "monday": "Normal. Es lunes.",
+    "away": "Estuviste fuera {t}. ¿Recargaste?",
+    "birthday": {
+      "one": "🎂 ¡Batería Social cumple {n} año hoy! Celébralo sin fiesta.",
+      "other": "🎂 ¡Batería Social cumple {n} años hoy! Celébralo sin fiesta."
+    },
+    "signature": "— enviado desde mi batería social",
+    "sneakOut": "👋 Me fui sin avisar",
+    "console": "Curioso, ¿eh? 🔋 El código es abierto y acepta temas nuevos: {repo}",
+    "farm0": "Te desmayaste. Despertaste en casa y perdiste el 10% de tu dinero social.",
+    "orkut100": "💬 Alguien te escribió un testimonio: “persona muy sociable ❤️”",
+    "orkut0": "Tienes 0 fans.",
+    "news0": "ÚLTIMA HORA: persona cancela todos sus compromisos",
+    "leafletBtn": "📄 Prospecto",
+    "leafletTitle": "Prospecto",
+    "leaflet": [
+      "Indicaciones: días largos, grupos grandes, “solo un minutito”.",
+      "Contraindicaciones: fiestas sorpresa, videollamadas sin aviso, audios de 5 minutos.",
+      "Posología: 1 salida por semana, con un intervalo mínimo de 7 días.",
+      "Efectos secundarios: ganas repentinas de irse."
+    ],
+    "sos": "🆘 Pedido de auxilio social recibido. Envía silencio, algo de comer y ninguna pregunta.",
+    "tooMuch": "{n}% no existe. Nadie tiene tanta energía."
   }
 }

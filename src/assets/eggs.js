@@ -10,9 +10,15 @@ const SWIPES = KONAMI.slice(0, 8);
 // World Introvert Day.
 export const isIntrovertDay = (d) => d.getMonth() === 0 && d.getDate() === 2;
 const isLateNight = (d) => d.getHours() < 5;
+const isFridayNight = (d) => d.getDay() === 5 && d.getHours() >= 18;
+const isMondayMorning = (d) => d.getDay() === 1 && d.getHours() < 12;
+// The site went live on 2026-12-21.
+const BIRTH_YEAR = 2026;
+const birthdayAge = (d) => (d.getMonth() === 11 && d.getDate() === 21 ? d.getFullYear() - BIRTH_YEAR : 0);
+const REPO = "https://github.com/lucas-veiga/bateriasocial";
 
 export function initEggs(ctx) {
-  const { app, root, $, store, toast, THEMES, LEVELS, getLevel, getTheme, setLevel, rerender } = ctx;
+  const { app, root, $, store, toast, THEMES, LEVELS, SOS, getLevel, getTheme, setLevel, rerender, tierColor } = ctx;
   const E = app.eggs;
   const now = () => new Date();
   const showing = () => root.classList.contains("showing");
@@ -83,6 +89,11 @@ export function initEggs(ctx) {
     error: () => { tone(220, 0.15); tone(150, 0.3, { at: 0.15 }); },
     blip: () => [880, 1320].forEach((f, i) => tone(f, 0.06, { at: i * 0.07 })),
     shake: () => { for (let i = 0; i < 4; i++) noise(0.05, { at: i * 0.07, gain: 0.08, freq: 1200 }); },
+    pop: () => { noise(0.25, { gain: 0.2, freq: 800 }); tone(1200, 0.2, { type: "sine", to: 300, gain: 0.08 }); },
+    lumos: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.25, { type: "sine", at: i * 0.07, gain: 0.06 })),
+    nox: () => tone(392, 0.6, { type: "sine", to: 98, gain: 0.1 }),
+    paper: () => { for (let i = 0; i < 3; i++) noise(0.09, { at: i * 0.08, gain: 0.05, freq: 5000 }); },
+    splash: () => { noise(0.3, { gain: 0.08, freq: 700 }); tone(600, 0.15, { type: "sine", to: 1400, gain: 0.05 }); },
   };
   const play = (name) => { try { SOUNDS[name](); } catch {} };
 
@@ -130,17 +141,78 @@ export function initEggs(ctx) {
       return;
     }
     if (theme === "power" && level === 100) $("readout").textContent = E.over9000;
-    if (t < sudoUntil && theme === "terminal") $("phrase").textContent = E.sudo;
-    else if (t < panicUntil && level === 0) $("phrase").textContent = E.panic;
-    else if (level === 100 && isLateNight(now()) && !showing()) {
-      $("phrase").textContent = E.lateNight.replace("{time}", now().toLocaleTimeString(app.lang, { hour: "2-digit", minute: "2-digit" }));
+    const d = now();
+    const phrase = (text) => { $("phrase").textContent = text; };
+    if (t < sudoUntil && theme === "terminal") phrase(E.sudo);
+    else if (t < panicUntil && level === 0) phrase(E.panic);
+    else if (theme === "farm" && level === 0) phrase(E.farm0);
+    else if (theme === "newspaper" && level === 0) phrase(E.news0);
+    else if (!showing() && level === 0 && isMondayMorning(d)) phrase(E.monday);
+    else if (!showing() && level === 100 && isLateNight(d)) {
+      phrase(E.lateNight.replace("{time}", d.toLocaleTimeString(app.lang, { hour: "2-digit", minute: "2-digit" })));
+    } else if (!showing() && level === 100 && isFridayNight(d)) phrase(E.friday);
+    const line = (text) => {
+      const span = document.createElement("span");
+      span.className = "egg-line";
+      span.textContent = text;
+      $("phrase").append(span);
+    };
+    if (theme === "receipt" && level === 0) line(E.change);
+    if (theme === "social2005" && level === 100) line(E.orkut100);
+    if (theme === "social2005" && level === 0) line(E.orkut0);
+    leafletButton(theme === "medicine");
+    favicon(level);
+    saverTimer(level);
+  }
+
+  // ---------- favicon shows the current level ----------
+  const icon = document.querySelector('link[rel="icon"]');
+  let iconLevel = null;
+  function favicon(level) {
+    if (!icon || level === iconLevel) return;
+    iconLevel = level;
+    const w = Math.max(1, Math.round((level / 100) * 40));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="16" width="50" height="32" rx="6" fill="#fff" stroke="#1d1d1f" stroke-width="5"/><rect x="56" y="25" width="6" height="14" rx="2" fill="#1d1d1f"/><rect x="9" y="21" width="${w}" height="22" rx="3" fill="${tierColor(level)}"/></svg>`;
+    icon.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+
+  // ---------- battery saver: 2 minutes idle at 5% ----------
+  let saverTimeout = null;
+  function saverTimer(level) {
+    clearTimeout(saverTimeout);
+    if (level !== 5 || showing() || airplane) { root.classList.remove("egg-saver"); return; }
+    saverTimeout = setTimeout(() => {
+      if (getLevel() !== 5 || showing()) return;
+      root.classList.add("egg-saver");
+      toast(E.saver);
+      vibe(60);
+    }, 120000);
+  }
+  const wake = () => {
+    if (!root.classList.contains("egg-saver")) return;
+    root.classList.remove("egg-saver");
+    saverTimer(getLevel());
+  };
+  document.addEventListener("pointerdown", wake);
+  document.addEventListener("keydown", wake);
+
+  // ---------- pill box: the patient leaflet ----------
+  let leafletBtn = null;
+  function leafletButton(show) {
+    if (!show && !leafletBtn) return;
+    if (!leafletBtn) {
+      leafletBtn = document.createElement("button");
+      leafletBtn.type = "button";
+      leafletBtn.className = "btn small egg-leaflet-btn";
+      leafletBtn.textContent = E.leafletBtn;
+      leafletBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        play("paper");
+        dialog("egg-leaflet", `📄 ${E.leafletTitle}`, E.leaflet);
+      });
+      document.querySelector(".card").append(leafletBtn);
     }
-    if (theme === "receipt" && level === 0) {
-      const line = document.createElement("span");
-      line.className = "egg-line";
-      line.textContent = E.change;
-      $("phrase").append(line);
-    }
+    leafletBtn.hidden = !show;
   }
 
   // ---------- level changes ----------
@@ -190,6 +262,7 @@ export function initEggs(ctx) {
   }
 
   function onTheme(from, to) {
+    if (to !== "wizard") root.classList.remove("egg-lumos", "egg-nox");
     if (showing() || from === to) return;
     if (to === "pocket") { toast(E.wild); play("wild"); vibe([40, 60, 40]); }
     if (to === "cdrom") play("cd");
@@ -226,8 +299,12 @@ export function initEggs(ctx) {
   let holdTimer = null;
   let holdStart = null;
   const cancelHold = () => { clearTimeout(holdTimer); holdTimer = null; };
+  let taps = [];
   meter.addEventListener("pointerdown", (e) => {
     if (showing() || airplane) return;
+    const t = Date.now();
+    taps = [...taps.filter((x) => t - x < 5000), t];
+    if (taps.length >= 20) { taps = []; burst(); }
     holdStart = { x: e.clientX, y: e.clientY };
     cancelHold();
     holdTimer = setTimeout(() => {
@@ -262,8 +339,16 @@ export function initEggs(ctx) {
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     // sudo, in the terminal theme (also typed in the message field)
     if (key.length === 1) {
-      typed = (typed + key).slice(-4);
-      if (typed === "sudo" && getTheme() === "terminal" && !showing()) {
+      typed = (typed + key).slice(-5);
+      if (getTheme() === "wizard" && !showing() && (typed.endsWith("lumos") || typed.endsWith("nox"))) {
+        const lumos = typed.endsWith("lumos");
+        typed = "";
+        root.classList.toggle("egg-lumos", lumos);
+        root.classList.toggle("egg-nox", !lumos);
+        play(lumos ? "lumos" : "nox");
+        vibe(40);
+      }
+      if (typed.endsWith("sudo") && getTheme() === "terminal" && !showing()) {
         typed = "";
         sudoUntil = Date.now() + 4000;
         play("error");
@@ -306,20 +391,27 @@ export function initEggs(ctx) {
     if (titleTaps.length >= 7) { titleTaps = []; devMode(); }
   });
   function devMode() {
-    $("egg-dev")?.remove();
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const values = { n: rnd(1, 6), e: rnd(12, 60), p: rnd(1, 4), m: rnd(18, 55) };
+    dialog("egg-dev", `🛠️ ${E.devTitle}`, E.dev.map((line) => line.replace(/\{(\w)\}/g, (_, k) => values[k])));
+    toast(E.devToast);
+    play("blip");
+    vibe([20, 40, 20]);
+  }
+  function dialog(id, title, lines) {
+    $("egg-dev")?.remove();
+    $("egg-leaflet")?.remove();
     const box = document.createElement("div");
-    box.id = "egg-dev";
-    box.className = "egg-dev";
+    box.id = id;
+    box.className = `egg-dev ${id}`;
     box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", E.devTitle);
+    box.setAttribute("aria-label", title);
     const h = document.createElement("strong");
-    h.textContent = `🛠️ ${E.devTitle}`;
+    h.textContent = title;
     const ul = document.createElement("ul");
-    for (const line of E.dev) {
+    for (const line of lines) {
       const li = document.createElement("li");
-      li.textContent = line.replace(/\{(\w)\}/g, (_, k) => values[k]);
+      li.textContent = line;
       ul.append(li);
     }
     const close = document.createElement("button");
@@ -332,9 +424,6 @@ export function initEggs(ctx) {
     document.addEventListener("keydown", onEsc);
     box.append(h, ul, close);
     document.body.append(box);
-    toast(E.devToast);
-    play("blip");
-    vibe([20, 40, 20]);
     close.focus();
   }
 
@@ -362,11 +451,99 @@ export function initEggs(ctx) {
     });
   }
 
-  // ---------- World Introvert Day banner ----------
-  if (isIntrovertDay(now())) {
+  // ---------- 20 fast taps: the battery bursts into confetti ----------
+  function burst() {
+    const r = meter.querySelector(".battery").getBoundingClientRect();
+    const colors = ["#e5383b", "#f2c230", "#2fbf4a", "#3a86ff", "#ff6fb5", "#ffffff"];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) {
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement("i");
+        c.className = "egg-confetti";
+        c.style.left = `${r.left + r.width / 2}px`;
+        c.style.top = `${r.top + r.height / 2}px`;
+        c.style.background = colors[i % colors.length];
+        document.body.append(c);
+        const a = Math.random() * Math.PI * 2;
+        const d = 80 + Math.random() * 180;
+        c.animate([
+          { transform: "translate(0, 0) rotate(0)", opacity: 1 },
+          { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 120}px) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+        ], { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => c.remove();
+      }
+      flash("egg-burst", 500);
+    }
+    toast(E.pop);
+    play("pop");
+    vibe([80, 30, 30]);
+  }
+
+  // ---------- aquarium: fish you can scare away; at 0% only a bubble ----------
+  const tank = document.createElement("div");
+  tank.className = "egg-tank";
+  tank.setAttribute("aria-hidden", "true");
+  for (const [cls, emoji] of [["egg-fish a", "🐟"], ["egg-fish b", "🐠"]]) {
+    const f = document.createElement("span");
+    f.className = cls;
+    f.textContent = emoji;
+    f.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (f.classList.contains("flee")) return;
+      f.classList.add("flee");
+      play("splash");
+      setTimeout(() => f.classList.remove("flee"), 2500);
+    });
+    tank.append(f);
+  }
+  document.body.prepend(tank);
+
+  // ---------- leaving the tab at 0% ----------
+  let hiddenAt = 0;
+  let title = document.title;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      hiddenAt = Date.now();
+      title = document.title;
+      if (getLevel() === 0 && !showing()) document.title = E.sneakOut;
+      return;
+    }
+    document.title = title;
+    const hours = Math.floor((Date.now() - hiddenAt) / 3600000);
+    if (hiddenAt && hours >= 1 && !showing()) {
+      const t = new Intl.NumberFormat(app.lang, { style: "unit", unit: "hour", unitDisplay: "long" }).format(hours);
+      toast(E.away.replace("{t}", t));
+    }
+  });
+
+  // ---------- copying the phrase signs it ----------
+  document.addEventListener("copy", (e) => {
+    const sel = getSelection();
+    const text = sel?.toString().trim();
+    if (!text || !sel.anchorNode || !$("phrase").contains(sel.anchorNode)) return;
+    e.clipboardData.setData("text/plain", `${text}\n${E.signature}`);
+    e.preventDefault();
+  });
+
+  // ---------- a word for whoever opens the developer tools ----------
+  console.log(`%c${E.console.replace("{repo}", REPO)}`, "font: 700 14px/1.5 sans-serif; color: #2fbf4a;");
+
+  // ---------- a shared "help" gets a joke ----------
+  const shared = new URLSearchParams(location.search);
+  if (shared.has("s") && SOS.test(shared.get("m") ?? "")) {
+    const joke = document.createElement("span");
+    joke.className = "egg-sos";
+    joke.textContent = E.sos;
+    $("shared-banner").append(joke);
+  }
+
+  // ---------- banners: World Introvert Day, the site's birthday ----------
+  const age = birthdayAge(now());
+  const bannerText = isIntrovertDay(now()) ? E.introvertDay
+    : age > 0 ? E.birthday[new Intl.PluralRules(app.lang).select(age) === "one" ? "one" : "other"].replace("{n}", age) : null;
+  if (bannerText) {
     const banner = document.createElement("p");
     banner.className = "egg-banner";
-    banner.textContent = E.introvertDay;
+    banner.textContent = bannerText;
     document.querySelector(".stage").prepend(banner);
   }
 

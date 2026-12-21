@@ -196,6 +196,10 @@ export const THEMES = {
 
 export const THEME_IDS = Object.keys(THEMES);
 
+// A shared message that only asks for help ("socorro", "help"…) gets a joke:
+// in the page (src/assets/eggs.js) and in the link preview (src/worker/index.js).
+export const SOS = /^\s*(help|socorro|ajuda|ayuda|aide|au secours|hilfe|aiuto|sos)\s*!*\s*$/i;
+
 export const themeName = (id, lang) => THEMES[id].name[lang] ?? THEMES[id].name.en;
 
 // Tier colors for the bar; themes may override in CSS (web) — the share image uses these.

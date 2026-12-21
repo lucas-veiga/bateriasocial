@@ -85,6 +85,32 @@
     "introvertDay": "Frohen Welt-Introvertierten-Tag! 🎉 Feiere leise.",
     "lateNight": "100 % um {time}? Geh schlafen.",
     "mute": "Effekte stummschalten",
-    "unmute": "Soundeffekte einschalten"
+    "unmute": "Soundeffekte einschalten",
+    "saver": "🪫 Sozialer Energiesparmodus aktiviert.",
+    "pop": "💥 Peng! Die Batterie ist geplatzt. Wir haben sie ersetzt.",
+    "friday": "100 % an einem Freitagabend? Wer bist du?",
+    "monday": "Normal. Es ist Montag.",
+    "away": "Du warst {t} weg. Aufgeladen?",
+    "birthday": {
+      "one": "🎂 Soziale Batterie wird heute {n} Jahr alt! Feiere ohne Party.",
+      "other": "🎂 Soziale Batterie wird heute {n} Jahre alt! Feiere ohne Party."
+    },
+    "signature": "— gesendet von meiner sozialen Batterie",
+    "sneakOut": "👋 Still und leise gegangen",
+    "console": "Neugierig? 🔋 Der Code ist offen und freut sich über neue Designs: {repo}",
+    "farm0": "Du bist umgekippt. Zu Hause aufgewacht und 10 % deines sozialen Geldes verloren.",
+    "orkut100": "💬 Jemand hat dir ein Testimonial geschrieben: „sehr gesellige Person ❤️“",
+    "orkut0": "Du hast 0 Fans.",
+    "news0": "EILMELDUNG: Person sagt alle Termine ab",
+    "leafletBtn": "📄 Beipackzettel",
+    "leafletTitle": "Beipackzettel",
+    "leaflet": [
+      "Anwendungsgebiete: lange Tage, große Gruppen, „nur kurz“.",
+      "Gegenanzeigen: Überraschungspartys, unangekündigte Videoanrufe, 5-Minuten-Sprachnachrichten.",
+      "Dosierung: 1 Treffen pro Woche, mindestens 7 Tage Abstand.",
+      "Nebenwirkungen: plötzlicher Drang zu gehen."
+    ],
+    "sos": "🆘 Sozialer Notruf erhalten. Schick Ruhe, einen Snack und keine Fragen.",
+    "tooMuch": "{n} % gibt es nicht. So viel Energie hat niemand."
   }
 }
