@@ -4,6 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_THEME, LANGS, LEVELS, THEMES, THEME_IDS, themeName, tier } from "../src/shared.js";
+import { FONTS, fontFile, fontsCss } from "./fonts.js";
 import { renderOg } from "./og.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,6 +67,7 @@ function appPage(lang, level) {
 <html lang="${lang}" data-theme="${DEFAULT_THEME}" data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
   <head>
     ${head({ lang, title, description, path, image: ogPath(lang, DEFAULT_THEME, shown), level })}
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="/assets/app.css">
     <script>try{var t=new URLSearchParams(location.search).get("t")||localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <script type="module" src="/assets/app.js"></script>
@@ -137,6 +139,7 @@ function rootPage() {
 <html lang="${DEFAULT_LANG}" data-theme="${DEFAULT_THEME}">
   <head>
     ${head({ lang: DEFAULT_LANG, title: t.title, description: t.description, path: "/", image: ogPath(DEFAULT_LANG, DEFAULT_THEME, DEFAULT_LEVEL), level: null })}
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="/assets/app.css">
     <script>(function(){var L=${jsonForScript(LANGS)};var p;try{p=localStorage.getItem("lang")}catch(e){}if(!p){var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length&&!p;i++){var c=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0)p=c}}location.replace("/"+(p||${jsonForScript(DEFAULT_LANG)})+"/"+location.search)})()</script>
   </head>
@@ -182,12 +185,10 @@ await cp(join(ROOT, "src/shared.js"), join(DIST, "assets/shared.js"));
 await cp(join(ROOT, "src/i18n"), join(DIST, "assets/i18n"), { recursive: true });
 
 // Web fonts (woff2, latin subset) used by the themes.
-const FONTS = { "nunito": [400, 800, 900], "fredoka": [500, 700], "press-start-2p": [400], "vt323": [400], "bangers": [400], "anton": [400], "pirata-one": [400] };
-for (const [pkg, weights] of Object.entries(FONTS)) {
-  for (const w of weights) {
-    await cp(join(ROOT, `node_modules/@fontsource/${pkg}/files/${pkg}-latin-${w}-normal.woff2`), join(DIST, `assets/fonts/${pkg}-${w}.woff2`));
-  }
+for (const { pkg, weights } of FONTS) {
+  for (const w of weights) await cp(join(ROOT, fontFile(pkg, w, "woff2")), join(DIST, `assets/fonts/${pkg}-${w}.woff2`));
 }
+await out("assets/fonts.css", fontsCss());
 
 await out("index.html", rootPage());
 for (const lang of LANGS) {
@@ -195,7 +196,8 @@ for (const lang of LANGS) {
   for (const level of LEVELS) await out(`${lang}/${level}/index.html`, appPage(lang, level));
 }
 await out("404.html", `<!DOCTYPE html>
-<html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 — 0%</title><link rel="stylesheet" href="/assets/app.css"></head>
+<html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 — 0%</title><link rel="stylesheet" href="/assets/fonts.css">
+    <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/app.css"></head>
 <body><main class="stage"><section class="card"><p class="card-title">user@social:~$ cd ???: page not found</p><p class="readout">404</p><p class="phrase">${LANGS.map((l) => `<a href="/${l}/" lang="${l}" style="color:inherit;margin:0 .4em">${esc(i18n[l].siteName)}</a>`).join(" ")}</p></section></main></body></html>
 `);
 await out("sitemap.xml", sitemap());

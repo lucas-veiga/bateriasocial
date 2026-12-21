@@ -1,15 +1,3 @@
-/* ---------- fonts (self-hosted, latin subset) ---------- */
-@font-face { font-family: "Nunito"; src: url(/assets/fonts/nunito-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url(/assets/fonts/nunito-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url(/assets/fonts/nunito-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url(/assets/fonts/fredoka-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
-@font-face { font-family: "Fredoka"; src: url(/assets/fonts/fredoka-700.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
-@font-face { font-family: "Press Start 2P"; src: url(/assets/fonts/press-start-2p-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "VT323"; src: url(/assets/fonts/vt323-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Bangers"; src: url(/assets/fonts/bangers-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Anton"; src: url(/assets/fonts/anton-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Pirata One"; src: url(/assets/fonts/pirata-one-400.woff2) format("woff2"); font-display: swap; }
-
 /* ---------- base ---------- */
 :root {
   --bg: #f4f1ea; --bg-image: none; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70;
@@ -37,6 +25,8 @@ body {
 }
 .backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 .topbar, .stage, .about, .theme-panel { position: relative; z-index: 1; }
+/* The language menu opens over the card, which comes later in the page. */
+.topbar { z-index: 10; }
 
 button, input, summary { font: inherit; color: inherit; }
 .btn {
@@ -356,3 +346,254 @@ html[data-theme="terminal"] .meter-row { justify-content: flex-start; }
 /* ---------- classic (default) ---------- */
 html[data-theme="classic"] .card { box-shadow: 8px 8px 0 var(--border); }
 html[data-theme="classic"] .btn, html[data-theme="classic"] .step { box-shadow: 3px 3px 0 var(--border); }
+
+/* ---------- retro synth (sunset, chrome, neon grid) ---------- */
+html[data-theme="synth"] {
+  color-scheme: dark;
+  --bg: #1a0b2e; --card: #2b1055cc; --ink: #ffe6ff; --border: #ff2fd6; --accent: #29f0ff; --radius: 14px; --border-w: 3px;
+  --font: "Nunito", sans-serif; --title-font: "Audiowide", sans-serif; --readout-font: "Audiowide", sans-serif;
+  --btn-bg: #1a0b2e; --btn-ink: #ffe6ff; --btn-primary: #ff2fd6; --btn-primary-ink: #1a0b2e;
+  --c-full: #29f0ff; --c-good: #29f0ff; --c-mid: #ff2fd6; --c-low: #ff2fd6; --c-critical: #ffb84d; --c-empty: #4a1466;
+  --bg-image: linear-gradient(180deg, #1a0b2e 0%, #3a0f5c 45%, #7a1a7a 62%, #1a0b2e 62%);
+  --fill-image: linear-gradient(90deg, #ff2fd6, #29f0ff);
+}
+html[data-theme="synth"] .backdrop::before {
+  content: ""; position: absolute; left: 50%; top: 30vh; width: 46vmin; height: 46vmin; transform: translate(-50%, -50%); border-radius: 50%;
+  background: linear-gradient(180deg, #ffe14d, #ff6b6b 55%, #ff2fd6);
+  -webkit-mask: linear-gradient(180deg, #000 50%, transparent 50% 54%, #000 54% 62%, transparent 62% 66%, #000 66% 74%, transparent 74% 79%, #000 79% 87%, transparent 87% 93%, #000 93%);
+  mask: linear-gradient(180deg, #000 50%, transparent 50% 54%, #000 54% 62%, transparent 62% 66%, #000 66% 74%, transparent 74% 79%, #000 79% 87%, transparent 87% 93%, #000 93%);
+}
+html[data-theme="synth"] .backdrop::after {
+  content: ""; position: absolute; left: -50%; right: -50%; bottom: 0; height: 38vh; transform: perspective(300px) rotateX(60deg); transform-origin: bottom;
+  background-image: linear-gradient(#ff2fd6 2px, transparent 2px), linear-gradient(90deg, #ff2fd6 2px, transparent 2px); background-size: 60px 60px;
+  animation: grid-run 1.2s linear infinite; opacity: .8;
+}
+@keyframes grid-run { to { background-position: 0 60px; } }
+html[data-theme="synth"] .card { box-shadow: 0 0 24px #ff2fd6aa, inset 0 0 24px #ff2fd644; backdrop-filter: blur(3px); }
+html[data-theme="synth"] .card-title { background: linear-gradient(180deg, #fff 0%, #9fe8ff 45%, #3a2d7a 50%, #ff9de9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 400; letter-spacing: .06em; filter: drop-shadow(0 0 6px #ff2fd6); }
+html[data-theme="synth"] .readout { font-weight: 400; color: #29f0ff; text-shadow: 0 0 14px #29f0ff, 3px 3px 0 #ff2fd6; font-style: italic; }
+html[data-theme="synth"] .battery { box-shadow: 0 0 14px #ff2fd6; }
+html[data-theme="synth"] .about { background: #1a0b2ecc; border-radius: 16px; width: calc(100% - 2rem); margin-bottom: 3rem; }
+
+/* ---------- cyberpunk (yellow, glitch, cut corners) ---------- */
+html[data-theme="cyberpunk"] {
+  color-scheme: dark;
+  --bg: #0d0d12; --card: #fcee0a; --ink: #0d0d12; --border: #0d0d12; --accent: #ff003c; --radius: 0px; --border-w: 4px;
+  --font: "Nunito", sans-serif; --title-font: "Orbitron", sans-serif; --readout-font: "Orbitron", sans-serif;
+  --btn-bg: #0d0d12; --btn-ink: #fcee0a; --btn-primary: #ff003c; --btn-primary-ink: #fcee0a;
+  --c-full: #00f0ff; --c-good: #00f0ff; --c-mid: #ff003c; --c-low: #ff003c; --c-critical: #ff003c; --c-empty: #3a3a10;
+  --bg-image: repeating-linear-gradient(0deg, #00f0ff14 0 1px, transparent 1px 6px), radial-gradient(circle at 80% 0%, #ff003c33, transparent 50%);
+  --battery-bg: #0d0d12;
+}
+html[data-theme="cyberpunk"] .card { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); box-shadow: none; }
+html[data-theme="cyberpunk"] .card-title { color: #0d0d12; font-size: clamp(1rem, 4vw, 1.5rem); letter-spacing: .05em; animation: glitch 2.6s steps(1) infinite; }
+@keyframes glitch { 0%, 88%, 100% { text-shadow: none; transform: none; } 90% { text-shadow: 3px 0 #ff003c, -3px 0 #00f0ff; transform: translateX(2px); } 94% { text-shadow: -3px 0 #ff003c, 3px 0 #00f0ff; transform: translateX(-2px) skewX(-8deg); } }
+html[data-theme="cyberpunk"] .battery { border-radius: 0; }
+html[data-theme="cyberpunk"] .fill { border-radius: 0; box-shadow: 0 0 12px var(--fill); }
+html[data-theme="cyberpunk"] .cap { border-radius: 0; }
+html[data-theme="cyberpunk"] .readout { color: #0d0d12; text-shadow: 4px 4px 0 #00f0ff; }
+html[data-theme="cyberpunk"] .phrase { text-transform: uppercase; font-size: clamp(1rem, 3.8vw, 1.4rem); }
+html[data-theme="cyberpunk"] .btn, html[data-theme="cyberpunk"] .step, html[data-theme="cyberpunk"] .arrow { border-radius: 0; border-color: #fcee0a; }
+html[data-theme="cyberpunk"] .card .arrow { border-color: #0d0d12; }
+html[data-theme="cyberpunk"] .about, html[data-theme="cyberpunk"] .msg, html[data-theme="cyberpunk"] .toast, html[data-theme="cyberpunk"] .shared-banner { color: #fcee0a; }
+html[data-theme="cyberpunk"] .shared-banner, html[data-theme="cyberpunk"] .theme-panel, html[data-theme="cyberpunk"] .lang nav { background: #0d0d12; border-color: #fcee0a; }
+html[data-theme="cyberpunk"] .lang nav a { color: #fcee0a; }
+html[data-theme="cyberpunk"] .msg input { border-color: #fcee0a; border-radius: 0; }
+
+/* ---------- RPG character sheet ---------- */
+html[data-theme="rpg"] {
+  --bg: #5a3a22; --card: #f1e4c8; --ink: #3a2614; --border: #3a2614; --accent: #8b1a1a; --radius: 8px; --border-w: 3px;
+  --font: "Libre Baskerville", Georgia, serif; --title-font: "Cinzel", serif; --readout-font: "Cinzel", serif;
+  --btn-bg: #f1e4c8; --btn-primary: #8b1a1a; --btn-primary-ink: #f1e4c8;
+  --c-full: #8b1a1a; --c-good: #8b1a1a; --c-mid: #8b1a1a; --c-low: #8b1a1a; --c-critical: #8b1a1a; --c-empty: #8b1a1a;
+  --bg-image: repeating-linear-gradient(90deg, #5a3a22 0 60px, #63412a 60px 62px, #5a3a22 62px 140px), linear-gradient(#0000, #0005);
+  --fill-image: repeating-linear-gradient(90deg, transparent 0 26px, #f1e4c8 26px 30px);
+}
+html[data-theme="rpg"] .card { box-shadow: inset 0 0 0 6px #f1e4c8, inset 0 0 0 8px #3a2614, inset 0 0 60px #a0784055, 6px 8px 0 #0005; }
+html[data-theme="rpg"] .card-title { color: var(--ink); font-size: clamp(1.1rem, 4vw, 1.6rem); border-bottom: 2px solid var(--ink); padding-bottom: .2em; }
+html[data-theme="rpg"] .card-title::before { content: "🎲 "; }
+html[data-theme="rpg"] .battery { border-radius: 4px; }
+html[data-theme="rpg"] .fill { border-radius: 2px; }
+html[data-theme="rpg"] .readout { font-size: clamp(2.6rem, 12vw, 4.5rem); border: 3px solid var(--ink); border-radius: 12px 12px 40px 40px; padding: .15em .5em .25em; color: var(--accent); }
+html[data-theme="rpg"] .phrase { font-style: italic; font-weight: 400; }
+html[data-theme="rpg"] .about, html[data-theme="rpg"] .msg, html[data-theme="rpg"] .toast { color: #f1e4c8; }
+
+/* ---------- printed newspaper ---------- */
+html[data-theme="newspaper"] {
+  --bg: #d9d4c7; --card: #f4f1e8; --ink: #111; --border: #111; --accent: #111; --radius: 0px; --border-w: 0px;
+  --font: "Libre Baskerville", Georgia, serif; --title-font: "Playfair Display", serif; --readout-font: "Playfair Display", serif;
+  --btn-bg: #f4f1e8; --btn-primary: #111; --btn-primary-ink: #f4f1e8;
+  --c-full: #111; --c-good: #333; --c-mid: #555; --c-low: #777; --c-critical: #999; --c-empty: #bbb;
+  --fill-image: radial-gradient(circle, #f4f1e866 1.5px, transparent 2px); --battery-bg: #f4f1e8;
+}
+html[data-theme="newspaper"] .fill { background-size: 6px 6px; border-radius: 0; }
+html[data-theme="newspaper"] .card { border-top: 2px solid #111; border-bottom: 2px solid #111; box-shadow: 0 6px 18px #0002; }
+html[data-theme="newspaper"] .card-head { flex-direction: column; border-bottom: 4px double #111; padding-bottom: .3rem; }
+html[data-theme="newspaper"] .card-title { color: #111; font-size: clamp(2rem, 9vw, 3.4rem); line-height: 1; }
+html[data-theme="newspaper"] .card-head::after { content: "★ EXTRA! EXTRA! ★"; font-size: .75rem; letter-spacing: .3em; margin-top: .35rem; }
+html[data-theme="newspaper"] .battery { border-radius: 0; border-width: 3px; }
+html[data-theme="newspaper"] .cap { border-radius: 0; }
+html[data-theme="newspaper"] .readout { font-size: clamp(3.5rem, 18vw, 7rem); }
+html[data-theme="newspaper"] .phrase { font-weight: 700; max-width: 34ch; border-top: 1px solid #111; padding-top: .5em; }
+html[data-theme="newspaper"] .btn, html[data-theme="newspaper"] .step, html[data-theme="newspaper"] .arrow { border-radius: 0; border-width: 2px; }
+
+/* ---------- enchanted wizard newspaper (the photo moves) ---------- */
+html[data-theme="wizard"] {
+  color-scheme: dark;
+  --bg: #2a2018; --card: #e8dcc0; --ink: #2b2118; --border: #2b2118; --accent: #2b2118; --radius: 2px; --border-w: 2px;
+  --font: "Libre Baskerville", Georgia, serif; --title-font: "UnifrakturMaguntia", serif; --readout-font: "Playfair Display", serif;
+  --btn-bg: #e8dcc0; --btn-primary: #6b4a2b; --btn-primary-ink: #e8dcc0;
+  --c-full: #6b4a2b; --c-good: #6b4a2b; --c-mid: #6b4a2b; --c-low: #6b4a2b; --c-critical: #6b4a2b; --c-empty: #6b4a2b;
+  --bg-image: radial-gradient(circle at 15% 20%, #ffb54d33, transparent 25%), radial-gradient(circle at 85% 70%, #ffb54d22, transparent 25%);
+  --battery-bg: #d9c79f;
+}
+html[data-theme="wizard"] .card { box-shadow: inset 0 0 70px #7a5a2a88, 0 10px 30px #000a; transform: rotate(.6deg); filter: sepia(.25); }
+html[data-theme="wizard"] .card-head { flex-direction: column; border-bottom: 3px double var(--ink); padding-bottom: .3rem; }
+html[data-theme="wizard"] .card-title { color: var(--ink); font-weight: 400; font-size: clamp(1.8rem, 8vw, 3rem); line-height: 1.1; }
+html[data-theme="wizard"] .meter-row { padding: .8rem .4rem; border: 6px double var(--ink); background: #d9c79f; animation: photo 4s ease-in-out infinite; }
+@keyframes photo { 0%, 100% { transform: translate(0, 0) rotate(0); filter: blur(0) brightness(1); } 30% { transform: translate(2px, -2px) rotate(-.6deg); filter: blur(.4px) brightness(1.08); } 60% { transform: translate(-2px, 1px) rotate(.5deg); filter: blur(0) brightness(.95); } }
+html[data-theme="wizard"] .fill { animation: wiggle 2.2s ease-in-out infinite; transform-origin: left; }
+@keyframes wiggle { 50% { transform: scaleX(1.04); } }
+html[data-theme="wizard"] .phrase { font-style: italic; font-weight: 400; }
+html[data-theme="wizard"] .about, html[data-theme="wizard"] .msg, html[data-theme="wizard"] .toast { color: #e8dcc0; }
+
+/* ---------- spooky 80s (christmas lights, red glowing serif) ---------- */
+html[data-theme="spooky"] {
+  color-scheme: dark;
+  --bg: #050505; --card: #0a0a0acc; --ink: #ff2a1a; --border: #ff2a1a; --accent: #ff2a1a; --radius: 0px; --border-w: 2px;
+  --font: "Libre Baskerville", Georgia, serif; --title-font: "Libre Baskerville", serif; --readout-font: "Libre Baskerville", serif;
+  --btn-bg: #050505; --btn-primary: #ff2a1a; --btn-primary-ink: #050505;
+  --c-full: #ff2a1a; --c-good: #ff2a1a; --c-mid: #ff2a1a; --c-low: #ff2a1a; --c-critical: #ff2a1a; --c-empty: #3a0a05;
+  --bg-image: repeating-linear-gradient(90deg, #0c0c0c 0 30px, #101010 30px 60px);
+}
+html[data-theme="spooky"] .backdrop::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 26px;
+  background-image: radial-gradient(circle at 15px 13px, #ff3b3b 6px, transparent 7px), radial-gradient(circle at 45px 13px, #ffd23b 6px, transparent 7px), radial-gradient(circle at 75px 13px, #3bff6b 6px, transparent 7px), radial-gradient(circle at 105px 13px, #3bb6ff 6px, transparent 7px);
+  background-size: 120px 26px; filter: drop-shadow(0 0 6px #fff8); animation: lights 1.6s steps(1) infinite;
+}
+html[data-theme="spooky"] .backdrop::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: #333; }
+@keyframes lights { 0% { opacity: 1; } 20% { opacity: .2; } 25% { opacity: 1; } 60% { opacity: .5; } 65% { opacity: 1; } }
+html[data-theme="spooky"] .topbar { margin-top: 30px; }
+html[data-theme="spooky"] .card { box-shadow: 0 0 30px #ff2a1a55; }
+html[data-theme="spooky"] .card-title { color: transparent; -webkit-text-stroke: 1.5px #ff2a1a; text-shadow: 0 0 18px #ff2a1a; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1.8rem, 8vw, 3rem); line-height: 1; border-top: 2px solid #ff2a1a; border-bottom: 2px solid #ff2a1a; padding: .15em 0; animation: flicker 5s infinite; }
+@keyframes flicker { 0%, 19%, 22%, 62%, 64%, 100% { opacity: 1; } 20%, 63% { opacity: .35; } }
+html[data-theme="spooky"] .battery { border-radius: 0; box-shadow: 0 0 14px #ff2a1a88; }
+html[data-theme="spooky"] .fill { border-radius: 0; box-shadow: 0 0 18px #ff2a1a; }
+html[data-theme="spooky"] .cap { border-radius: 0; }
+html[data-theme="spooky"] .readout { text-shadow: 0 0 22px #ff2a1a; font-weight: 700; }
+html[data-theme="spooky"] .btn, html[data-theme="spooky"] .step, html[data-theme="spooky"] .arrow { border-radius: 0; border-width: 2px; }
+
+/* ---------- social network, 2005 edition ---------- */
+html[data-theme="social2005"] {
+  --bg: #d4dded; --card: #fff; --ink: #333; --border: #a5bedb; --accent: #e3007a; --radius: 8px; --border-w: 1px;
+  --font: Verdana, Tahoma, "Nunito", sans-serif; --title-font: Verdana, Tahoma, sans-serif;
+  --btn-bg: #e5ecf4; --btn-ink: #2f5fa7; --btn-primary: #2f5fa7; --btn-primary-ink: #fff;
+  --bg-image: linear-gradient(180deg, #bccde6 0 56px, #d4dded 56px);
+}
+html[data-theme="social2005"] .card { padding-top: 0; box-shadow: 0 1px 0 #a5bedb; }
+html[data-theme="social2005"] .card-head { background: #e5ecf4; margin: 0 -1.2rem; width: calc(100% + 2.4rem); padding: .5rem 1rem; justify-content: flex-start; border-bottom: 1px solid #a5bedb; }
+html[data-theme="social2005"] .card-title { font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+html[data-theme="social2005"] .card-title::after { content: " ♥"; }
+html[data-theme="social2005"] .battery { border-width: 2px; border-color: #a5bedb; border-radius: 6px; }
+html[data-theme="social2005"] .fill { border-radius: 4px; }
+html[data-theme="social2005"] .cap { background: #a5bedb; }
+html[data-theme="social2005"] .readout { color: #2f5fa7; font-size: clamp(2.6rem, 12vw, 4.5rem); }
+html[data-theme="social2005"] .phrase { font-size: clamp(1rem, 3.6vw, 1.25rem); white-space: pre-line; }
+html[data-theme="social2005"] .phrase::after { display: block; margin-top: .6rem; font-size: 1.4rem; letter-spacing: .1em; }
+html[data-theme="social2005"][data-tier="full"] .phrase::after { content: "😊😊😊 🧊🧊🧊 ❤️❤️❤️"; }
+html[data-theme="social2005"][data-tier="good"] .phrase::after { content: "😊😊😊 🧊🧊 ❤️❤️"; }
+html[data-theme="social2005"][data-tier="mid"] .phrase::after { content: "😊😊 🧊🧊 ❤️"; }
+html[data-theme="social2005"][data-tier="low"] .phrase::after { content: "😊 🧊"; }
+html[data-theme="social2005"][data-tier="critical"] .phrase::after { content: "🧊"; }
+html[data-theme="social2005"][data-tier="empty"] .phrase::after { content: "💤"; }
+html[data-theme="social2005"] .btn, html[data-theme="social2005"] .step, html[data-theme="social2005"] .arrow { border-width: 1px; border-color: #7f9cc4; border-radius: 3px; font-weight: 700; font-size: .85rem; }
+
+/* ---------- 90s CD-ROM installer ---------- */
+html[data-theme="cdrom"] {
+  --bg: #008080; --card: #c0c0c0; --ink: #000; --border: #000; --accent: #000080; --radius: 0px; --border-w: 2px;
+  --font: "Comic Neue", "Comic Sans MS", sans-serif; --title-font: Tahoma, "MS Sans Serif", sans-serif;
+  --btn-bg: #c0c0c0; --btn-primary: #c0c0c0; --btn-primary-ink: #000;
+  --c-full: #000080; --c-good: #000080; --c-mid: #000080; --c-low: #000080; --c-critical: #000080; --c-empty: #000080;
+  --fill-image: repeating-linear-gradient(90deg, #000080 0 16px, transparent 16px 20px); --battery-bg: #fff;
+}
+html[data-theme="cdrom"] .card { padding: 3px 3px 1.2rem; border-color: #fff #404040 #404040 #fff; border-width: 3px; box-shadow: 1px 1px 0 #000; }
+html[data-theme="cdrom"] .card-head { justify-content: space-between; background: linear-gradient(90deg, #000080, #1084d0); padding: .25rem .3rem .25rem .5rem; }
+html[data-theme="cdrom"] .card-title { color: #fff; font-size: 1rem; font-weight: 700; }
+html[data-theme="cdrom"] .card-title::before { content: "💿 "; }
+html[data-theme="cdrom"] .win-btns { display: flex; gap: 2px; }
+html[data-theme="cdrom"] .win-btns i { width: 1.3rem; height: 1.15rem; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: .8rem; color: #000; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+html[data-theme="cdrom"] .fill { background-color: transparent; border-radius: 0; }
+html[data-theme="cdrom"] .battery { border-radius: 0; border-width: 2px; border-color: #404040 #fff #fff #404040; aspect-ratio: 7; padding: 3px; }
+html[data-theme="cdrom"] .cap { display: none; }
+html[data-theme="cdrom"] .meter-row, html[data-theme="cdrom"] .readout, html[data-theme="cdrom"] .phrase { padding: 0 .8rem; }
+html[data-theme="cdrom"] .readout { font-size: clamp(1.8rem, 8vw, 3.2rem); }
+html[data-theme="cdrom"] .readout::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; border-radius: 50%; background: radial-gradient(circle, #c0c0c0 14%, #888 15% 18%, transparent 19%), conic-gradient(#ff7eb3, #ffe46b, #7effa0, #6bd5ff, #c08bff, #ff7eb3); animation: spin 1.4s linear infinite; }
+html[data-theme="cdrom"] .btn, html[data-theme="cdrom"] .step, html[data-theme="cdrom"] .arrow, html[data-theme="cdrom"] .msg input { border-radius: 0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000; }
+html[data-theme="cdrom"] .step[aria-current="true"] { background: #000080; color: #fff; }
+html[data-theme="cdrom"] .about, html[data-theme="cdrom"] .msg, html[data-theme="cdrom"] .toast { color: #fff; }
+
+/* ---------- pill box (stripe turns red when low, black when empty) ---------- */
+html[data-theme="medicine"] {
+  --bg: #dfe9ef; --card: #fff; --ink: #1b2a4a; --border: #1b2a4a; --accent: #e30613; --radius: 6px; --border-w: 2px;
+  --font: "Nunito", Arial, sans-serif; --btn-primary: #e30613;
+  --fill-image: radial-gradient(ellipse 9px 6px at 50% 50%, #ffffffaa 70%, transparent 75%); --battery-bg: #eef3f6;
+}
+html[data-theme="medicine"] .fill { background-size: 26px 100%; }
+html[data-theme="medicine"] .card { padding-top: 0; padding-bottom: 0; box-shadow: 8px 8px 0 #b9c8d3; }
+html[data-theme="medicine"] .card-head { flex-direction: column; margin: 0 -1.2rem; width: calc(100% + 2.4rem); border-top: 22px solid var(--accent); padding-top: .8rem; }
+html[data-theme="medicine"] .card-title { color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+html[data-theme="medicine"] .card-head::after { content: "℞  •  20 cps  •  🌙☀️"; font-size: .75rem; font-weight: 800; color: var(--muted); margin-top: .2rem; }
+html[data-theme="medicine"] .phrase { font-size: clamp(1rem, 3.8vw, 1.3rem); }
+html[data-theme="medicine"] .card::after { content: ""; display: block; width: calc(100% + 2.4rem); height: 26px; margin: .4rem -1.2rem 0; background: transparent; }
+html[data-theme="medicine"][data-tier="low"] .card::after, html[data-theme="medicine"][data-tier="critical"] .card::after { background: #e30613; }
+html[data-theme="medicine"][data-tier="empty"] .card::after { background: #111; }
+html[data-theme="medicine"] .btn, html[data-theme="medicine"] .step { border-width: 2px; border-radius: 999px; }
+
+/* ---------- receipt (thermal paper, barcode) ---------- */
+html[data-theme="receipt"] {
+  --bg: #8a8a8a; --card: #fbfbf7; --ink: #222; --border: #222; --accent: #222; --radius: 0px; --border-w: 0px;
+  --font: "Courier Prime", "Courier New", monospace; --btn-bg: #fbfbf7; --btn-primary: #222; --btn-primary-ink: #fbfbf7;
+  --c-full: #222; --c-good: #222; --c-mid: #222; --c-low: #222; --c-critical: #222; --c-empty: #222;
+  --bg-image: linear-gradient(135deg, #7a7a7a, #9a9a9a);
+}
+html[data-theme="receipt"] .card {
+  max-width: 420px; padding: 1.6rem 1.2rem 2rem; box-shadow: 0 8px 20px #0004;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+html[data-theme="receipt"] .card-head { flex-direction: column; border-bottom: 2px dashed #222; padding-bottom: .5rem; }
+html[data-theme="receipt"] .card-title { color: #222; font-size: 1.15rem; letter-spacing: .08em; }
+html[data-theme="receipt"] .card-head::before { content: "* * * * * * * * * *"; font-size: .8rem; margin-bottom: .3rem; }
+html[data-theme="receipt"] .battery { border-style: dashed; border-width: 3px; border-radius: 0; aspect-ratio: 4; }
+html[data-theme="receipt"] .fill { border-radius: 0; background-image: repeating-linear-gradient(45deg, #222 0 4px, #555 4px 8px); }
+html[data-theme="receipt"] .cap { border-radius: 0; }
+html[data-theme="receipt"] .readout { font-size: clamp(2.2rem, 10vw, 3.4rem); border-top: 2px dashed #222; border-bottom: 2px dashed #222; padding: .3em 0; width: 100%; }
+html[data-theme="receipt"] .phrase { font-weight: 700; font-size: clamp(.95rem, 3.6vw, 1.15rem); text-transform: uppercase; }
+html[data-theme="receipt"] .card::after { content: ""; width: 70%; height: 54px; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 4px, #222 4px 7px, transparent 7px 9px, #222 9px 10px, transparent 10px 13px); }
+html[data-theme="receipt"] .btn, html[data-theme="receipt"] .step, html[data-theme="receipt"] .arrow, html[data-theme="receipt"] .msg input { border-radius: 0; border-width: 2px; }
+html[data-theme="receipt"] .about, html[data-theme="receipt"] .msg, html[data-theme="receipt"] .toast { color: #fbfbf7; }
+
+/* ---------- aquarium (bubbles, fish, water level) ---------- */
+html[data-theme="aquarium"] {
+  color-scheme: dark;
+  --bg: #0b5c8a; --card: #d9f4fbdd; --ink: #063a57; --border: #fff; --accent: #ff8c42; --radius: 36px; --border-w: 4px;
+  --font: "Fredoka", "Nunito", sans-serif; --btn-bg: #d9f4fb; --btn-ink: #063a57; --btn-primary: #ff8c42; --btn-primary-ink: #fff;
+  --c-full: #2aa7e0; --c-good: #2aa7e0; --c-mid: #2aa7e0; --c-low: #2aa7e0; --c-critical: #2aa7e0; --c-empty: #2aa7e0;
+  --bg-image: linear-gradient(180deg, #3bb6e6 0%, #0b5c8a 55%, #063a57 100%);
+  --fill-image: radial-gradient(circle at 20% 70%, #ffffff88 3px, transparent 4px), radial-gradient(circle at 60% 40%, #ffffff66 2px, transparent 3px), linear-gradient(180deg, #7fd8f5, #1d8fc4);
+  --battery-bg: #ffffff55;
+}
+html[data-theme="aquarium"] .backdrop { background-image: radial-gradient(circle, #ffffff55 3px, transparent 4px), radial-gradient(circle, #ffffff33 6px, transparent 7px); background-size: 90px 140px, 170px 230px; animation: bubbles 9s linear infinite; }
+@keyframes bubbles { to { background-position: 0 -140px, 0 -460px; } }
+html[data-theme="aquarium"] .backdrop::before, html[data-theme="aquarium"] .backdrop::after { position: absolute; font-size: 2.6rem; }
+html[data-theme="aquarium"] .backdrop::before { content: "🐟"; top: 22%; animation: swim-r 14s linear infinite; }
+html[data-theme="aquarium"] .backdrop::after { content: "🐠"; top: 68%; animation: swim-l 19s linear infinite; }
+@keyframes swim-r { from { left: -10%; transform: scaleX(-1); } to { left: 110%; transform: scaleX(-1); } }
+@keyframes swim-l { from { left: 110%; } to { left: -10%; } }
+html[data-theme="aquarium"] .card { backdrop-filter: blur(4px); box-shadow: inset 0 -40px 0 #f2d59a, 0 10px 30px #0004; padding-bottom: 3rem; }
+html[data-theme="aquarium"] .card-title { color: #063a57; }
+html[data-theme="aquarium"] .card-title::before { content: "🫧 "; }
+html[data-theme="aquarium"] .fill { background-color: transparent; transition: width 1.2s ease-in-out; }
+html[data-theme="aquarium"] .readout { color: #063a57; }
+html[data-theme="aquarium"] .phrase::after { content: " 🐡"; }
+html[data-theme="aquarium"] .about, html[data-theme="aquarium"] .msg, html[data-theme="aquarium"] .toast { color: #fff; }
