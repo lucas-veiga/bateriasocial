@@ -217,8 +217,9 @@ window.addEventListener("beforeinstallprompt", (e) => {
   installPrompt = e;
   $("install-btn").hidden = false;
 });
-$("install-btn").addEventListener("click", async () => {
-  if (!installPrompt) return;
+$("install-btn").addEventListener("click", async (e) => {
+  // iPhone/iPad: no prompt to show, so explain how to add it to the Home Screen.
+  if (!installPrompt) { e.stopPropagation(); $("ios-hint").hidden = false; return; }
   installPrompt.prompt();
   await installPrompt.userChoice.catch(() => {});
   installPrompt = null;
@@ -232,6 +233,7 @@ const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfor
 const visits = Number(store.get("visits") ?? 0) + 1;
 store.set("visits", visits);
 if (isIos && !standalone && visits >= 2 && !store.get("iosHintClosed")) $("ios-hint").hidden = false;
+if (isIos && !standalone) $("install-btn").hidden = false;
 $("ios-hint-close").addEventListener("click", (e) => {
   e.stopPropagation();
   $("ios-hint").hidden = true;

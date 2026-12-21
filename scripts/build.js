@@ -127,7 +127,7 @@ function appPage(lang, level) {
     <header class="topbar">
       <button type="button" class="btn" id="theme-btn" aria-haspopup="true" aria-expanded="false">🎨 <span>${esc(t.ui.theme)}</span></button>
       <button type="button" class="btn icon" id="sound-btn" aria-pressed="false" aria-label="${esc(t.eggs.mute)}">🔊</button>
-      <button type="button" class="btn" id="install-btn" hidden>⬇️ <span>${esc(t.ui.install)}</span></button>
+      <button type="button" class="btn" id="install-btn" title="${esc(t.ui.install)}" hidden>⬇️ <span>${esc(t.ui.install)}</span></button>
       <span class="offline-pill" id="offline-pill" role="status" hidden>📴 ${esc(t.ui.offline)}</span>
       <details class="lang">
         <summary class="btn">🌐 <span>${esc(t.langName)}</span></summary>
