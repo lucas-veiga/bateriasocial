@@ -53,6 +53,6 @@ wrangler.jsonc       Worker + static assets config
 
 ## Disclaimer
 
-This is a fan project with no affiliation with, endorsement by or sponsorship from any of the companies or brands mentioned, including Microsoft, Nintendo, The Pokémon Company, Warner Bros., Netflix, Google, Toei Animation, Shueisha, Kodansha, Studio Pierrot, Khara and their licensors. All names, trademarks and images belong to their respective owners.
+This is a fan project with no affiliation with, endorsement by or sponsorship from any of the companies or brands mentioned, including Microsoft, Nintendo, The Pokémon Company, Warner Bros., Netflix, Google, Toei Animation, Shueisha, Kodansha, Studio Pierrot, Khara, ConcernedApe and their licensors. All names, trademarks and images belong to their respective owners.
 
 Rights holders who want something removed can [open an issue](https://github.com/lucas-veiga/bateriasocial/issues); requests are handled promptly.
