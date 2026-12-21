@@ -156,6 +156,9 @@ html[data-theme="cherry"] .msg span, html[data-theme="pocket"] .msg span, html[d
   .meter-row { gap: .35rem; }
   .battery { aspect-ratio: 2.1; }
   .card { padding: 1.1rem .8rem 1.3rem; }
+  /* Phones: the install button is just its icon (the label stays for screen readers). */
+  #install-btn { padding: .55em .6em; }
+  #install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .chooser .lang-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; width: 100%; max-width: 360px; }
 .chooser .lang-list a { display: block; padding: .7em; border: 3px solid var(--border); border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 800; }
