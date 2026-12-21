@@ -21,7 +21,8 @@ export const FONTS = [
 
 export const fontFile = (pkg, weight, ext) => `node_modules/@fontsource/${pkg}/files/${pkg}-latin-${weight}-normal.${ext}`;
 
-export const fontsCss = () =>
+// urlFor(pkg, weight) → the served URL of that woff2 file.
+export const fontsCss = (urlFor) =>
   FONTS.flatMap(({ pkg, family, weights }) =>
-    weights.map((w) => `@font-face { font-family: "${family}"; src: url(/assets/fonts/${pkg}-${w}.woff2) format("woff2"); font-weight: ${w}; font-display: swap; }`),
+    weights.map((w) => `@font-face { font-family: "${family}"; src: url(${urlFor(pkg, w)}) format("woff2"); font-weight: ${w}; font-display: swap; }`),
   ).join("\n") + "\n";
