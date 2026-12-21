@@ -183,6 +183,15 @@ export const THEMES = {
     readout: (level) => `${level}%`,
     header: (t) => t.siteName,
   },
+  farm: {
+    name: { en: "Stardew Valley" },
+    font: "VT323",
+    words: { pt: "Energia", en: "Energy", es: "Energía", fr: "Énergie", de: "Energie", it: "Energia" },
+    og: { bg: "#5d9a35", card: "#fbe3ad", ink: "#5b2b0a", border: "#8e3f0b", frame: "#5b2b0a", accent: "#8e3f0b", radius: 10,
+      bgImage: "linear-gradient(180deg, #8fd3f2 0%, #bfe7f7 38%, #6fb03f 39%, #4f8a2b 100%)" },
+    readout: (level) => `${level}/100`,
+    header: (t, level, lang, theme) => `${word(theme, lang)} · ${t.siteName}`,
+  },
 };
 
 export const THEME_IDS = Object.keys(THEMES);
