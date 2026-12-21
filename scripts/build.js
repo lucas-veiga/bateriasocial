@@ -83,7 +83,8 @@ function appPage(lang, level) {
   const themeButtons = THEME_IDS.map(
     (id) => `<button type="button" class="theme-chip" data-theme-id="${id}"><span class="swatch" style="--sw-bg:${THEMES[id].og.bg};--sw-accent:${THEMES[id].og.accent}"></span>${esc(themeName(id, lang))}</button>`,
   ).join("");
-  const steps = LEVELS.map(
+  // Low → high, like the arrows: left lowers, right raises.
+  const steps = [...LEVELS].reverse().map(
     (l) => `<a class="step" href="${pagePath(lang, l)}" data-level="${l}" aria-label="${l}%">${l}</a>`,
   ).join("");
 
