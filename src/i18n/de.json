@@ -60,5 +60,31 @@
   ],
   "footer": "Teil des nutzlosen Internets. Kein Login, keine Cookies, gespeichert wird nur deine Auswahl in diesem Browser.",
   "disclaimer": "Fanprojekt ohne Verbindung zu den genannten Unternehmen oder Marken. Alle Namen, Marken und Bilder gehören ihren jeweiligen Inhabern.",
-  "chooseLanguage": "Wähle deine Sprache"
+  "chooseLanguage": "Wähle deine Sprache",
+  "eggs": {
+    "overcharge": "⚠️ Soziale Überlastung. Nicht empfohlen.",
+    "charging": "🔌 Lädt… emotionale Ladung unzureichend.",
+    "panic": "Das ging viel zu schnell. Wer war das?",
+    "xpTitle": "Soziale Batterie schwach",
+    "xpText": "Deine soziale Batterie ist kritisch niedrig. Speichere deine Gespräche und verschwinde unauffällig.",
+    "sudo": "Permission denied: Du bist nicht der Administrator dieser Person.",
+    "over9000": "ÜBER 9000!",
+    "wild": "Ein wilder INTROVERTIERTER erscheint!",
+    "change": "RÜCKGELD: 0 Geduld",
+    "airplaneTitle": "Flugmodus",
+    "airplane": "Auf keiner Frequenz erreichbar.",
+    "airplaneHint": "Tippe auf ✈️, um zurückzukehren.",
+    "devToast": "Du bist jetzt Entwickler! 🛠️",
+    "devTitle": "Entwicklermodus",
+    "dev": [
+      "Soziale Interaktionen heute: {n}. Empfohlen: 0.",
+      "Ausreden auf Lager: {e}.",
+      "Chance, dass aus „wir sollten mal was machen“ ein Plan wird: {p} %.",
+      "Durchschnittliche Zeit, bis du gehen willst: {m} Min."
+    ],
+    "introvertDay": "Frohen Welt-Introvertierten-Tag! 🎉 Feiere leise.",
+    "lateNight": "100 % um {time}? Geh schlafen.",
+    "mute": "Effekte stummschalten",
+    "unmute": "Soundeffekte einschalten"
+  }
 }

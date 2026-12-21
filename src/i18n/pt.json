@@ -60,5 +60,31 @@
   ],
   "footer": "Parte da internet inútil. Sem login, sem cookies, nada guardado além das suas escolhas neste navegador.",
   "disclaimer": "Projeto de fã, sem vínculo com nenhuma das empresas ou marcas citadas. Todos os nomes, marcas e imagens pertencem aos respectivos donos.",
-  "chooseLanguage": "Escolha seu idioma"
+  "chooseLanguage": "Escolha seu idioma",
+  "eggs": {
+    "overcharge": "⚠️ Sobrecarga social. Não recomendamos.",
+    "charging": "🔌 Carregando… carga emocional insuficiente.",
+    "panic": "Isso foi rápido demais. Quem foi?",
+    "xpTitle": "Bateria social fraca",
+    "xpText": "Sua bateria social está criticamente baixa. Salve suas conversas e saia de fininho.",
+    "sudo": "Permission denied: você não é o administrador desta pessoa.",
+    "over9000": "MAIS DE 8000!",
+    "wild": "Um INTROVERTIDO selvagem apareceu!",
+    "change": "TROCO: 0 de paciência",
+    "airplaneTitle": "Modo Avião",
+    "airplane": "Não estou disponível em nenhuma frequência.",
+    "airplaneHint": "Toque no ✈️ para voltar.",
+    "devToast": "Agora você é um desenvolvedor! 🛠️",
+    "devTitle": "Modo desenvolvedor",
+    "dev": [
+      "Interações sociais hoje: {n}. Recomendado: 0.",
+      "Desculpas prontas em estoque: {e}.",
+      "Chance de “vamos marcar” virar plano: {p}%.",
+      "Tempo médio até querer ir embora: {m} min."
+    ],
+    "introvertDay": "Feliz Dia Mundial do Introvertido! 🎉 Comemore em silêncio.",
+    "lateNight": "100% às {time}? Vai dormir.",
+    "mute": "Silenciar efeitos",
+    "unmute": "Ativar efeitos sonoros"
+  }
 }

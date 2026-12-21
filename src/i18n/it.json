@@ -60,5 +60,31 @@
   ],
   "footer": "Parte del web inutile. Niente login, niente cookie, nulla salvato se non le tue scelte in questo browser.",
   "disclaimer": "Progetto di fan senza alcun legame con le aziende o i marchi citati. Tutti i nomi, i marchi e le immagini appartengono ai rispettivi proprietari.",
-  "chooseLanguage": "Scegli la tua lingua"
+  "chooseLanguage": "Scegli la tua lingua",
+  "eggs": {
+    "overcharge": "⚠️ Sovraccarico sociale. Sconsigliato.",
+    "charging": "🔌 In carica… carica emotiva insufficiente.",
+    "panic": "È stato troppo veloce. Chi è stato?",
+    "xpTitle": "Batteria sociale scarica",
+    "xpText": "La tua batteria sociale è quasi a zero. Salva le conversazioni e sgattaiola via.",
+    "sudo": "Permission denied: non sei l'amministratore di questa persona.",
+    "over9000": "PIÙ DI 8000!",
+    "wild": "Un INTROVERSO selvatico è apparso!",
+    "change": "RESTO: 0 di pazienza",
+    "airplaneTitle": "Modalità aereo",
+    "airplane": "Non disponibile su nessuna frequenza.",
+    "airplaneHint": "Tocca ✈️ per tornare.",
+    "devToast": "Ora sei uno sviluppatore! 🛠️",
+    "devTitle": "Modalità sviluppatore",
+    "dev": [
+      "Interazioni sociali oggi: {n}. Consigliato: 0.",
+      "Scuse pronte in magazzino: {e}.",
+      "Probabilità che “ci vediamo una di queste sere” diventi un piano: {p}%.",
+      "Tempo medio prima di voler andare via: {m} min."
+    ],
+    "introvertDay": "Buona Giornata mondiale dell'introverso! 🎉 Festeggiala in silenzio.",
+    "lateNight": "100% alle {time}? Vai a dormire.",
+    "mute": "Disattiva effetti",
+    "unmute": "Attiva effetti sonori"
+  }
 }

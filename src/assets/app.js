@@ -1,4 +1,5 @@
 import { DEFAULT_THEME, LEVELS, THEMES, THEME_IDS, tier } from "./shared.js";
+import { initEggs, isIntrovertDay } from "./eggs.js";
 
 const app = window.__APP__;
 const { lang, ui } = app;
@@ -18,7 +19,9 @@ let level = app.level;
 if (!levelInPath && !isShared) {
   const saved = Number(store.get("level"));
   if (LEVELS.includes(saved) && store.get("level") !== null) level = saved;
+  else if (isIntrovertDay(new Date())) level = 5; // World Introvert Day starts low
 }
+let eggs = null;
 store.set("lang", lang);
 
 // ---------- render ----------
@@ -48,10 +51,12 @@ function render() {
   for (const a of document.querySelectorAll(".lang nav a")) {
     a.href = `/${a.hreflang}/${level}/`;
   }
+  eggs?.onRender();
 }
 
 function setLevel(next, { user = true } = {}) {
   if (!LEVELS.includes(next) || next === level) return;
+  const from = level;
   level = next;
   if (user) {
     store.set("level", level);
@@ -60,11 +65,13 @@ function setLevel(next, { user = true } = {}) {
     navigator.vibrate?.(8);
   }
   render();
+  if (user) eggs?.onLevel(from, level);
 }
 
 const step = (dir) => {
   const i = LEVELS.indexOf(level) + dir; // LEVELS is ordered high → low
   if (i >= 0 && i < LEVELS.length) setLevel(LEVELS[i]);
+  else if (dir < 0) eggs?.onEdge();
 };
 
 // ---------- shared link view ----------
@@ -92,17 +99,24 @@ const meter = $("meter");
 const pick = (e) => {
   const r = meter.querySelector(".battery").getBoundingClientRect();
   const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
-  setLevel(LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a)));
+  const near = LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a));
+  setLevel(near);
+  return near;
 };
 meter.addEventListener("pointerdown", (e) => {
   if (root.classList.contains("showing")) return;
-  pick(e);
+  const before = level;
+  if (pick(e) === before && before === LEVELS[0]) eggs?.onEdge();
   const move = (ev) => pick(ev);
   meter.addEventListener("pointermove", move);
   window.addEventListener("pointerup", () => meter.removeEventListener("pointermove", move), { once: true });
 });
 for (const a of document.querySelectorAll(".step")) {
-  a.addEventListener("click", (e) => { e.preventDefault(); setLevel(Number(a.dataset.level)); });
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (Number(a.dataset.level) === level && level === LEVELS[0]) eggs?.onEdge();
+    setLevel(Number(a.dataset.level));
+  });
 }
 
 // ---------- themes ----------
@@ -129,11 +143,13 @@ panel.addEventListener("click", (e) => {
   setTheme(b.dataset.themeId);
 });
 function setTheme(id) {
+  const from = theme;
   theme = id;
   store.set("theme", theme);
   // A shared link pins the sender's theme in ?t=; once you pick your own, drop it.
   if (sharedVisible) { hideShared(); history.replaceState(null, "", `/${lang}/${level}/`); }
   render();
+  eggs?.onTheme(from, theme);
 }
 // Shortcut for the curious: T cycles themes.
 document.addEventListener("keydown", (e) => {
@@ -222,6 +238,10 @@ $("ios-hint-close").addEventListener("click", (e) => {
   store.set("iosHintClosed", "1");
 });
 
+eggs = initEggs({
+  app, root, $, store, toast, THEMES, LEVELS,
+  getLevel: () => level, getTheme: () => theme, setLevel, rerender: () => render(),
+});
 render();
 
 // App shortcuts open a level straight in show mode (/pt/25/?show=1).

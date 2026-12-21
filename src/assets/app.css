@@ -643,3 +643,63 @@ html[data-theme="farm"] .btn, html[data-theme="farm"] .msg span { font-size: 1.1
 html[data-theme="farm"] .step { font-weight: 400; }
 html[data-theme="farm"] .btn, html[data-theme="farm"] .step { box-shadow: inset 0 -3px 0 #d9863a; }
 html[data-theme="farm"] .msg span { background: var(--card); padding: .1em .5em; border-radius: 6px; align-self: flex-start; }
+
+/* ---------- easter eggs (src/assets/eggs.js) ---------- */
+.btn.icon { padding: .55em .6em; }
+.topbar #sound-btn { margin-left: auto; }
+.meter { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.egg-banner { margin: 0 0 .8rem; padding: .5em 1em; border: 3px solid var(--border); border-radius: min(var(--radius), 16px); background: var(--card); color: var(--ink); font-weight: 800; text-align: center; }
+.egg-line { display: block; margin-top: .5em; padding-top: .4em; border-top: 2px dashed currentColor; font-weight: 700; }
+.egg-hint { display: block; margin-top: .4em; font-size: .75em; opacity: .7; }
+html.showing .egg-banner, html.showing .egg-balloon, html.showing .egg-dev, html.showing #sound-btn { display: none !important; }
+
+/* 0%: the screen switches off like an old TV */
+html.egg-off .card { animation: crt-off .8s ease-in-out; }
+@keyframes crt-off {
+  0% { transform: none; filter: none; }
+  35% { transform: scaleY(.02); filter: brightness(4); }
+  60% { transform: scale(.02, .02); filter: brightness(4); opacity: 1; }
+  62%, 85% { transform: scale(.02, .02); opacity: 0; }
+  100% { transform: none; opacity: 1; filter: none; }
+}
+/* pushing past 100% */
+html.egg-overcharge .battery { animation: swell 1.6s ease-in-out; border-color: #e5383b; }
+@keyframes swell { 0%, 100% { transform: none; } 20%, 60% { transform: scale(1.08, 1.18) rotate(-1deg); } 40%, 80% { transform: scale(1.1, 1.22) rotate(1deg); } }
+/* hidden recharge */
+html.egg-charging .battery::after { content: "⚡"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; animation: blink .5s steps(1) infinite; pointer-events: none; }
+html.egg-charging .fill { animation: blink .5s steps(1) infinite; }
+/* Dragon Ball at 100% */
+html.egg-aura .card { animation: aura 1.8s ease-out; }
+@keyframes aura {
+  0% { box-shadow: 0 0 0 0 #ffd21a00; transform: none; }
+  15%, 45%, 75% { transform: translate(-3px, 2px); }
+  30%, 60%, 90% { transform: translate(3px, -2px); }
+  50% { box-shadow: 0 0 60px 24px #ffd21a; }
+  100% { box-shadow: 0 0 0 0 #ffd21a00; transform: none; }
+}
+/* Stranger Things at 0%: the Upside Down */
+html.egg-upside body { transform: rotate(180deg); transition: transform .5s; }
+html.egg-upside .stage { animation: flicker .35s steps(2) 6; }
+/* shake */
+html.egg-shake .card { animation: shake .15s linear 4; }
+/* airplane mode (Konami code) */
+html.egg-airplane .battery, html.egg-airplane .arrow, html.egg-airplane .steps, html.egg-airplane .meter-row { display: none; }
+html.egg-airplane .readout { font-size: clamp(4rem, 20vw, 8rem); cursor: pointer; }
+/* Windows XP balloon */
+.egg-balloon {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 30; max-width: 19rem; display: grid; gap: .3rem;
+  padding: .7rem 2rem .8rem .9rem; background: #ffffe1; color: #000; border: 1px solid #000; border-radius: 10px;
+  font: 400 .9rem/1.35 Tahoma, "Nunito", sans-serif; box-shadow: 3px 3px 8px #0006; animation: pop .25s ease-out;
+}
+.egg-balloon::after { content: ""; position: absolute; right: 2.2rem; bottom: -12px; border: 12px solid transparent; border-top-color: #ffffe1; border-bottom: 0; }
+.egg-balloon-x { position: absolute; top: .35rem; right: .4rem; border: 1px solid #888; border-radius: 3px; background: #fff; color: #000; cursor: pointer; line-height: 1; padding: 0 .3em; }
+@keyframes pop { from { transform: translateY(12px); opacity: 0; } }
+/* developer mode */
+.egg-dev {
+  position: fixed; left: 50%; top: 50%; z-index: 40; transform: translate(-50%, -50%); width: min(92vw, 26rem);
+  display: grid; gap: .6rem; padding: 1.1rem 1.2rem; background: #0b0f0b; color: #33ff66; border: 2px solid #33ff66; border-radius: 8px;
+  font: 400 1.05rem/1.4 "VT323", ui-monospace, monospace; box-shadow: 0 10px 40px #000a; animation: pop .2s ease-out;
+}
+.egg-dev ul { margin: 0; padding-left: 1.1rem; }
+.egg-dev .btn { justify-self: end; background: #0b0f0b; color: #33ff66; border-color: #33ff66; }
+@media (prefers-reduced-motion: reduce) { html.egg-upside body { transform: none; } }

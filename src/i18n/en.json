@@ -60,5 +60,31 @@
   ],
   "footer": "Part of the useless web. No login, no cookies, nothing saved but your choices in this browser.",
   "disclaimer": "Fan project with no affiliation with any of the companies or brands mentioned. All names, trademarks and images belong to their respective owners.",
-  "chooseLanguage": "Choose your language"
+  "chooseLanguage": "Choose your language",
+  "eggs": {
+    "overcharge": "⚠️ Social overload. Not recommended.",
+    "charging": "🔌 Charging… insufficient emotional charge.",
+    "panic": "That was way too fast. Who did this?",
+    "xpTitle": "Social battery low",
+    "xpText": "Your social battery is critically low. Save your conversations and slip out quietly.",
+    "sudo": "Permission denied: you are not the administrator of this person.",
+    "over9000": "IT'S OVER 9000!",
+    "wild": "A wild INTROVERT appeared!",
+    "change": "CHANGE: 0 patience",
+    "airplaneTitle": "Airplane Mode",
+    "airplane": "Not available on any frequency.",
+    "airplaneHint": "Tap ✈️ to come back.",
+    "devToast": "You are now a developer! 🛠️",
+    "devTitle": "Developer mode",
+    "dev": [
+      "Social interactions today: {n}. Recommended: 0.",
+      "Ready-made excuses in stock: {e}.",
+      "Chance “let's hang out sometime” becomes a plan: {p}%.",
+      "Average time until wanting to leave: {m} min."
+    ],
+    "introvertDay": "Happy World Introvert Day! 🎉 Celebrate quietly.",
+    "lateNight": "100% at {time}? Go to sleep.",
+    "mute": "Mute effects",
+    "unmute": "Turn sound effects on"
+  }
 }

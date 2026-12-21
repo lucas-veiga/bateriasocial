@@ -40,7 +40,7 @@ Workers Builds, set `SW_KILL=1` as a build variable for one deploy, then remove 
 ```
 src/shared.js        levels, languages, themes (used by the build, the browser and the Function)
 src/i18n/*.json      translations
-src/assets/          app.js, app.css, favicon
+src/assets/          app.js, app.css, eggs.js (easter eggs: sounds synthesized, no audio files), favicon
 scripts/build.js     pages, sitemap, robots, _headers, 404
 scripts/check.js     sanity checks on dist/ (run in CI)
 scripts/og.js        share images (satori + resvg)
