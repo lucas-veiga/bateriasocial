@@ -158,7 +158,17 @@
           "q": "¿Es un test de verdad?",
           "a": "No. Es parte de la internet inútil: un medidor de broma para enseñar a alguien, no un test psicológico."
         }
-      ]
+      ],
+      "eggs": {
+        "overcharge": "⚠️ La paciencia infinita no existe.",
+        "xpTitle": "Paciencia baja",
+        "xpText": "Tu paciencia está en nivel crítico. Guarda tu trabajo y no hables con nadie.",
+        "saver": "🪫 Modo ahorro de paciencia activado.",
+        "farm0": "Te desmayaste. Despertaste en casa y perdiste el 10% de tu paciencia, que ya era cero.",
+        "news0": "ÚLTIMA HORA: persona pierde la paciencia en directo",
+        "signature": "— enviado desde mi última gota de paciencia",
+        "sos": "🆘 Petición de auxilio recibida. Envía silencio, algo de picar y ninguna pregunta repetida."
+      }
     },
     "charisma": {
       "slug": "carisma",
@@ -196,7 +206,17 @@
           "q": "¿Cómo recuperar el carisma?",
           "a": "Tiempo sin tener que agradar a nadie: estar a solas, dormir bien o estar con quien te acepta en modo neutro."
         }
-      ]
+      ],
+      "eggs": {
+        "overcharge": "⚠️ Demasiada simpatía. Ya pareces vendedor.",
+        "xpTitle": "Persona simpática",
+        "xpText": "La persona simpática se cerró inesperadamente. Respuestas monosilábicas a partir de ahora.",
+        "saver": "🪫 Modo ahorro de simpatía activado.",
+        "farm0": "Te desmayaste. Despertaste en casa y perdiste un corazón de amistad con todo el mundo.",
+        "news0": "ÚLTIMA HORA: ven a una persona con cara seria; fuentes dicen que solo está cansada",
+        "signature": "— enviado sin emojis, con la persona apagada",
+        "sos": "🆘 Petición de auxilio recibida. Acepta respuestas cortas y no exijas sonrisas."
+      }
     }
   }
 }

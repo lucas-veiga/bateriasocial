@@ -28,3 +28,9 @@ test("a shared SOS gets the joke in the preview; other messages are kept", async
   assert.match(sharedDescription("HELP", "en"), /Social SOS received/);
   assert.equal(sharedDescription("até as 22h", "pt"), "“até as 22h” —");
 });
+
+test("the SOS joke follows the meter", async () => {
+  const { sharedDescription } = await import("../src/worker/index.js");
+  assert.match(sharedDescription("socorro", "pt", "patience"), /nenhuma pergunta repetida/);
+  assert.match(sharedDescription("help", "en", "charisma"), /don't ask for smiles/);
+});

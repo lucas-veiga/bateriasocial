@@ -158,7 +158,17 @@
           "q": "È un test vero?",
           "a": "No. È parte dell’internet inutile: un misuratore per ridere da mostrare a qualcuno, non un test psicologico."
         }
-      ]
+      ],
+      "eggs": {
+        "overcharge": "⚠️ La pazienza infinita non esiste.",
+        "xpTitle": "Pazienza bassa",
+        "xpText": "La tua pazienza è a livello critico. Salva il tuo lavoro e non parlare con nessuno.",
+        "saver": "🪫 Modalità risparmio pazienza attiva.",
+        "farm0": "Sei svenuto. Ti sei svegliato a casa e hai perso il 10% della tua pazienza, che era già a zero.",
+        "news0": "ULTIM’ORA: persona perde la pazienza in diretta",
+        "signature": "— inviato con la mia ultima goccia di pazienza",
+        "sos": "🆘 Richiesta di aiuto ricevuta. Manda silenzio, uno spuntino e nessuna domanda ripetuta."
+      }
     },
     "charisma": {
       "slug": "carisma",
@@ -196,7 +206,17 @@
           "q": "Come recuperare il carisma?",
           "a": "Tempo senza dover piacere a nessuno: stare da soli, dormire bene o stare con chi ti accetta in modalità neutra."
         }
-      ]
+      ],
+      "eggs": {
+        "overcharge": "⚠️ Troppa simpatia. Sembri un venditore.",
+        "xpTitle": "Persona simpatica",
+        "xpText": "La persona simpatica si è chiusa inaspettatamente. D’ora in poi risposte monosillabiche.",
+        "saver": "🪫 Modalità risparmio simpatia attiva.",
+        "farm0": "Sei svenuto. Ti sei svegliato a casa e hai perso un cuore d’amicizia con tutti.",
+        "news0": "ULTIM’ORA: persona avvistata con la faccia seria; fonti dicono che è solo stanca",
+        "signature": "— inviato senza emoji, con la persona spenta",
+        "sos": "🆘 Richiesta di aiuto ricevuta. Accetta risposte brevi e non pretendere sorrisi."
+      }
     }
   }
 }

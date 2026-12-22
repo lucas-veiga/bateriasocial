@@ -62,3 +62,23 @@ test("unknown meter slugs are not found", async ({ page }) => {
   const res = await open(page, "/pt/patience/");
   expect(res.status()).toBe(404);
 });
+
+test("easter eggs speak the meter's language", async ({ page }) => {
+  await open(page, "/pt/paciencia/100/");
+  const full = page.locator('.step[data-level="100"]');
+  await full.click(); await full.click(); await full.click();
+  await expect(page.locator("#toast")).toHaveText("⚠️ Paciência infinita não existe.");
+  await open(page, "/en/charisma/50/");
+  await page.evaluate(() => localStorage.setItem("theme", "newspaper"));
+  await page.reload();
+  await page.locator('.step[data-level="0"]').click();
+  await expect(page.locator("#phrase")).toHaveText(/BREAKING: person seen with a straight face/);
+});
+
+test("World Introvert Day starts low only on the social battery", async ({ page }) => {
+  await page.clock.install({ time: new Date("2027-01-02T12:00:00Z") });
+  await open(page, "/pt/");
+  await expect(page.locator("#readout")).toHaveText("5%");
+  await open(page, "/pt/paciencia/");
+  await expect(page.locator("#readout")).toHaveText("75%");
+});

@@ -4,7 +4,7 @@
 // Shared links carry the theme (?t=) and an optional message (?m=). Link-preview
 // crawlers don't run JavaScript, so the preview tags are rewritten here: the
 // image follows the theme and the description leads with the message.
-import { DEFAULT_LEVEL, LANGS, LEVELS, SOS, THEMES } from "../shared.js";
+import { DEFAULT_LEVEL, LANGS, LEVELS, SOS, THEMES, meterText } from "../shared.js";
 import pt from "../i18n/pt.json" with { type: "json" };
 import en from "../i18n/en.json" with { type: "json" };
 import es from "../i18n/es.json" with { type: "json" };
@@ -15,11 +15,12 @@ import it from "../i18n/it.json" with { type: "json" };
 const I18N = { pt, en, es, fr, de, it };
 
 // The preview text for a shared message: an SOS gets the joke.
-export const sharedDescription = (msg, lang) => (SOS.test(msg) ? `“${msg}” — ${I18N[lang].eggs.sos}` : `“${msg}” —`);
+export const sharedDescription = (msg, lang, meter) => (SOS.test(msg) ? `“${msg}” — ${meterText(I18N[lang], meter).eggs.sos}` : `“${msg}” —`);
 
 // /pt/, /pt/40/, and the other meters under their localized slug: /pt/paciencia/40/.
 const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:([a-z]+)/)?(?:(\\d+)/?)?$`);
-const SLUGS = Object.fromEntries(LANGS.map((l) => [l, new Set(Object.values(I18N[l].meters).map((m) => m.slug))]));
+// Meter by slug, per language: { pt: { paciencia: "patience", … }, … }.
+const SLUGS = Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(Object.entries(I18N[l].meters).map(([id, m]) => [m.slug, id]))]));
 
 const setContent = (value) => ({ element: (el) => el.setAttribute("content", value) });
 const prefixContent = (prefix) => ({
@@ -56,7 +57,8 @@ async function handle(request, next) {
   if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return res;
 
   const [, lang, slug, levelStr] = match;
-  if (slug && !SLUGS[lang].has(slug)) return res;
+  if (slug && !SLUGS[lang][slug]) return res;
+  const meter = slug ? SLUGS[lang][slug] : undefined;
   const level = levelStr == null ? DEFAULT_LEVEL : Number(levelStr);
   if (!LEVELS.includes(level)) return res;
 
@@ -69,12 +71,12 @@ async function handle(request, next) {
   }
   if (msg && SOS.test(msg)) {
     rw = rw
-      .on('meta[property="og:description"]', setContent(sharedDescription(msg, lang)))
-      .on('meta[name="description"]', setContent(sharedDescription(msg, lang)));
+      .on('meta[property="og:description"]', setContent(sharedDescription(msg, lang, meter)))
+      .on('meta[name="description"]', setContent(sharedDescription(msg, lang, meter)));
   } else if (msg) {
     rw = rw
-      .on('meta[property="og:description"]', prefixContent(sharedDescription(msg, lang)))
-      .on('meta[name="description"]', prefixContent(sharedDescription(msg, lang)));
+      .on('meta[property="og:description"]', prefixContent(sharedDescription(msg, lang, meter)))
+      .on('meta[name="description"]', prefixContent(sharedDescription(msg, lang, meter)));
   }
   const out = rw.transform(res);
   const headers = new Headers(out.headers);

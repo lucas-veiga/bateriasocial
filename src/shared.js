@@ -25,7 +25,7 @@ export function meterText(t, meter = DEFAULT_METER) {
   return {
     ...t, siteName: m.name, fileName: m.fileName, h1: m.h1, title: m.title, description: m.description,
     levelTitle: m.levelTitle, levels: m.levels, about: m.about, faq: m.faq,
-    ui: { ...t.ui, meter: m.meter, sharedWithYou: m.sharedWithYou }, meterId: meter,
+    ui: { ...t.ui, meter: m.meter, sharedWithYou: m.sharedWithYou }, eggs: { ...t.eggs, ...m.eggs }, meterId: meter,
   };
 }
 const isSocial = (t) => (t.meterId ?? DEFAULT_METER) === DEFAULT_METER;
