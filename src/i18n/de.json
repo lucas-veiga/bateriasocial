@@ -167,7 +167,8 @@
         "farm0": "Du bist umgekippt. Du bist zu Hause aufgewacht und hast 10 % deiner Geduld verloren, die schon bei null war.",
         "news0": "EILMELDUNG: Person verliert live die Geduld",
         "signature": "— gesendet mit meinem letzten Tropfen Geduld",
-        "sos": "🆘 Hilferuf empfangen. Schick Stille, einen Snack und keine wiederholten Fragen."
+        "sos": "🆘 Hilferuf empfangen. Schick Stille, einen Snack und keine wiederholten Fragen.",
+        "tooMuch": "{n} % gibt es nicht. So viel Geduld hat niemand."
       }
     },
     "charisma": {
@@ -184,7 +185,7 @@
         "50": "Höflich, aber ohne Show.",
         "25": "Kurze Antworten. Liegt nicht an dir, sondern am Akku.",
         "5": "Einsilbig. „Mhm.“ „Ja.“ „Okay.“",
-        "0": "Persona aus. Ernstes Gesicht = müde, nicht sauer."
+        "0": "Charme-Modus aus. Ernstes Gesicht = müde, nicht sauer."
       },
       "meter": "Charisma-Stand",
       "sharedWithYou": "Jemand hat seinen Charisma-Stand mit dir geteilt",
@@ -209,14 +210,17 @@
       ],
       "eggs": {
         "overcharge": "⚠️ Zu viel Charme. Klingt schon nach Verkäufer.",
-        "xpTitle": "Freundliche Persona",
-        "xpText": "Die freundliche Persona wurde unerwartet beendet. Ab jetzt einsilbige Antworten.",
+        "xpTitle": "Freundlicher Modus",
+        "xpText": "Der freundliche Modus wurde unerwartet beendet. Ab jetzt einsilbige Antworten.",
         "saver": "🪫 Freundlichkeit-Sparmodus aktiviert.",
         "farm0": "Du bist umgekippt. Du bist zu Hause aufgewacht und hast bei allen ein Freundschaftsherz verloren.",
         "news0": "EILMELDUNG: Person mit ernstem Gesicht gesichtet; Quellen sagen, sie ist nur müde",
-        "signature": "— gesendet ohne Emoji, Persona aus",
-        "sos": "🆘 Hilferuf empfangen. Kurze Antworten akzeptieren, kein Lächeln verlangen."
+        "signature": "— gesendet ohne Emoji, Charme-Modus aus",
+        "sos": "🆘 Hilferuf empfangen. Kurze Antworten akzeptieren, kein Lächeln verlangen.",
+        "tooMuch": "{n} % gibt es nicht. So charmant ist niemand."
       }
     }
-  }
+  },
+  "translateNote": "Einen Übersetzungsfehler oder einen holprigen Satz in deiner Sprache entdeckt? Korrekturen und Verbesserungen sind willkommen:",
+  "translateLink": "so machst du mit"
 }

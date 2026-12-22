@@ -36,18 +36,18 @@
     "offline": "Sei offline"
   },
   "about": {
-    "h2": "Cos'è la batteria sociale?",
-    "p1": "La batteria sociale è l'idea che stare con gli altri consumi energia — ad alcuni più in fretta che ad altri. Quando si scarica, vuoi solo silenzio, una coperta e zero notifiche.",
+    "h2": "Cos’è la batteria sociale?",
+    "p1": "La batteria sociale è l’idea che stare con gli altri consumi energia — ad alcuni più in fretta che ad altri. Quando si scarica, vuoi solo silenzio, una coperta e zero notifiche.",
     "p2": "Questo sito fa una cosa sola: ti fa dire quanta ne resta senza doverlo spiegare. Scegli livello e tema e gira il telefono verso la persona accanto a te, oppure tocca Condividi per mandare un link con anteprima."
   },
   "faq": [
     {
       "q": "Batteria sociale è un termine scientifico?",
-      "a": "No. È una metafora popolare, non una diagnosi. Descrive qualcosa che molte persone provano: dopo un po' in mezzo agli altri l'energia finisce e serve un po' di tempo da soli per recuperare."
+      "a": "No. È una metafora popolare, non una diagnosi. Descrive qualcosa che molte persone provano: dopo un po' in mezzo agli altri l’energia finisce e serve un po' di tempo da soli per recuperare."
     },
     {
       "q": "Solo gli introversi hanno una batteria sociale?",
-      "a": "Ce l'hanno tutti. Gli introversi tendono a scaricarla più in fretta nei gruppi grandi o rumorosi, e gli estroversi a volte si ricaricano proprio stando con gli altri, ma chiunque può arrivare allo 0% dopo una giornata piena di riunioni, feste o chiacchiere."
+      "a": "Ce l’hanno tutti. Gli introversi tendono a scaricarla più in fretta nei gruppi grandi o rumorosi, e gli estroversi a volte si ricaricano proprio stando con gli altri, ma chiunque può arrivare allo 0% dopo una giornata piena di riunioni, feste o chiacchiere."
     },
     {
       "q": "Come si ricarica la batteria sociale?",
@@ -67,7 +67,7 @@
     "panic": "È stato troppo veloce. Chi è stato?",
     "xpTitle": "Batteria sociale scarica",
     "xpText": "La tua batteria sociale è quasi a zero. Salva le conversazioni e sgattaiola via.",
-    "sudo": "Permission denied: non sei l'amministratore di questa persona.",
+    "sudo": "Permission denied: non sei l’amministratore di questa persona.",
     "over9000": "PIÙ DI 8000!",
     "wild": "Un INTROVERSO selvatico è apparso!",
     "change": "RESTO: 0 di pazienza",
@@ -82,12 +82,12 @@
       "Probabilità che “ci vediamo una di queste sere” diventi un piano: {p}%.",
       "Tempo medio prima di voler andare via: {m} min."
     ],
-    "introvertDay": "Buona Giornata mondiale dell'introverso! 🎉 Festeggiala in silenzio.",
+    "introvertDay": "Buona Giornata mondiale dell’introverso! 🎉 Festeggiala in silenzio.",
     "lateNight": "100% alle {time}? Vai a dormire.",
     "mute": "Disattiva effetti",
     "unmute": "Attiva effetti sonori",
     "saver": "🪫 Modalità risparmio batteria sociale attivata.",
-    "pop": "💥 Pop! La batteria è scoppiata. L'abbiamo sostituita.",
+    "pop": "💥 Pop! La batteria è scoppiata. L’abbiamo sostituita.",
     "friday": "100% di venerdì sera? Chi sei?",
     "monday": "Normale. È lunedì.",
     "away": "Assenza di {t}. Ricarica completata?",
@@ -101,7 +101,7 @@
     "farm0": "Svenimento. Risveglio a casa e 10% di soldi sociali in meno.",
     "orkut100": "💬 Qualcuno ti ha scritto una testimonianza: “persona molto socievole ❤️”",
     "orkut0": "Hai 0 fan.",
-    "news0": "ULTIM'ORA: persona annulla tutti gli impegni",
+    "news0": "ULTIM’ORA: persona annulla tutti gli impegni",
     "leafletBtn": "📄 Bugiardino",
     "leafletTitle": "Foglietto illustrativo",
     "leaflet": [
@@ -134,7 +134,7 @@
         "100": "Pazienza da monaco. Rispiegamelo, con calma.",
         "75": "Tranquillo. Reggo ancora qualche domanda.",
         "50": "Respiro profondo. Vai al punto.",
-        "25": "Conto fino a dieci. Sono a otto.",
+        "25": "Conto fino a dieci. Sono già a otto.",
         "5": "Appeso a un filo. Non chiedermi se va tutto bene.",
         "0": "Finita. No. Semplicemente no."
       },
@@ -142,7 +142,7 @@
       "sharedWithYou": "Qualcuno ha condiviso con te il suo livello di pazienza",
       "about": {
         "h2": "Cos’è il misuratore di pazienza?",
-        "p1": "Ci sono giorni in cui la pazienza dura tutta la mattina e giorni in cui finisce al primo messaggio del gruppo. Avvisare prima salva tutti.",
+        "p1": "Ci sono giorni in cui la pazienza dura tutta la mattina e giorni in cui finisce al primo messaggio del gruppo. Avvisare prima risparmia guai a tutti.",
         "p2": "Scegli il livello e il tema e gira il telefono verso la persona accanto, oppure tocca Condividi per mandare un link con anteprima."
       },
       "faq": [
@@ -167,7 +167,8 @@
         "farm0": "Sei svenuto. Ti sei svegliato a casa e hai perso il 10% della tua pazienza, che era già a zero.",
         "news0": "ULTIM’ORA: persona perde la pazienza in diretta",
         "signature": "— inviato con la mia ultima goccia di pazienza",
-        "sos": "🆘 Richiesta di aiuto ricevuta. Manda silenzio, uno spuntino e nessuna domanda ripetuta."
+        "sos": "🆘 Richiesta di aiuto ricevuta. Manda silenzio, uno spuntino e nessuna domanda ripetuta.",
+        "tooMuch": "{n}% non esiste. Nessuno ha tutta questa pazienza."
       }
     },
     "charisma": {
@@ -184,7 +185,7 @@
         "50": "Educato, ma senza spettacolo.",
         "25": "Risposte brevi. Non sei tu, è la batteria.",
         "5": "Monosillabi. “Mh.” “Sì.” “Ok.”",
-        "0": "Persona spenta. Faccia seria non è litigio, è stanchezza."
+        "0": "Modalità simpatia spenta. Faccia seria non vuol dire arrabbiato: solo stanco."
       },
       "meter": "Livello di carisma",
       "sharedWithYou": "Qualcuno ha condiviso con te il suo livello di carisma",
@@ -209,14 +210,17 @@
       ],
       "eggs": {
         "overcharge": "⚠️ Troppa simpatia. Sembri un venditore.",
-        "xpTitle": "Persona simpatica",
-        "xpText": "La persona simpatica si è chiusa inaspettatamente. D’ora in poi risposte monosillabiche.",
+        "xpTitle": "Modalità simpatia",
+        "xpText": "La modalità simpatia si è chiusa inaspettatamente. D’ora in poi risposte monosillabiche.",
         "saver": "🪫 Modalità risparmio simpatia attiva.",
         "farm0": "Sei svenuto. Ti sei svegliato a casa e hai perso un cuore d’amicizia con tutti.",
         "news0": "ULTIM’ORA: persona avvistata con la faccia seria; fonti dicono che è solo stanca",
-        "signature": "— inviato senza emoji, con la persona spenta",
-        "sos": "🆘 Richiesta di aiuto ricevuta. Accetta risposte brevi e non pretendere sorrisi."
+        "signature": "— inviato senza emoji, con la modalità simpatia spenta",
+        "sos": "🆘 Richiesta di aiuto ricevuta. Accetta risposte brevi e non pretendere sorrisi.",
+        "tooMuch": "{n}% non esiste. Nessuno è così simpatico."
       }
     }
-  }
+  },
+  "translateNote": "Hai trovato un errore di traduzione o una frase strana nella tua lingua? Correzioni e miglioramenti sono benvenuti:",
+  "translateLink": "come contribuire"
 }

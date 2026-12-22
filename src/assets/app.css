@@ -119,6 +119,11 @@ html[data-level="0"] .fill { width: 0; }
 }
 .step::after { content: "%"; }
 .step[aria-current="true"] { background: var(--accent); color: var(--btn-primary-ink); }
+/* Phones: all six levels on one line. */
+@media (max-width: 440px) {
+  .steps { gap: .25rem; flex-wrap: nowrap; }
+  .step { min-width: 0; flex: 1 1 auto; padding: .45em .2em; font-size: .85rem; }
+}
 
 .actions { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; }
 .msg { display: flex; flex-direction: column; gap: .3rem; width: 100%; max-width: 420px; font-weight: 800; font-size: .9rem; color: var(--ink); }

@@ -142,7 +142,7 @@
       "sharedWithYou": "Someone shared their patience level with you",
       "about": {
         "h2": "What is the patience meter?",
-        "p1": "Some days your patience lasts all morning; some days it's gone by the first group chat message. A warning saves everyone.",
+        "p1": "Some days your patience lasts all morning; some days it's gone by the first group chat message. A heads-up spares everyone.",
         "p2": "Pick a level and a theme and turn your phone to the person next to you, or tap Share to send a link with a preview."
       },
       "faq": [
@@ -167,7 +167,8 @@
         "farm0": "You passed out. You woke up at home and lost 10% of your patience, which was already zero.",
         "news0": "BREAKING: person loses patience live on air",
         "signature": "— sent from my last drop of patience",
-        "sos": "🆘 SOS received. Send silence, a snack and no repeated questions."
+        "sos": "🆘 SOS received. Send silence, a snack and no repeated questions.",
+        "tooMuch": "{n}% doesn't exist. Nobody has that much patience."
       }
     },
     "charisma": {
@@ -184,7 +185,7 @@
         "50": "Polite, but no show.",
         "25": "Short answers. It's not you, it's the battery.",
         "5": "Monosyllables. “Mhm.” “Yeah.” “Sure.”",
-        "0": "Persona switched off. A blank face isn't a fight, it's fatigue."
+        "0": "Persona switched off. A blank face doesn't mean I'm mad, just tired."
       },
       "meter": "Charisma level",
       "sharedWithYou": "Someone shared their charisma level with you",
@@ -215,8 +216,11 @@
         "farm0": "You passed out. You woke up at home and lost a friendship heart with everyone.",
         "news0": "BREAKING: person seen with a straight face; sources say they're just tired",
         "signature": "— sent without emoji, persona switched off",
-        "sos": "🆘 SOS received. Accept short answers and don't ask for smiles."
+        "sos": "🆘 SOS received. Accept short answers and don't ask for smiles.",
+        "tooMuch": "{n}% doesn't exist. Nobody is that charming."
       }
     }
-  }
+  },
+  "translateNote": "Spotted a translation mistake or a line that sounds odd in your language? Fixes and improvements are welcome:",
+  "translateLink": "how to contribute"
 }

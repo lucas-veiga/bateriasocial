@@ -82,3 +82,28 @@ test("World Introvert Day starts low only on the social battery", async ({ page 
   await open(page, "/pt/paciencia/");
   await expect(page.locator("#readout")).toHaveText("75%");
 });
+
+test("101% doesn't exist on the other meters either", async ({ page }) => {
+  const res = await open(page, "/pt/paciencia/150/");
+  expect(res.status()).toBe(404);
+  await expect(page.locator(".readout")).toHaveText("150%");
+  await expect(page.locator(".phrase").first()).toHaveText("150% não existe. Ninguém tem tanta paciência assim.");
+});
+
+test("app shortcuts include the other meters", async ({ request }) => {
+  const m = await (await request.get(server.url + "/pt/manifest.webmanifest")).json();
+  expect(m.shortcuts.map((s) => s.url)).toEqual(["/pt/0/?show=1", "/pt/25/?show=1", "/pt/paciencia/0/?show=1", "/pt/carisma/0/?show=1", "/pt/100/?show=1"]);
+  expect(m.shortcuts[2].name).toBe("Paciência 0%");
+});
+
+test("on a phone, the six levels fit on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await open(page, "/pt/");
+  const tops = await page.locator(".step").evaluateAll((els) => new Set(els.map((e) => e.offsetTop)).size);
+  expect(tops).toBe(1);
+});
+
+test("the footer invites translation fixes", async ({ page }) => {
+  await open(page, "/de/");
+  await expect(page.locator(".about footer a")).toHaveAttribute("href", /CONTRIBUTING\.md#translations$/);
+});
