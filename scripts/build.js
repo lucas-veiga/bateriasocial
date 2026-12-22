@@ -1,10 +1,10 @@
-// Builds the static site into dist/: one page per language and level, share
-// images per language × theme × level, sitemap, robots and Pages config.
+// Builds the static site into dist/: one page per language, meter and level, share
+// images per language × meter × theme × level, sitemap, robots and Pages config.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_THEME, LANGS, LEVELS, THEMES, THEME_IDS, themeName, tier } from "../src/shared.js";
+import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_METER, DEFAULT_THEME, LANGS, LEVELS, METER_INFO, METERS, THEMES, THEME_IDS, meterSlug, meterText, themeName, tier } from "../src/shared.js";
 import { FONTS, fontFile, fontsCss } from "./fonts.js";
 import { appIcons, shortcutIcon } from "./icons.js";
 import { renderOg } from "./og.js";
@@ -21,9 +21,16 @@ const i18n = Object.fromEntries(
   await Promise.all(LANGS.map(async (l) => [l, JSON.parse(await readFile(join(ROOT, "src/i18n", `${l}.json`), "utf8"))])),
 );
 
-const pagePath = (lang, level) => (level == null ? `/${lang}/` : `/${lang}/${level}/`);
-const ogPath = (lang, theme, level) => `/og/${lang}/${theme}/${level}.png`;
-const ogUrl = (lang, theme, level) => `${ogPath(lang, theme, level)}?v=${OG_VERSION}`;
+// /pt/ and /pt/40/ for the social battery, /pt/paciencia/ and /pt/paciencia/40/ for the others.
+const meterBase = (lang, meter = DEFAULT_METER) => {
+  const slug = meterSlug(i18n[lang], meter);
+  return slug ? `/${lang}/${slug}/` : `/${lang}/`;
+};
+const pagePath = (lang, level, meter = DEFAULT_METER) => (level == null ? meterBase(lang, meter) : `${meterBase(lang, meter)}${level}/`);
+// The theme stays the third segment: the Worker swaps it for the one in a shared link.
+const ogPath = (lang, theme, level, meter = DEFAULT_METER) =>
+  `/og/${lang}/${theme}/${meter === DEFAULT_METER ? "" : `${meter}-`}${level}.png`;
+const ogUrl = (lang, theme, level, meter) => `${ogPath(lang, theme, level, meter)}?v=${OG_VERSION}`;
 
 // ---------- hashed assets ----------
 // Every file under /assets/ gets a content hash in its name (app.3f9a1c2b.js), so it
@@ -47,10 +54,11 @@ const OG_VERSION = hash(
   )).join("\n"),
 );
 
-const alternates = (level) =>
+const xDefault = (level, meter = DEFAULT_METER) => (level == null && meter === DEFAULT_METER ? "/" : pagePath(DEFAULT_LANG, level, meter));
+const alternates = (level, meter) =>
   [
-    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${pagePath(l, level)}">`),
-    `<link rel="alternate" hreflang="x-default" href="${SITE}${level == null ? "/" : pagePath(DEFAULT_LANG, level)}">`,
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${pagePath(l, level, meter)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${xDefault(level, meter)}">`,
   ].join("\n    ");
 
 // Open Graph wants language_TERRITORY.
@@ -60,25 +68,26 @@ const ldScript = (data) => `<script type="application/ld+json">${jsonForScript(d
 
 // Structured data for a language's home page: the site (its name in results), the
 // app, and the questions shown on the page.
-function homeLd(lang) {
-  const t = i18n[lang];
-  const url = `${SITE}${pagePath(lang)}`;
+function homeLd(lang, meter) {
+  const brand = i18n[lang];
+  const t = meterText(brand, meter);
+  const url = `${SITE}${pagePath(lang, null, meter)}`;
   return ldScript({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", name: t.siteName, alternateName: LANGS.filter((l) => l !== lang).map((l) => i18n[l].siteName).filter((n, i, a) => n !== t.siteName && a.indexOf(n) === i), url: `${SITE}/`, inLanguage: LANGS },
-      { "@type": "WebApplication", name: t.siteName, url, description: t.description, inLanguage: lang, applicationCategory: "EntertainmentApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      { "@type": "WebSite", name: brand.siteName, alternateName: LANGS.filter((l) => l !== lang).map((l) => i18n[l].siteName).filter((n, i, a) => n !== brand.siteName && a.indexOf(n) === i), url: `${SITE}/`, inLanguage: LANGS },
+      { "@type": "WebApplication", name: t.title.split(" — ")[0], url, description: t.description, inLanguage: lang, applicationCategory: "EntertainmentApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
       { "@type": "FAQPage", url, inLanguage: lang, mainEntity: t.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ],
   });
 }
 
-const head = ({ lang, title, description, path, image, level }) => `<meta charset="utf-8">
+const head = ({ lang, title, description, path, image, level, meter }) => `<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
     <link rel="canonical" href="${SITE}${path}">
-    ${alternates(level)}
+    ${alternates(level, meter)}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${esc(i18n[lang].siteName)}">
     <meta property="og:locale" content="${OG_LOCALE[lang]}">
@@ -95,32 +104,35 @@ const head = ({ lang, title, description, path, image, level }) => `<meta charse
     <link rel="manifest" href="/${lang}/manifest.webmanifest">
     <link rel="apple-touch-icon" href="${asset("icons/apple-touch-icon-180.png")}">`;
 
-function appPage(lang, level) {
-  const t = i18n[lang];
+function appPage(lang, level, meter = DEFAULT_METER) {
+  const t = meterText(i18n[lang], meter);
   const shown = level ?? DEFAULT_LEVEL;
   const title = level == null ? t.title : `${t.levelTitle.replace("{level}", level)} — ${t.levels[level]}`;
   const description = level == null ? t.description : `${t.levels[level]} ${t.description}`;
-  const path = pagePath(lang, level);
+  const path = pagePath(lang, level, meter);
   const langLinks = LANGS.map(
-    (l) => `<a href="${pagePath(l, level)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${esc(i18n[l].langName)}</a>`,
+    (l) => `<a href="${pagePath(l, level, meter)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${esc(i18n[l].langName)}</a>`,
   ).join("");
   const themeButtons = THEME_IDS.map(
     (id) => `<button type="button" class="theme-chip" data-theme-id="${id}"><span class="swatch" style="--sw-bg:${THEMES[id].og.bg};--sw-accent:${THEMES[id].og.accent}"></span>${esc(themeName(id, lang))}</button>`,
   ).join("");
   // Low → high, like the arrows: left lowers, right raises.
   const steps = [...LEVELS].reverse().map(
-    (l) => `<a class="step" href="${pagePath(lang, l)}" data-level="${l}" aria-label="${l}%">${l}</a>`,
+    (l) => `<a class="step" href="${pagePath(lang, l, meter)}" data-level="${l}" aria-label="${l}%">${l}</a>`,
+  ).join("");
+  const meterLinks = METERS.map(
+    (m) => `<a href="${pagePath(lang, null, m)}" data-meter="${m}"${m === meter ? ' aria-current="page"' : ""}>${METER_INFO[m].emoji} ${esc(t.meterMenu[m])}</a>`,
   ).join("");
 
   return `<!DOCTYPE html>
 <html lang="${lang}" data-theme="${DEFAULT_THEME}" data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
   <head>
-    ${head({ lang, title, description, path, image: ogUrl(lang, DEFAULT_THEME, shown), level })}
+    ${head({ lang, title, description, path, image: ogUrl(lang, DEFAULT_THEME, shown, meter), level, meter })}
     <link rel="stylesheet" href="${asset("fonts.css")}">
     <link rel="stylesheet" href="${asset("app.css")}">
     <script>try{var t=new URLSearchParams(location.search).get("t")||localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <script type="module" src="${asset("app.js")}"></script>
-    ${level == null ? homeLd(lang) : ""}
+    ${level == null ? homeLd(lang, meter) : ""}
   </head>
   <body>
     <div class="backdrop" aria-hidden="true"></div>
@@ -138,10 +150,11 @@ function appPage(lang, level) {
     <div class="theme-panel" id="theme-panel" hidden>${themeButtons}</div>
 
     <main class="stage">
+      <nav class="meters" aria-label="${esc(t.meterMenu.label)}">${meterLinks}</nav>
       <p class="shared-banner" id="shared-banner" hidden>
         <span>${esc(t.ui.sharedWithYou)}</span>
         <q id="shared-msg" hidden></q>
-        <a class="btn small" id="mine-link" href="${pagePath(lang)}">${esc(t.ui.mine)}</a>
+        <a class="btn small" id="mine-link" href="${pagePath(lang, null, meter)}">${esc(t.ui.mine)}</a>
       </p>
 
       <section class="card" aria-labelledby="card-title">
@@ -185,7 +198,7 @@ function appPage(lang, level) {
     <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>
     <div class="update-banner" id="update-banner" role="status" hidden><span>✨ ${esc(t.ui.updateAvailable)}</span><button type="button" class="btn small" id="update-btn">${esc(t.ui.update)}</button></div>
     <div class="ios-hint" id="ios-hint" role="note" hidden><span>📲 ${esc(t.ui.iosHint)}</span><button type="button" class="btn small" id="ios-hint-close" aria-label="${esc(t.ui.close)}">×</button></div>
-    <script>window.__APP__=${jsonForScript({ lang, level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, eggs: t.eggs, site: SITE })}</script>
+    <script>window.__APP__=${jsonForScript({ lang, meterId: meter, base: pagePath(lang, null, meter), bases: Object.fromEntries(LANGS.map((l) => [l, pagePath(l, null, meter)])), level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, eggs: t.eggs, site: SITE })}</script>
   </body>
 </html>
 `;
@@ -252,10 +265,12 @@ function manifest(lang) {
 
 function sitemap() {
   const urls = [];
-  for (const level of [null, ...LEVELS]) {
-    for (const lang of LANGS) {
-      const alts = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${pagePath(l, level)}"/>`).join("");
-      urls.push(`<url><loc>${SITE}${pagePath(lang, level)}</loc>${alts}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${level == null ? "/" : pagePath(DEFAULT_LANG, level)}"/></url>`);
+  for (const meter of METERS) {
+    for (const level of [null, ...LEVELS]) {
+      for (const lang of LANGS) {
+        const alts = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${pagePath(l, level, meter)}"/>`).join("");
+        urls.push(`<url><loc>${SITE}${pagePath(lang, level, meter)}</loc>${alts}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${xDefault(level, meter)}"/></url>`);
+      }
     }
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -299,9 +314,10 @@ for (const name of assetNames) {
 
 await out("index.html", rootPage());
 for (const lang of LANGS) {
-  await out(`${lang}/index.html`, appPage(lang, null));
   await out(`${lang}/manifest.webmanifest`, manifest(lang));
-  for (const level of LEVELS) await out(`${lang}/${level}/index.html`, appPage(lang, level));
+  for (const meter of METERS) {
+    for (const level of [null, ...LEVELS]) await out(`${pagePath(lang, level, meter).slice(1)}index.html`, appPage(lang, level, meter));
+  }
 }
 await out("404.html", `<!DOCTYPE html>
 <html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 — 0%</title><link rel="stylesheet" href="${asset("fonts.css")}"><link rel="stylesheet" href="${asset("app.css")}"></head>
@@ -328,7 +344,7 @@ if (process.env.SW_KILL === "1") {
   await out("sw.js", await readFile(join(ROOT, "src/sw/sw-kill.js")));
   console.warn("SW_KILL=1: shipping the emergency service worker that unregisters itself");
 } else {
-  const pageUrls = ["/", ...LANGS.flatMap((l) => [null, ...LEVELS].map((level) => pagePath(l, level)))];
+  const pageUrls = ["/", ...LANGS.flatMap((l) => METERS.flatMap((m) => [null, ...LEVELS].map((level) => pagePath(l, level, m))))];
   const assetUrls = (await listFiles(join(DIST, "assets"))).map((f) => "/" + f.slice(DIST.length + 1).split("\\").join("/")).sort();
   const precache = [...pageUrls, ...assetUrls];
   const template = await readFile(join(ROOT, "src/sw/sw.js"), "utf8");
@@ -340,12 +356,15 @@ if (process.env.SW_KILL === "1") {
 let images = 0;
 if (!SKIP_OG) {
   for (const lang of LANGS) {
-    for (const theme of THEME_IDS) {
-      for (const level of LEVELS) {
-        await out(ogPath(lang, theme, level).slice(1), await renderOg({ lang, theme, level, t: i18n[lang] }));
-        images++;
+    for (const meter of METERS) {
+      const t = meterText(i18n[lang], meter);
+      for (const theme of THEME_IDS) {
+        for (const level of LEVELS) {
+          await out(ogPath(lang, theme, level, meter).slice(1), await renderOg({ lang, theme, level, t }));
+          images++;
+        }
       }
     }
   }
 }
-console.log(`built ${LANGS.length * (LEVELS.length + 1) + 1} pages, ${images} share images in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${SITE}`);
+console.log(`built ${LANGS.length * METERS.length * (LEVELS.length + 1) + 1} pages, ${images} share images in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${SITE}`);

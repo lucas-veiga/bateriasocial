@@ -2,7 +2,7 @@ import { DEFAULT_THEME, LEVELS, SOS, THEMES, THEME_IDS, TIER_COLORS, tier } from
 import { initEggs, isIntrovertDay } from "./eggs.js";
 
 const app = window.__APP__;
-const { lang, ui } = app;
+const { lang, ui, base } = app;
 const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -12,13 +12,15 @@ const store = {
 
 const params = new URLSearchParams(location.search);
 const isShared = params.has("s");
-const levelInPath = /^\/[a-z]{2}\/\d+\/?$/.test(location.pathname);
+const levelInPath = /\/\d+\/?$/.test(location.pathname);
+// Each meter remembers its own level; the social battery keeps the original key.
+const levelKey = app.meterId === "social" ? "level" : `level:${app.meterId}`;
 
 let theme = THEMES[params.get("t")] ? params.get("t") : THEMES[store.get("theme")] ? store.get("theme") : DEFAULT_THEME;
 let level = app.level;
 if (!levelInPath && !isShared) {
-  const saved = Number(store.get("level"));
-  if (LEVELS.includes(saved) && store.get("level") !== null) level = saved;
+  const saved = Number(store.get(levelKey));
+  if (LEVELS.includes(saved) && store.get(levelKey) !== null) level = saved;
   else if (isIntrovertDay(new Date())) level = 5; // World Introvert Day starts low
 }
 let eggs = null;
@@ -49,7 +51,7 @@ function render() {
     b.setAttribute("aria-pressed", String(b.dataset.themeId === theme));
   }
   for (const a of document.querySelectorAll(".lang nav a")) {
-    a.href = `/${a.hreflang}/${level}/`;
+    a.href = `${app.bases[a.hreflang]}${level}/`;
   }
   eggs?.onRender();
 }
@@ -59,9 +61,9 @@ function setLevel(next, { user = true } = {}) {
   const from = level;
   level = next;
   if (user) {
-    store.set("level", level);
+    store.set(levelKey, level);
     if (isShared) hideShared();
-    history.replaceState(null, "", `/${lang}/${level}/${sharedQuery()}`);
+    history.replaceState(null, "", `${base}${level}/${sharedQuery()}`);
     navigator.vibrate?.(8);
   }
   render();
@@ -147,7 +149,7 @@ function setTheme(id) {
   theme = id;
   store.set("theme", theme);
   // A shared link pins the sender's theme in ?t=; once you pick your own, drop it.
-  if (sharedVisible) { hideShared(); history.replaceState(null, "", `/${lang}/${level}/`); }
+  if (sharedVisible) { hideShared(); history.replaceState(null, "", `${base}${level}/`); }
   render();
   eggs?.onTheme(from, theme);
 }
@@ -199,7 +201,7 @@ $("share-btn").addEventListener("click", async () => {
   const msg = $("msg").value.trim().slice(0, 80);
   const q = new URLSearchParams({ s: "1", t: theme });
   if (msg) q.set("m", msg);
-  const url = `${location.origin}/${lang}/${level}/?${q}`;
+  const url = `${location.origin}${base}${level}/?${q}`;
   const text = `${app.siteName}: ${level}% — ${app.levels[level]}${msg ? `\n“${msg}”` : ""}`;
   const mobile = matchMedia("(pointer: coarse)").matches;
   if (navigator.share && mobile) {
@@ -249,7 +251,7 @@ render();
 
 // App shortcuts open a level straight in show mode (/pt/25/?show=1).
 if (params.has("show")) {
-  history.replaceState(null, "", `/${lang}/${level}/`);
+  history.replaceState(null, "", `${base}${level}/`);
   enterShow();
 }
 

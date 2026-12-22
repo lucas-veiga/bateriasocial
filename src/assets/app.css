@@ -106,6 +106,12 @@ html[data-level="0"] .fill { width: 0; }
 .readout { margin: 0; font-family: var(--readout-font); font-size: clamp(3rem, 15vw, 6rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .phrase { margin: 0; font-size: clamp(1.15rem, 4.2vw, 1.6rem); font-weight: 800; line-height: 1.3; max-width: 30ch; min-height: 2.6em; }
 
+.meters { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
+.meters a {
+  padding: .35em .8em; text-decoration: none; font-weight: 800; font-size: .9rem; font-family: "Nunito", system-ui, sans-serif;
+  border: 2px solid var(--border); border-radius: 999px; background: var(--btn-bg); color: var(--btn-ink);
+}
+.meters a[aria-current="page"] { background: var(--accent); color: var(--btn-primary-ink); }
 .steps { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
 .step {
   min-width: 3.2rem; padding: .45em .6em; text-align: center; text-decoration: none; font-weight: 900; font-family: "Nunito", system-ui, sans-serif;
@@ -164,7 +170,7 @@ html[data-theme="cherry"] .msg span, html[data-theme="pocket"] .msg span, html[d
 .chooser .lang-list a { display: block; padding: .7em; border: 3px solid var(--border); border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 800; }
 
 /* ---------- show mode: just the meter, as big as possible ---------- */
-html.showing .topbar, html.showing .theme-panel, html.showing .steps, html.showing .actions, html.showing .msg,
+html.showing .topbar, html.showing .theme-panel, html.showing .steps, html.showing .meters, html.showing .actions, html.showing .msg,
 html.showing .toast, html.showing .about, html.showing .shared-banner, html.showing .arrow { display: none !important; }
 html.showing body { justify-content: center; cursor: pointer; }
 html.showing .stage { max-width: none; min-height: 100svh; justify-content: center; padding: 1rem; }
@@ -655,6 +661,15 @@ html.showing .egg-banner, html.showing .egg-balloon, html.showing .egg-dev, html
 
 /* 0%: the screen switches off like an old TV */
 html.egg-off .card { animation: crt-off .8s ease-in-out; }
+/* Patience at 0%: a short fuse, then a bang. */
+html.egg-fuse .card { animation: fuse .9s ease-out; }
+@keyframes fuse {
+  0%, 70% { transform: none; box-shadow: none; }
+  10%, 30%, 50% { transform: translateX(-2px); }
+  20%, 40%, 60% { transform: translateX(2px); }
+  78% { transform: scale(1.06); box-shadow: 0 0 0 10px #ff8a00, 0 0 60px 20px #ff3b00; }
+  100% { transform: none; box-shadow: none; }
+}
 @keyframes crt-off {
   0% { transform: none; filter: none; }
   35% { transform: scaleY(.02); filter: brightness(4); }

@@ -17,7 +17,9 @@ const I18N = { pt, en, es, fr, de, it };
 // The preview text for a shared message: an SOS gets the joke.
 export const sharedDescription = (msg, lang) => (SOS.test(msg) ? `“${msg}” — ${I18N[lang].eggs.sos}` : `“${msg}” —`);
 
-const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:(\\d+)/?)?$`);
+// /pt/, /pt/40/, and the other meters under their localized slug: /pt/paciencia/40/.
+const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:([a-z]+)/)?(?:(\\d+)/?)?$`);
+const SLUGS = Object.fromEntries(LANGS.map((l) => [l, new Set(Object.values(I18N[l].meters).map((m) => m.slug))]));
 
 const setContent = (value) => ({ element: (el) => el.setAttribute("content", value) });
 const prefixContent = (prefix) => ({
@@ -53,7 +55,8 @@ async function handle(request, next) {
   const res = await next();
   if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return res;
 
-  const [, lang, levelStr] = match;
+  const [, lang, slug, levelStr] = match;
+  if (slug && !SLUGS[lang].has(slug)) return res;
   const level = levelStr == null ? DEFAULT_LEVEL : Number(levelStr);
   if (!LEVELS.includes(level)) return res;
 

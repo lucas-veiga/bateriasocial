@@ -111,6 +111,92 @@
       "Side effects: sudden urge to leave."
     ],
     "sos": "🆘 Social SOS received. Send silence, a snack and no questions.",
-    "tooMuch": "{n}% doesn't exist. Nobody has that much energy."
+    "tooMuch": "{n}% doesn't exist. Nobody has that much energy.",
+    "fuse": "💥 Out of patience. Step away slowly.",
+    "cha": "✨ +5 Charisma!"
+  },
+  "meterMenu": {
+    "label": "Meter",
+    "social": "Social",
+    "patience": "Patience",
+    "charisma": "Charisma"
+  },
+  "meters": {
+    "patience": {
+      "slug": "patience",
+      "name": "Patience",
+      "fileName": "patience",
+      "h1": "My patience",
+      "title": "Patience Meter — show how much patience you have left",
+      "description": "A useless (but very honest) meter. Pick your patience level, turn your phone to someone or send the link.",
+      "levelTitle": "Patience at {level}%",
+      "levels": {
+        "100": "Patience of a monk. Explain it again, slowly.",
+        "75": "All good. I can take a few more questions.",
+        "50": "Deep breaths. Get to the point.",
+        "25": "Counting to ten. I'm at eight.",
+        "5": "Hanging by a thread. Don't ask if I'm okay.",
+        "0": "Done. No. Just no."
+      },
+      "meter": "Patience level",
+      "sharedWithYou": "Someone shared their patience level with you",
+      "about": {
+        "h2": "What is the patience meter?",
+        "p1": "Some days your patience lasts all morning; some days it's gone by the first group chat message. A warning saves everyone.",
+        "p2": "Pick a level and a theme and turn your phone to the person next to you, or tap Share to send a link with a preview."
+      },
+      "faq": [
+        {
+          "q": "What is a patience meter for?",
+          "a": "To say, with a laugh, how much more you can take before losing your cool, without a speech. A number and a line say it all."
+        },
+        {
+          "q": "How do I get my patience back?",
+          "a": "Food, sleep, a break from the conversation and a few deep breaths usually help. So does muting the family group chat."
+        },
+        {
+          "q": "Is it a real test?",
+          "a": "No. It's part of the useless web: a joke meter to show someone, not a psychological test."
+        }
+      ]
+    },
+    "charisma": {
+      "slug": "charisma",
+      "name": "Charisma",
+      "fileName": "charisma",
+      "h1": "My charisma",
+      "title": "Charisma Meter — show how much charisma you have today",
+      "description": "A useless (but very honest) meter. Pick your charisma level, turn your phone to someone or send the link.",
+      "levelTitle": "Charisma at {level}%",
+      "levels": {
+        "100": "Natural 20. I could talk anyone into anything today.",
+        "75": "Charming enough to get a discount.",
+        "50": "Friendly, in moderation.",
+        "25": "I'm trying, but the joke didn't land.",
+        "5": "Today I'm an extra.",
+        "0": "NPC mode: I only repeat the same line."
+      },
+      "meter": "Charisma level",
+      "sharedWithYou": "Someone shared their charisma level with you",
+      "about": {
+        "h2": "What is the charisma meter?",
+        "p1": "Some days you walk into a room and everyone smiles; some days even “good morning” comes out wrong. In role-playing games charisma is a stat; here it got a bar.",
+        "p2": "Pick a level and a theme and turn your phone to the person next to you, or tap Share to send a link with a preview."
+      },
+      "faq": [
+        {
+          "q": "Can you really measure charisma?",
+          "a": "No. It's all for fun: you pick the number that matches your day. No test, no math."
+        },
+        {
+          "q": "What is charisma in an RPG?",
+          "a": "In tabletop role-playing games, charisma is the stat for presence, persuasion and force of personality. Rolling a 20 on the twenty-sided die is the best possible result."
+        },
+        {
+          "q": "How do I raise my charisma?",
+          "a": "Good sleep, laughing at yourself and remembering people's names help more than any magic item."
+        }
+      ]
+    }
   }
 }
