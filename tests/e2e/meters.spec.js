@@ -62,3 +62,12 @@ test("unknown meter slugs are not found", async ({ page }) => {
   const res = await open(page, "/pt/patience/");
   expect(res.status()).toBe(404);
 });
+
+test("the dice jokes for charisma show only on the RPG sheet", async ({ page }) => {
+  await page.clock.install({ time: new Date("2027-03-10T12:00:00Z") }); // a Wednesday noon: no late-night or Friday jokes
+  await open(page, "/pt/carisma/100/");
+  await expect(page.locator("#phrase")).toHaveText("Carisma no máximo. Hoje eu convenço qualquer um.");
+  await page.evaluate(() => localStorage.setItem("theme", "rpg"));
+  await page.reload();
+  await expect(page.locator("#phrase")).toHaveText("Tirei 20 no dado. Hoje eu convenço qualquer um.");
+});

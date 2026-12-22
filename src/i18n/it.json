@@ -113,7 +113,9 @@
     "sos": "🆘 Richiesta di soccorso sociale ricevuta. Manda silenzio, uno spuntino e nessuna domanda.",
     "tooMuch": "{n}% non esiste. Nessuno ha così tanta energia.",
     "fuse": "💥 Pazienza esaurita. Allontanarsi lentamente.",
-    "cha": "✨ +5 di Carisma!"
+    "cha": "✨ +5 di Carisma!",
+    "rpgCha100": "20 naturale. Oggi convinco chiunque.",
+    "rpgCha0": "Modalità PNG: ripeto sempre la stessa battuta."
   },
   "meterMenu": {
     "label": "Misuratore",
@@ -169,12 +171,12 @@
       "description": "Un misuratore inutile (ma molto sincero). Scegli il tuo livello di carisma, gira il telefono verso qualcuno o manda il link.",
       "levelTitle": "Carisma al {level}%",
       "levels": {
-        "100": "20 naturale. Oggi convinco chiunque.",
+        "100": "Carisma al massimo. Oggi convinco chiunque.",
         "75": "Abbastanza affascinante da ottenere uno sconto.",
         "50": "Simpatico, con moderazione.",
         "25": "Ci provo, ma la battuta non è riuscita.",
         "5": "Oggi faccio la comparsa.",
-        "0": "Modalità PNG: ripeto sempre la stessa battuta."
+        "0": "Carisma in manutenzione. Torna più tardi."
       },
       "meter": "Livello di carisma",
       "sharedWithYou": "Qualcuno ha condiviso con te il suo livello di carisma",

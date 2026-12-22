@@ -113,7 +113,9 @@
     "sos": "🆘 Pedido de auxilio social recibido. Envía silencio, algo de comer y ninguna pregunta.",
     "tooMuch": "{n}% no existe. Nadie tiene tanta energía.",
     "fuse": "💥 Paciencia agotada. Aléjate despacio.",
-    "cha": "✨ ¡+5 de Carisma!"
+    "cha": "✨ ¡+5 de Carisma!",
+    "rpgCha100": "Saqué un 20 en el dado. Hoy convenzo a cualquiera.",
+    "rpgCha0": "Modo PNJ: solo repito la misma frase."
   },
   "meterMenu": {
     "label": "Medidor",
@@ -169,12 +171,12 @@
       "description": "Un medidor inútil (pero muy sincero). Elige tu nivel de carisma, gira el móvil hacia alguien o envía el enlace.",
       "levelTitle": "Carisma al {level}%",
       "levels": {
-        "100": "Saqué un 20 en el dado. Hoy convenzo a cualquiera.",
+        "100": "Carisma al máximo. Hoy convenzo a cualquiera.",
         "75": "Lo bastante encantador como para conseguir descuento.",
         "50": "Simpático, con moderación.",
         "25": "Lo intento, pero el chiste no salió.",
         "5": "Hoy soy un extra.",
-        "0": "Modo PNJ: solo repito la misma frase."
+        "0": "Carisma en mantenimiento. Vuelve más tarde."
       },
       "meter": "Nivel de carisma",
       "sharedWithYou": "Alguien compartió su nivel de carisma contigo",

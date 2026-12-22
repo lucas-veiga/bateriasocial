@@ -113,7 +113,9 @@
     "sos": "🆘 Sozialer Notruf erhalten. Schick Ruhe, einen Snack und keine Fragen.",
     "tooMuch": "{n} % gibt es nicht. So viel Energie hat niemand.",
     "fuse": "💥 Geduld am Ende. Langsam zurücktreten.",
-    "cha": "✨ +5 Charisma!"
+    "cha": "✨ +5 Charisma!",
+    "rpgCha100": "Natürliche 20. Heute überzeuge ich jeden.",
+    "rpgCha0": "NPC-Modus: Ich sage immer denselben Satz."
   },
   "meterMenu": {
     "label": "Anzeige",
@@ -169,12 +171,12 @@
       "description": "Eine nutzlose (aber sehr ehrliche) Anzeige. Wähle deinen Charisma-Stand, dreh dein Handy zu jemandem oder schick den Link.",
       "levelTitle": "Charisma bei {level} %",
       "levels": {
-        "100": "Natürliche 20. Heute überzeuge ich jeden.",
+        "100": "Charisma auf Anschlag. Heute überzeuge ich jeden.",
         "75": "Charmant genug für einen Rabatt.",
         "50": "Freundlich, in Maßen.",
         "25": "Ich versuch’s, aber der Witz zündet nicht.",
         "5": "Heute bin ich Statist.",
-        "0": "NPC-Modus: Ich sage immer denselben Satz."
+        "0": "Charisma in Wartung. Bitte später wiederkommen."
       },
       "meter": "Charisma-Stand",
       "sharedWithYou": "Jemand hat seinen Charisma-Stand mit dir geteilt",

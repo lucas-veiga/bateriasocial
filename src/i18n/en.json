@@ -113,7 +113,9 @@
     "sos": "🆘 Social SOS received. Send silence, a snack and no questions.",
     "tooMuch": "{n}% doesn't exist. Nobody has that much energy.",
     "fuse": "💥 Out of patience. Step away slowly.",
-    "cha": "✨ +5 Charisma!"
+    "cha": "✨ +5 Charisma!",
+    "rpgCha100": "Natural 20. I could talk anyone into anything today.",
+    "rpgCha0": "NPC mode: I only repeat the same line."
   },
   "meterMenu": {
     "label": "Meter",
@@ -169,12 +171,12 @@
       "description": "A useless (but very honest) meter. Pick your charisma level, turn your phone to someone or send the link.",
       "levelTitle": "Charisma at {level}%",
       "levels": {
-        "100": "Natural 20. I could talk anyone into anything today.",
+        "100": "Charisma maxed out. I could talk anyone into anything today.",
         "75": "Charming enough to get a discount.",
         "50": "Friendly, in moderation.",
         "25": "I'm trying, but the joke didn't land.",
         "5": "Today I'm an extra.",
-        "0": "NPC mode: I only repeat the same line."
+        "0": "Charisma under maintenance. Come back later."
       },
       "meter": "Charisma level",
       "sharedWithYou": "Someone shared their charisma level with you",

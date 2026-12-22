@@ -147,6 +147,9 @@ export function initEggs(ctx) {
     if (t < sudoUntil && theme === "terminal") phrase(E.sudo);
     else if (t < panicUntil && level === 0) phrase(E.panic);
     else if (theme === "farm" && level === 0) phrase(E.farm0);
+    // The dice jokes only make sense on the RPG sheet.
+    else if (theme === "rpg" && app.meterId === "charisma" && level === 100) phrase(E.rpgCha100);
+    else if (theme === "rpg" && app.meterId === "charisma" && level === 0) phrase(E.rpgCha0);
     else if (theme === "newspaper" && level === 0) phrase(E.news0);
     else if (!showing() && level === 0 && isMondayMorning(d)) phrase(E.monday);
     else if (!showing() && level === 100 && isLateNight(d)) {

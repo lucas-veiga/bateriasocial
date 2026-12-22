@@ -113,7 +113,9 @@
     "sos": "🆘 Appel au secours social reçu. Envoyez du silence, un goûter et aucune question.",
     "tooMuch": "{n} % n'existe pas. Personne n'a autant d'énergie.",
     "fuse": "💥 Patience épuisée. Reculez lentement.",
-    "cha": "✨ +5 en Charisme !"
+    "cha": "✨ +5 en Charisme !",
+    "rpgCha100": "20 naturel. Aujourd’hui je convaincs n’importe qui.",
+    "rpgCha0": "Mode PNJ : je répète la même réplique."
   },
   "meterMenu": {
     "label": "Jauge",
@@ -169,12 +171,12 @@
       "description": "Une jauge inutile (mais très sincère). Choisissez votre niveau de charisme, tournez votre téléphone vers quelqu’un ou envoyez le lien.",
       "levelTitle": "Charisme à {level} %",
       "levels": {
-        "100": "20 naturel. Aujourd’hui je convaincs n’importe qui.",
+        "100": "Charisme au max. Aujourd’hui je convaincs n’importe qui.",
         "75": "Assez charmant pour obtenir une réduction.",
         "50": "Sympathique, avec modération.",
         "25": "J’essaie, mais la blague est tombée à plat.",
         "5": "Aujourd’hui je suis figurant.",
-        "0": "Mode PNJ : je répète la même réplique."
+        "0": "Charisme en maintenance. Revenez plus tard."
       },
       "meter": "Niveau de charisme",
       "sharedWithYou": "Quelqu’un a partagé son niveau de charisme avec vous",
