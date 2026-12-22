@@ -180,7 +180,7 @@ test("on the site's birthday there is a banner", async ({ page }) => {
 });
 
 test("copying the phrase signs it", async ({ page }) => {
-  await open(page, "/pt/50/");
+  await open(page, "/pt/50/?s=1");
   const copied = await page.evaluate(() => {
     getSelection().selectAllChildren(document.getElementById("phrase"));
     const ev = new ClipboardEvent("copy", { clipboardData: new DataTransfer(), cancelable: true, bubbles: true });
