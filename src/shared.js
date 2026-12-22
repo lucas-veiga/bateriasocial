@@ -6,6 +6,30 @@ export const LANGS = ["pt", "en", "es", "fr", "de", "it"];
 export const DEFAULT_LANG = "en";
 export const DEFAULT_THEME = "classic";
 
+// What is being measured. The social battery is the original: its texts are the
+// top level of each language file and its pages have no slug (/pt/40/). The others
+// live under a localized slug (/pt/paciencia/40/) with texts in t.meters[id].
+export const METERS = ["social", "patience", "charisma"];
+export const DEFAULT_METER = "social";
+export const METER_INFO = {
+  social: { emoji: "🔋", cli: "battery" },
+  patience: { emoji: "⏳", cli: "patience" },
+  charisma: { emoji: "✨", cli: "charisma" },
+};
+export const meterSlug = (t, meter) => (meter === DEFAULT_METER ? null : t.meters[meter].slug);
+// A language's texts for one meter, in the shape of the social battery's (siteName
+// becomes the meter's name). meterId says which meter it is.
+export function meterText(t, meter = DEFAULT_METER) {
+  if (meter === DEFAULT_METER) return { ...t, meterId: meter };
+  const m = t.meters[meter];
+  return {
+    ...t, siteName: m.name, fileName: m.fileName, h1: m.h1, title: m.title, description: m.description,
+    levelTitle: m.levelTitle, levels: m.levels, about: m.about, faq: m.faq,
+    ui: { ...t.ui, meter: m.meter, sharedWithYou: m.sharedWithYou }, meterId: meter,
+  };
+}
+const isSocial = (t) => (t.meterId ?? DEFAULT_METER) === DEFAULT_METER;
+
 // Tier of a level, used for colors: full, good, mid, low, critical, empty.
 export const tier = (level) =>
   ({ 100: "full", 75: "good", 50: "mid", 25: "low", 5: "critical", 0: "empty" })[level];
@@ -96,7 +120,7 @@ export const THEMES = {
     font: "VT323",
     og: { bg: "#000000", card: "#030803", ink: "#33ff66", border: "#33ff66", accent: "#33ff66", radius: 6 },
     readout: (level) => `[${"#".repeat(level / 10 | 0).padEnd(10, ".")}] ${level}%`,
-    header: () => "user@social:~$ battery --status",
+    header: (t) => `user@social:~$ ${METER_INFO[t.meterId ?? DEFAULT_METER].cli} --status`,
   },
   synth: {
     name: { pt: "Retrô Synth", en: "Retro Synth", es: "Retro Synth", fr: "Rétro Synth", de: "Retro-Synth", it: "Retro Synth" },
@@ -120,7 +144,7 @@ export const THEMES = {
     words: { pt: "Carisma", en: "Charisma", es: "Carisma", fr: "Charisme", de: "Charisma", it: "Carisma" },
     og: { bg: "#5a3a22", card: "#f1e4c8", ink: "#3a2614", border: "#3a2614", accent: "#8b1a1a", radius: 8, fill: "#8b1a1a" },
     readout: (level) => `${level}/100`,
-    header: (t, level, lang, theme) => `${word(theme, lang)} · ${t.siteName}`,
+    header: (t, level, lang, theme) => (isSocial(t) ? `${word(theme, lang)} · ${t.siteName}` : t.siteName),
   },
   newspaper: {
     name: { pt: "Jornal Impresso", en: "Newspaper", es: "Periódico", fr: "Journal", de: "Zeitung", it: "Giornale" },
@@ -190,7 +214,7 @@ export const THEMES = {
     og: { bg: "#5d9a35", card: "#fbe3ad", ink: "#5b2b0a", border: "#8e3f0b", frame: "#5b2b0a", accent: "#8e3f0b", radius: 10,
       bgImage: "linear-gradient(180deg, #8fd3f2 0%, #bfe7f7 38%, #6fb03f 39%, #4f8a2b 100%)" },
     readout: (level) => `${level}/100`,
-    header: (t, level, lang, theme) => `${word(theme, lang)} · ${t.siteName}`,
+    header: (t, level, lang, theme) => (isSocial(t) ? `${word(theme, lang)} · ${t.siteName}` : t.siteName),
   },
 };
 

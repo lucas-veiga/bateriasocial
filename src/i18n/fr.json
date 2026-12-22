@@ -111,6 +111,92 @@
       "Effets indésirables : envie soudaine de partir."
     ],
     "sos": "🆘 Appel au secours social reçu. Envoyez du silence, un goûter et aucune question.",
-    "tooMuch": "{n} % n'existe pas. Personne n'a autant d'énergie."
+    "tooMuch": "{n} % n'existe pas. Personne n'a autant d'énergie.",
+    "fuse": "💥 Patience épuisée. Reculez lentement.",
+    "cha": "✨ +5 en Charisme !"
+  },
+  "meterMenu": {
+    "label": "Jauge",
+    "social": "Sociale",
+    "patience": "Patience",
+    "charisma": "Charisme"
+  },
+  "meters": {
+    "patience": {
+      "slug": "patience",
+      "name": "Patience",
+      "fileName": "patience",
+      "h1": "Ma patience",
+      "title": "Jauge de Patience — montrez combien de patience il vous reste",
+      "description": "Une jauge inutile (mais très sincère). Choisissez votre niveau de patience, tournez votre téléphone vers quelqu’un ou envoyez le lien.",
+      "levelTitle": "Patience à {level} %",
+      "levels": {
+        "100": "Patience de moine. Réexplique-moi, tranquillement.",
+        "75": "Ça va. Je tiens encore quelques questions.",
+        "50": "Grande inspiration. Va droit au but.",
+        "25": "Je compte jusqu’à dix. J’en suis à huit.",
+        "5": "Ça tient à un fil. Ne demande pas si ça va.",
+        "0": "Terminé. Non. Juste non."
+      },
+      "meter": "Niveau de patience",
+      "sharedWithYou": "Quelqu’un a partagé son niveau de patience avec vous",
+      "about": {
+        "h2": "Qu’est-ce que la jauge de patience ?",
+        "p1": "Certains jours la patience tient toute la matinée, d’autres elle s’envole au premier message du groupe. Prévenir, ça épargne tout le monde.",
+        "p2": "Choisissez le niveau et le thème et tournez votre téléphone vers la personne à côté, ou touchez Partager pour envoyer un lien avec aperçu."
+      },
+      "faq": [
+        {
+          "q": "À quoi sert une jauge de patience ?",
+          "a": "À dire avec humour combien vous pouvez encore supporter avant de perdre votre calme, sans discours. Un chiffre et une phrase suffisent."
+        },
+        {
+          "q": "Comment retrouver patience ?",
+          "a": "Manger, dormir, quitter un moment la conversation et respirer profondément aident souvent. Mettre le groupe familial en sourdine aussi."
+        },
+        {
+          "q": "C’est un vrai test ?",
+          "a": "Non. C’est un morceau d’internet inutile : une jauge pour rire à montrer à quelqu’un, pas un test psychologique."
+        }
+      ]
+    },
+    "charisma": {
+      "slug": "charisme",
+      "name": "Charisme",
+      "fileName": "charisme",
+      "h1": "Mon charisme",
+      "title": "Jauge de Charisme — montrez combien de charisme vous avez aujourd’hui",
+      "description": "Une jauge inutile (mais très sincère). Choisissez votre niveau de charisme, tournez votre téléphone vers quelqu’un ou envoyez le lien.",
+      "levelTitle": "Charisme à {level} %",
+      "levels": {
+        "100": "20 naturel. Aujourd’hui je convaincs n’importe qui.",
+        "75": "Assez charmant pour obtenir une réduction.",
+        "50": "Sympathique, avec modération.",
+        "25": "J’essaie, mais la blague est tombée à plat.",
+        "5": "Aujourd’hui je suis figurant.",
+        "0": "Mode PNJ : je répète la même réplique."
+      },
+      "meter": "Niveau de charisme",
+      "sharedWithYou": "Quelqu’un a partagé son niveau de charisme avec vous",
+      "about": {
+        "h2": "Qu’est-ce que la jauge de charisme ?",
+        "p1": "Certains jours vous entrez dans une pièce et tout le monde sourit, d’autres même le « bonjour » sort de travers. Dans les jeux de rôle, le charisme est une caractéristique ; ici, il a sa jauge.",
+        "p2": "Choisissez le niveau et le thème et tournez votre téléphone vers la personne à côté, ou touchez Partager pour envoyer un lien avec aperçu."
+      },
+      "faq": [
+        {
+          "q": "Peut-on vraiment mesurer le charisme ?",
+          "a": "Non. Tout est pour rire : vous choisissez le chiffre qui colle à votre journée. Aucun test, aucun calcul."
+        },
+        {
+          "q": "Qu’est-ce que le charisme dans un jeu de rôle ?",
+          "a": "Dans les jeux de rôle sur table, le charisme mesure la présence, la persuasion et la force de caractère. Faire 20 au dé à vingt faces est le meilleur résultat possible."
+        },
+        {
+          "q": "Comment augmenter son charisme ?",
+          "a": "Bien dormir, rire de soi et retenir le prénom des gens aident plus que n’importe quel objet magique."
+        }
+      ]
+    }
   }
 }

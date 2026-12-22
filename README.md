@@ -4,8 +4,8 @@ A useless-web style site: a social battery meter you set, flip your phone around
 
 ## How it works
 
-- **Static** pages per language and level: `/{lang}/` and `/{lang}/{level}/` (levels 100, 75, 50, 25, 5, 0).
-- **Share images** (1200×630 PNG) are pre-rendered for each language × theme × level: `/og/{lang}/{theme}/{level}.png`.
+- **Static** pages per language, meter and level: `/{lang}/` and `/{lang}/{level}/` (levels 100, 75, 50, 25, 5, 0) for the social battery, and `/{lang}/{slug}/{level}/` for the other meters, under a localized slug (`/pt/paciencia/`, `/en/charisma/`). Meter texts live in `meters` in each language file; `meterText()` in `src/shared.js` merges them over the social battery's.
+- **Share images** (1200×630 PNG) are pre-rendered for each language × meter × theme × level: `/og/{lang}/{theme}/{level}.png`, or `/og/{lang}/{theme}/{meter}-{level}.png` for the other meters.
 - **Shared links** look like `/{lang}/{level}/?s=1&t={theme}&m={message}`. Link-preview crawlers don't run JavaScript, so a small Cloudflare Worker (`src/worker/index.js`, run only for `/{lang}/*` — see `run_worker_first` in `wrangler.jsonc`) rewrites `og:image` to the theme's image and puts the message in front of the description. Everything else is static assets.
 - **i18n / SEO**: each language has its own URLs with `hreflang` alternates, `x-default`, a canonical URL, and a sitemap with alternates. `/` sends visitors to their browser's language.
 - **Installable** (PWA): a manifest per language (`/{lang}/manifest.webmanifest`) with icons generated at build time (`scripts/icons.js`) and shortcuts that open a level in show mode (`/{lang}/25/?show=1`).
@@ -38,7 +38,7 @@ Workers Builds, set `SW_KILL=1` as a build variable for one deploy, then remove 
 ## Layout
 
 ```
-src/shared.js        levels, languages, themes (used by the build, the browser and the Function)
+src/shared.js        levels, languages, meters, themes (used by the build, the browser and the Function)
 src/i18n/*.json      translations
 src/assets/          app.js, app.css, eggs.js (easter eggs: sounds synthesized, no audio files), favicon
 scripts/build.js     pages, sitemap, robots, _headers, 404

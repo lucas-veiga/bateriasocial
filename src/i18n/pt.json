@@ -111,6 +111,92 @@
       "Efeitos colaterais: vontade súbita de ir embora."
     ],
     "sos": "🆘 Pedido de socorro social recebido. Envie silêncio, um lanche e nenhuma pergunta.",
-    "tooMuch": "{n}% não existe. Ninguém tem tanta energia assim."
+    "tooMuch": "{n}% não existe. Ninguém tem tanta energia assim.",
+    "fuse": "💥 Paciência esgotada. Afaste-se devagar.",
+    "cha": "✨ +5 de Carisma!"
+  },
+  "meterMenu": {
+    "label": "Medidor",
+    "social": "Social",
+    "patience": "Paciência",
+    "charisma": "Carisma"
+  },
+  "meters": {
+    "patience": {
+      "slug": "paciencia",
+      "name": "Paciência",
+      "fileName": "paciencia",
+      "h1": "Minha paciência",
+      "title": "Medidor de Paciência — mostre quanta paciência ainda te resta",
+      "description": "Um medidor inútil (mas muito sincero). Escolha seu nível de paciência, vire o celular pra alguém ou mande o link.",
+      "levelTitle": "Paciência em {level}%",
+      "levels": {
+        "100": "Paciência de monge. Pode explicar de novo, com calma.",
+        "75": "Tranquilo. Ainda aguento umas perguntas.",
+        "50": "Respirando fundo. Vai direto ao ponto.",
+        "25": "Contando até dez. Já estou no oito.",
+        "5": "Último fio. Não pergunte se está tudo bem.",
+        "0": "Acabou. Não. Só não."
+      },
+      "meter": "Nível de paciência",
+      "sharedWithYou": "Alguém compartilhou o nível de paciência com você",
+      "about": {
+        "h2": "O que é o medidor de paciência?",
+        "p1": "Tem dia em que a paciência dura a manhã inteira e dia em que acaba na primeira mensagem do grupo. Avisar antes poupa todo mundo.",
+        "p2": "Escolha o nível e o tema e vire o celular pra pessoa perto de você, ou toque em Compartilhar para mandar um link com prévia."
+      },
+      "faq": [
+        {
+          "q": "Pra que serve um medidor de paciência?",
+          "a": "Pra avisar, com humor, quanto ainda dá pra aguentar antes de perder a calma, sem precisar de discurso. Um número e uma frase dizem tudo."
+        },
+        {
+          "q": "Como recuperar a paciência?",
+          "a": "Comer, dormir, sair um pouco da conversa e respirar fundo costumam ajudar. Silenciar o grupo da família também."
+        },
+        {
+          "q": "É um teste de verdade?",
+          "a": "Não. É parte da internet inútil: um medidor de brincadeira para mostrar a alguém, não um teste psicológico."
+        }
+      ]
+    },
+    "charisma": {
+      "slug": "carisma",
+      "name": "Carisma",
+      "fileName": "carisma",
+      "h1": "Meu carisma",
+      "title": "Medidor de Carisma — mostre quanto carisma você tem hoje",
+      "description": "Um medidor inútil (mas muito sincero). Escolha seu nível de carisma, vire o celular pra alguém ou mande o link.",
+      "levelTitle": "Carisma em {level}%",
+      "levels": {
+        "100": "Tirei 20 no dado. Hoje eu convenço qualquer um.",
+        "75": "Charmoso o bastante pra ganhar desconto.",
+        "50": "Simpático, com moderação.",
+        "25": "Tô tentando, mas a piada não saiu.",
+        "5": "Hoje eu sou figurante.",
+        "0": "Modo NPC: só repito a mesma fala."
+      },
+      "meter": "Nível de carisma",
+      "sharedWithYou": "Alguém compartilhou o nível de carisma com você",
+      "about": {
+        "h2": "O que é o medidor de carisma?",
+        "p1": "Tem dia em que você entra na sala e todo mundo sorri, e dia em que até o “bom dia” sai torto. Nos jogos de RPG, carisma é um atributo; aqui ele ganhou uma barra.",
+        "p2": "Escolha o nível e o tema e vire o celular pra pessoa perto de você, ou toque em Compartilhar para mandar um link com prévia."
+      },
+      "faq": [
+        {
+          "q": "Dá pra medir carisma de verdade?",
+          "a": "Não. Aqui é tudo brincadeira: você escolhe o número que combina com o seu dia. Nenhum teste, nenhum cálculo."
+        },
+        {
+          "q": "O que é carisma no RPG?",
+          "a": "Em jogos de RPG de mesa, carisma é o atributo de presença, persuasão e força de personalidade. Tirar 20 no dado de 20 lados é o melhor resultado possível."
+        },
+        {
+          "q": "Como aumentar o carisma?",
+          "a": "Dormir bem, rir de si mesmo e lembrar o nome das pessoas ajudam mais que qualquer item mágico."
+        }
+      ]
+    }
   }
 }

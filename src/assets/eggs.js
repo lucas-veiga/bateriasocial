@@ -79,6 +79,7 @@ export function initEggs(ctx) {
       [0, 1, 2, 3].forEach((i) => tone(440 * 2 ** (i / 4), 0.1, { at: i * 0.12 }));
       tone(330, 0.45, { at: 0.6, to: 110, type: "sawtooth", gain: 0.05 });
     },
+    fuse: () => { noise(0.7, { gain: 0.04, freq: 5000 }); noise(0.4, { at: 0.7, gain: 0.14, freq: 150 }); tone(80, 0.4, { at: 0.7, type: "sine", to: 30, gain: 0.15 }); },
     buzz: () => { tone(110, 0.4, { type: "sawtooth" }); tone(117, 0.4, { type: "sawtooth" }); },
     power: () => { tone(110, 1.3, { type: "sawtooth", to: 880, gain: 0.05 }); tone(55, 1.3, { type: "square", to: 440, gain: 0.03 }); },
     wild: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, 0.09, { at: i * 0.08 })),
@@ -221,6 +222,13 @@ export function initEggs(ctx) {
     const theme = getTheme();
     if (to === 100) {
       at100 = Date.now();
+      // Charisma maxed out: a level up.
+      if (app.meterId === "charisma") {
+        confetti(["#ffd700", "#fff3b0", "#ffb3e6", "#ffffff"]);
+        toast(E.cha);
+        play("chime");
+        vibe([20, 40, 20]);
+      }
       if (theme === "power") {
         flash("egg-aura", 1800);
         play("power");
@@ -232,9 +240,17 @@ export function initEggs(ctx) {
         panicUntil = Date.now() + 4000;
         later(4000);
       }
-      flash("egg-off", 800);
-      play("powerOff");
-      vibe(400);
+      // Patience doesn't switch off: it blows up.
+      if (app.meterId === "patience") {
+        flash("egg-fuse", 900);
+        toast(E.fuse);
+        play("fuse");
+        vibe([30, 30, 30, 30, 300]);
+      } else {
+        flash("egg-off", 800);
+        play("powerOff");
+        vibe(400);
+      }
       atZero(theme);
       rerender();
     }
@@ -453,8 +469,13 @@ export function initEggs(ctx) {
 
   // ---------- 20 fast taps: the battery bursts into confetti ----------
   function burst() {
+    confetti(["#e5383b", "#f2c230", "#2fbf4a", "#3a86ff", "#ff6fb5", "#ffffff"]);
+    toast(E.pop);
+    play("pop");
+    vibe([80, 30, 30]);
+  }
+  function confetti(colors) {
     const r = meter.querySelector(".battery").getBoundingClientRect();
-    const colors = ["#e5383b", "#f2c230", "#2fbf4a", "#3a86ff", "#ff6fb5", "#ffffff"];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) {
       for (let i = 0; i < 40; i++) {
@@ -473,9 +494,6 @@ export function initEggs(ctx) {
       }
       flash("egg-burst", 500);
     }
-    toast(E.pop);
-    play("pop");
-    vibe([80, 30, 30]);
   }
 
   // ---------- aquarium: fish you can scare away; at 0% only a bubble ----------

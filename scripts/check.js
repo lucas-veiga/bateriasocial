@@ -30,7 +30,7 @@ for await (const file of walk(DIST)) {
     if (!existsSync(join(DIST, url))) errors.push(`${rel}: points at missing ${url}`);
   }
   for (const [, url] of text.matchAll(/property="og:image" content="([^"]+)"/g)) {
-    if (!/\/og\/[a-z]{2}\/[a-z0-9]+\/\d+\.png\?v=[0-9a-f]{8}$/.test(url)) errors.push(`${rel}: share image without ?v= version: ${url}`);
+    if (!/\/og\/[a-z]{2}\/[a-z0-9]+\/(?:[a-z]+-)?\d+\.png\?v=[0-9a-f]{8}$/.test(url)) errors.push(`${rel}: share image without ?v= version: ${url}`);
   }
 }
 if (pages === 0) errors.push("no pages found — did the build run?");
