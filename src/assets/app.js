@@ -21,7 +21,7 @@ let level = app.level;
 if (!levelInPath && !isShared) {
   const saved = Number(store.get(levelKey));
   if (LEVELS.includes(saved) && store.get(levelKey) !== null) level = saved;
-  else if (isIntrovertDay(new Date())) level = 5; // World Introvert Day starts low
+  else if (app.meterId === "social" && isIntrovertDay(new Date())) level = 5; // World Introvert Day starts low
 }
 let eggs = null;
 store.set("lang", lang);
