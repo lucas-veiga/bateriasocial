@@ -1,4 +1,5 @@
-import { DEFAULT_THEME, LEVELS, SOS, THEMES, THEME_IDS, TIER_COLORS, tier } from "./shared.js";
+import { DEFAULT_THEME, LEVELS, LOOKS, SOS, THEMES, THEME_IDS, TIER_COLORS, phraseIndex, tier } from "./shared.js";
+import { LOOK_RANGE, lookSvg } from "./looks.js";
 import { initEggs, isIntrovertDay } from "./eggs.js";
 
 const app = window.__APP__;
@@ -23,8 +24,43 @@ if (!levelInPath && !isShared) {
   if (LEVELS.includes(saved) && store.get(levelKey) !== null) level = saved;
   else if (app.meterId === "social" && isIntrovertDay(new Date())) level = 5; // World Introvert Day starts low
 }
+// How the meter is drawn: the sender's choice in a shared link, else your own.
+const looks = LOOKS[app.meterId];
+const lookKey = `look:${app.meterId}`;
+let look = [params.get("d"), store.get(lookKey)].find((l) => looks.includes(l)) ?? looks[0];
+
+// Which of the level's phrases is showing: a shared link pins it (?p=), otherwise one
+// is drawn on every arrival at a level, never the same twice in a row.
+const lastPhrase = {};
+function drawPhrase() {
+  const options = app.levels[level].map((_, i) => i).filter((i) => i !== lastPhrase[level]);
+  return (lastPhrase[level] = options[Math.floor(Math.random() * options.length)]);
+}
+let phrase = isShared ? phraseIndex(app, level, params.get("p")) : drawPhrase();
+const phraseText = () => app.levels[level][phrase];
 let eggs = null;
 store.set("lang", lang);
+
+// ---------- the drawing (patience and charisma) ----------
+// It slides from the level on screen to the new one, unless motion is reduced.
+const LOOK_COLORS = { ink: "var(--ink)", fill: "var(--fill)", hot: "var(--c-critical)", paper: "var(--paper)" };
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let drawn = null; // { look, level } on screen
+let frame = 0;
+function draw() {
+  if (!look || (drawn?.look === look && drawn.target === level)) return;
+  cancelAnimationFrame(frame);
+  const from = drawn?.look === look && !calm.matches ? drawn.level : level;
+  const start = performance.now();
+  drawn = { look, target: level, level: from };
+  const paint = (now) => {
+    const k = from === level ? 1 : Math.min(1, Math.max(0, now - start) / 350);
+    drawn.level = from + (level - from) * (1 - (1 - k) ** 3);
+    $("drawing").innerHTML = lookSvg(look, drawn.level, LOOK_COLORS);
+    if (k < 1) frame = requestAnimationFrame(paint);
+  };
+  paint(start);
+}
 
 // ---------- render ----------
 function render() {
@@ -37,11 +73,12 @@ function render() {
 
   $("card-title").textContent = theme === DEFAULT_THEME ? app.h1 : th.header(app, level, lang, th);
   $("readout").textContent = th.readout(level, lang, th);
-  $("phrase").textContent = app.levels[level];
+  $("phrase").textContent = phraseText();
+  draw();
 
   const meter = $("meter");
   meter.setAttribute("aria-valuenow", level);
-  meter.setAttribute("aria-valuetext", `${level}% — ${app.levels[level]}`);
+  meter.setAttribute("aria-valuetext", `${level}% — ${phraseText()}`);
   $("less").disabled = level === LEVELS.at(-1);
   $("more").disabled = level === LEVELS[0];
   for (const a of document.querySelectorAll(".step")) {
@@ -49,6 +86,10 @@ function render() {
   }
   for (const b of document.querySelectorAll(".theme-chip")) {
     b.setAttribute("aria-pressed", String(b.dataset.themeId === theme));
+  }
+  if (look) root.dataset.look = look;
+  for (const b of document.querySelectorAll(".looks button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.look === look));
   }
   for (const a of document.querySelectorAll(".lang nav a")) {
     a.href = `${app.bases[a.hreflang]}${level}/`;
@@ -60,6 +101,7 @@ function setLevel(next, { user = true } = {}) {
   if (!LEVELS.includes(next) || next === level) return;
   const from = level;
   level = next;
+  phrase = drawPhrase();
   if (user) {
     store.set(levelKey, level);
     if (isShared) hideShared();
@@ -84,7 +126,10 @@ if (isShared) {
   $("shared-banner").hidden = false;
   const msg = (params.get("m") ?? "").trim().slice(0, 80);
   if (msg) { $("shared-msg").textContent = msg; $("shared-msg").hidden = false; }
-  $("mine-link").addEventListener("click", () => store.set("theme", theme));
+  $("mine-link").addEventListener("click", () => {
+    store.set("theme", theme);
+    if (look) store.set(lookKey, look);
+  });
 }
 
 // ---------- controls ----------
@@ -99,8 +144,9 @@ $("meter").addEventListener("keydown", (e) => {
 // Tap or drag on the battery: pick the level nearest to the pointer.
 const meter = $("meter");
 const pick = (e) => {
-  const r = meter.querySelector(".battery").getBoundingClientRect();
-  const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+  const r = meter.querySelector(".battery, .drawing").getBoundingClientRect();
+  const [zero, full] = look ? LOOK_RANGE[look] : [0, 1]; // where 0% and 100% are, across the drawing
+  const pct = Math.min(100, Math.max(0, (((e.clientX - r.left) / r.width - zero) / (full - zero)) * 100));
   const near = LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a));
   setLevel(near);
   return near;
@@ -153,6 +199,16 @@ function setTheme(id) {
   render();
   eggs?.onTheme(from, theme);
 }
+// ---------- drawings ----------
+document.querySelector(".looks")?.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  look = b.dataset.look;
+  store.set(lookKey, look);
+  // Like the theme: a shared link pins the sender's drawing until you pick your own.
+  if (sharedVisible) { hideShared(); history.replaceState(null, "", `${base}${level}/`); }
+  render();
+});
 // Shortcut for the curious: T cycles themes.
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "t" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input")) return;
@@ -200,9 +256,11 @@ function toast(text) {
 $("share-btn").addEventListener("click", async () => {
   const msg = $("msg").value.trim().slice(0, 80);
   const q = new URLSearchParams({ s: "1", t: theme });
+  if (look && look !== looks[0]) q.set("d", look);
+  if (phrase) q.set("p", phrase);
   if (msg) q.set("m", msg);
   const url = `${location.origin}${base}${level}/?${q}`;
-  const text = `${app.siteName}: ${level}% — ${app.levels[level]}${msg ? `\n“${msg}”` : ""}`;
+  const text = `${app.siteName}: ${level}% — ${phraseText()}${msg ? `\n“${msg}”` : ""}`;
   const mobile = matchMedia("(pointer: coarse)").matches;
   if (navigator.share && mobile) {
     try { await navigator.share({ title: app.siteName, text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -245,6 +303,7 @@ $("ios-hint-close").addEventListener("click", (e) => {
 eggs = initEggs({
   app, root, $, store, toast, THEMES, LEVELS, SOS,
   getLevel: () => level, getTheme: () => theme, setLevel, rerender: () => render(),
+  lookIcon: (l) => (look ? { key: look, svg: lookSvg(look, l, { ink: "#1d1d1f", fill: TIER_COLORS[tier(l)], hot: TIER_COLORS.critical, paper: "#fff" }) } : null),
   tierColor: (l) => TIER_COLORS[tier(l)],
 });
 render();

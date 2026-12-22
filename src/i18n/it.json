@@ -7,12 +7,42 @@
   "h1": "La mia batteria sociale",
   "levelTitle": "Batteria sociale al {level}%",
   "levels": {
-    "100": "Carica al massimo. Invitatemi a tutto.",
-    "75": "Ci sto per uscire. Ma niente karaoke.",
-    "50": "Solo con gente che conosco già.",
-    "25": "Ci sono, ma non attaccare bottone.",
-    "5": "Batteria scarica. Me ne vado senza salutare.",
-    "0": "Spento. Riprova domani."
+    "0": [
+      "Spento. Riprova domani.",
+      "Il corpo è rimasto. Il resto è già andato via.",
+      "Fuori copertura.",
+      "Non sei tu. Sono tutti."
+    ],
+    "5": [
+      "Batteria scarica. Me ne vado senza salutare.",
+      "Se sparisco, l’ho fatto apposta.",
+      "Ho già salutato tutti, mentalmente.",
+      "Da adesso parlo solo con il cane."
+    ],
+    "25": [
+      "Ci sono, ma non attaccare bottone.",
+      "Annuisco. Vale come conversazione.",
+      "So già dov’è l’uscita.",
+      "In silenzioso. Vibro, ma non suono."
+    ],
+    "50": [
+      "Solo con gente che conosco già.",
+      "Mezza carica. Tavolo piccolo, buona compagnia.",
+      "Vengo, se c’è da sedersi.",
+      "Un caffè sì. Una festa no."
+    ],
+    "75": [
+      "Ci sto per uscire. Ma niente karaoke.",
+      "Vengo, ma so già a che ora torno.",
+      "Invitatemi. Con preavviso.",
+      "Ci sto. Basta che non mi diate il microfono."
+    ],
+    "100": [
+      "Carica al massimo. Invitatemi a tutto.",
+      "Stasera apro e chiudo la festa.",
+      "Andiamo. Non ho nemmeno chiesto dove.",
+      "Chiacchiero pure in fila alla posta."
+    ]
   },
   "ui": {
     "theme": "Tema",
@@ -121,6 +151,14 @@
     "patience": "Pazienza",
     "charisma": "Carisma"
   },
+  "looks": {
+    "label": "Disegno",
+    "fuse": "Miccia",
+    "thermometer": "Termometro",
+    "cooker": "Pentola a pressione",
+    "face": "Faccina",
+    "mask": "Maschera"
+  },
   "meters": {
     "patience": {
       "slug": "pazienza",
@@ -131,12 +169,42 @@
       "description": "Un misuratore inutile (ma molto sincero). Scegli il tuo livello di pazienza, gira il telefono verso qualcuno o manda il link.",
       "levelTitle": "Pazienza al {level}%",
       "levels": {
-        "100": "Pazienza da monaco. Rispiegamelo, con calma.",
-        "75": "Tranquillo. Reggo ancora qualche domanda.",
-        "50": "Respiro profondo. Vai al punto.",
-        "25": "Conto fino a dieci. Sono già a otto.",
-        "5": "Appeso a un filo. Non chiedermi se va tutto bene.",
-        "0": "Finita. No. Semplicemente no."
+        "0": [
+          "Finita. No. Semplicemente no.",
+          "Torna domani. O dopo. O mai.",
+          "La risposta è no. Qual era la domanda?",
+          "Esaurita. Nessun rifornimento previsto."
+        ],
+        "5": [
+          "Appeso a un filo. Non chiedermi se va tutto bene.",
+          "Un altro “due secondi” ed esplodo.",
+          "Attenzione: contenuto sotto pressione.",
+          "Scegli bene le prossime parole."
+        ],
+        "25": [
+          "Conto fino a dieci. Sono già a otto.",
+          "“Solo una domandina” è già troppo.",
+          "Questa riunione poteva essere una mail.",
+          "Ha iniziato a tremarmi l’occhio sinistro."
+        ],
+        "50": [
+          "Respiro profondo. Vai al punto.",
+          "In una frase, per favore.",
+          "Vocali solo a velocità 2x.",
+          "Regge ancora. Non mettermi alla prova."
+        ],
+        "75": [
+          "Tranquillo. Reggo ancora qualche domanda.",
+          "Chiedi pure. Anche due volte.",
+          "Ascolto ancora vocali da tre minuti.",
+          "Respiro, sorrido e vado avanti."
+        ],
+        "100": [
+          "Pazienza da monaco. Rispiegamelo, con calma.",
+          "In ritardo? Aspetto col sorriso.",
+          "Lo spiego tutte le volte che serve.",
+          "Oggi non mi smuove nemmeno la fila alle poste."
+        ]
       },
       "meter": "Livello di pazienza",
       "sharedWithYou": "Qualcuno ha condiviso con te il suo livello di pazienza",
@@ -168,7 +236,8 @@
         "news0": "ULTIM’ORA: persona perde la pazienza in diretta",
         "signature": "— inviato con la mia ultima goccia di pazienza",
         "sos": "🆘 Richiesta di aiuto ricevuta. Manda silenzio, uno spuntino e nessuna domanda ripetuta.",
-        "tooMuch": "{n}% non esiste. Nessuno ha tutta questa pazienza."
+        "tooMuch": "{n}% non esiste. Nessuno ha tutta questa pazienza.",
+        "pop": "💥 Pop! È scoppiata. L’abbiamo sostituita."
       }
     },
     "charisma": {
@@ -180,12 +249,42 @@
       "description": "Un misuratore inutile (ma molto sincero). Mostra quanta della tua versione simpatica è ancora accesa: gira il telefono verso qualcuno o manda il link.",
       "levelTitle": "Carisma al {level}%",
       "levels": {
-        "100": "Simpatia al massimo. Sorrisi, battute e domande di ritorno.",
-        "75": "Modalità gentile attiva. Attacco pure bottone.",
-        "50": "Educato, ma senza spettacolo.",
-        "25": "Risposte brevi. Non sei tu, è la batteria.",
-        "5": "Monosillabi. “Mh.” “Sì.” “Ok.”",
-        "0": "Modalità simpatia spenta. Faccia seria non vuol dire arrabbiato: solo stanco."
+        "0": [
+          "Modalità simpatia spenta. Faccia seria non vuol dire arrabbiato: solo stanco.",
+          "Non è successo niente. È solo la mia faccia.",
+          "La modalità simpatia è uscita senza lasciare messaggi.",
+          "Mi stai simpatico. La mia faccia non lo sa."
+        ],
+        "5": [
+          "Monosillabi. “Mh.” “Sì.” “Ok.”",
+          "La mia faccia non mi segue più. Scusa.",
+          "Un pollice in su è tutto quello che ho.",
+          "L’ultimo sorriso di oggi è già andato."
+        ],
+        "25": [
+          "Risposte brevi. Non sei tu, è la batteria.",
+          "Quel “haha” l’ho scritto senza espressione.",
+          "Sorriso in caricamento… può volerci un po’.",
+          "Sembra freddezza. È risparmio energetico."
+        ],
+        "50": [
+          "Educato, ma senza spettacolo.",
+          "Sorriso da ascensore.",
+          "“Che bello” è il mio massimo, adesso.",
+          "Simpatia nel piano base, senza extra."
+        ],
+        "75": [
+          "Modalità gentile attiva. Attacco pure bottone.",
+          "Sorriso vero, per un tempo limitato.",
+          "Rido alle battute. A quelle belle.",
+          "Ti chiedo del weekend e ascolto la risposta."
+        ],
+        "100": [
+          "Simpatia al massimo. Sorrisi, battute e domande di ritorno.",
+          "Oggi faccio i complimenti anche alla foto della tua patente.",
+          "Rido anche alle battute brutte.",
+          "Ricordo il tuo nome e quello del tuo cane."
+        ]
       },
       "meter": "Livello di carisma",
       "sharedWithYou": "Qualcuno ha condiviso con te il suo livello di carisma",
@@ -217,7 +316,8 @@
         "news0": "ULTIM’ORA: persona avvistata con la faccia seria; fonti dicono che è solo stanca",
         "signature": "— inviato senza emoji, con la modalità simpatia spenta",
         "sos": "🆘 Richiesta di aiuto ricevuta. Accetta risposte brevi e non pretendere sorrisi.",
-        "tooMuch": "{n}% non esiste. Nessuno è così simpatico."
+        "tooMuch": "{n}% non esiste. Nessuno è così simpatico.",
+        "pop": "💥 Pop! È scoppiata. L’abbiamo sostituita."
       }
     }
   },

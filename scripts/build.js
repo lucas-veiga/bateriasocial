@@ -1,13 +1,15 @@
 // Builds the static site into dist/: one page per language, meter and level, share
-// images per language × meter × theme × level, sitemap, robots and Pages config.
+// images per language × meter × drawing × theme × level, sitemap, robots and Pages config.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
+import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_METER, DEFAULT_THEME, LANGS, LEVELS, METER_INFO, METERS, THEMES, THEME_IDS, meterSlug, meterText, themeName, tier } from "../src/shared.js";
+import { Worker } from "node:worker_threads";
+import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_METER, DEFAULT_THEME, LANGS, LEVELS, LOOKS, METER_INFO, METERS, THEMES, THEME_IDS, meterSlug, meterText, ogName, themeName, tier } from "../src/shared.js";
 import { FONTS, fontFile, fontsCss } from "./fonts.js";
 import { appIcons, shortcutIcon } from "./icons.js";
-import { renderOg } from "./og.js";
+import { lookSvg } from "../src/assets/looks.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -29,8 +31,7 @@ const meterBase = (lang, meter = DEFAULT_METER) => {
 };
 const pagePath = (lang, level, meter = DEFAULT_METER) => (level == null ? meterBase(lang, meter) : `${meterBase(lang, meter)}${level}/`);
 // The theme stays the third segment: the Worker swaps it for the one in a shared link.
-const ogPath = (lang, theme, level, meter = DEFAULT_METER) =>
-  `/og/${lang}/${theme}/${meter === DEFAULT_METER ? "" : `${meter}-`}${level}.png`;
+const ogPath = (lang, theme, level, meter, look) => `/og/${lang}/${theme}/${ogName(level, meter, look)}`;
 const ogUrl = (lang, theme, level, meter) => `${ogPath(lang, theme, level, meter)}?v=${OG_VERSION}`;
 
 // ---------- hashed assets ----------
@@ -51,7 +52,7 @@ async function emitAsset(name, data) {
 // whenever anything that draws them changes, so new links get the new design.
 const OG_VERSION = hash(
   (await Promise.all(
-    ["scripts/og.js", "scripts/fonts.js", "src/shared.js", ...LANGS.map((l) => `src/i18n/${l}.json`)].map((f) => readFile(join(ROOT, f))),
+    ["scripts/og.js", "scripts/fonts.js", "src/shared.js", "src/assets/looks.js", ...LANGS.map((l) => `src/i18n/${l}.json`)].map((f) => readFile(join(ROOT, f))),
   )).join("\n"),
 );
 
@@ -64,6 +65,9 @@ const alternates = (level, meter) =>
 
 // Open Graph wants language_TERRITORY.
 const OG_LOCALE = { pt: "pt_BR", en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT" };
+
+// The page's drawings take their colors from the theme.
+const LOOK_COLORS = { ink: "var(--ink)", fill: "var(--fill)", hot: "var(--c-critical)", paper: "var(--paper)" };
 
 const ldScript = (data) => `<script type="application/ld+json">${jsonForScript(data)}</script>`;
 
@@ -108,8 +112,8 @@ const head = ({ lang, title, description, path, image, level, meter }) => `<meta
 function appPage(lang, level, meter = DEFAULT_METER) {
   const t = meterText(i18n[lang], meter);
   const shown = level ?? DEFAULT_LEVEL;
-  const title = level == null ? t.title : `${t.levelTitle.replace("{level}", level)} — ${t.levels[level]}`;
-  const description = level == null ? t.description : `${t.levels[level]} ${t.description}`;
+  const title = level == null ? t.title : `${t.levelTitle.replace("{level}", level)} — ${t.levels[level][0]}`;
+  const description = level == null ? t.description : `${t.levels[level][0]} ${t.description}`;
   const path = pagePath(lang, level, meter);
   const langLinks = LANGS.map(
     (l) => `<a href="${pagePath(l, level, meter)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${esc(i18n[l].langName)}</a>`,
@@ -125,8 +129,18 @@ function appPage(lang, level, meter = DEFAULT_METER) {
     (m) => `<a href="${pagePath(lang, null, m)}" data-meter="${m}"${m === meter ? ' aria-current="page"' : ""}>${METER_INFO[m].emoji} ${esc(t.meterMenu[m])}</a>`,
   ).join("");
 
+  // The other meters have a drawing instead of the battery, and a choice of drawings.
+  const looks = LOOKS[meter];
+  const drawing = looks.length
+    ? `<div class="drawing" id="drawing" aria-hidden="true">${lookSvg(looks[0], shown, LOOK_COLORS)}</div>`
+    : `<div class="battery"><div class="fill"></div><div class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="cap" aria-hidden="true"></div>`;
+  const lookButtons = looks.length
+    ? `<div class="looks" role="group" aria-label="${esc(t.looks.label)}">${looks.map((id, i) => `<button type="button" data-look="${id}" aria-pressed="${i === 0}">${esc(t.looks[id])}</button>`).join("")}</div>`
+    : "";
+
   return `<!DOCTYPE html>
-<html lang="${lang}" data-theme="${DEFAULT_THEME}" data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
+<html lang="${lang}" data-theme="${DEFAULT_THEME}"${looks.length ? ` data-look="${looks[0]}"` : ""} data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
   <head>
     ${head({ lang, title, description, path, image: ogUrl(lang, DEFAULT_THEME, shown, meter), level, meter })}
     <link rel="stylesheet" href="${asset("fonts.css")}">
@@ -162,17 +176,17 @@ function appPage(lang, level, meter = DEFAULT_METER) {
         <div class="card-head"><h1 id="card-title" class="card-title">${esc(t.h1)}</h1><span class="win-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
         <div class="meter-row">
           <button type="button" class="arrow" id="less" aria-label="${esc(t.ui.less)}">‹</button>
-          <div class="meter" id="meter" role="slider" tabindex="0" aria-label="${esc(t.ui.meter)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${shown}" aria-valuetext="${shown}% — ${esc(t.levels[shown])}">
-            <div class="battery"><div class="fill"></div><div class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="cap" aria-hidden="true"></div>
+          <div class="meter" id="meter" role="slider" tabindex="0" aria-label="${esc(t.ui.meter)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${shown}" aria-valuetext="${shown}% — ${esc(t.levels[shown][0])}">
+            ${drawing}
           </div>
           <button type="button" class="arrow" id="more" aria-label="${esc(t.ui.more)}">›</button>
         </div>
         <p class="readout" id="readout">${shown}%</p>
-        <p class="phrase" id="phrase">${esc(t.levels[shown])}</p>
+        <p class="phrase" id="phrase">${esc(t.levels[shown][0])}</p>
       </section>
 
       <nav class="steps" aria-label="${esc(t.ui.meter)}">${steps}</nav>
+      ${lookButtons}
 
       <div class="actions">
         <button type="button" class="btn big" id="show-btn">📱 ${esc(t.ui.show)}</button>
@@ -259,7 +273,7 @@ function manifest(lang) {
     shortcuts: SHORTCUTS.map(([meter, level]) => ({
       name: meter === DEFAULT_METER ? `${t.ui.show} ${level}%` : `${meterText(t, meter).siteName} ${level}%`,
       short_name: meter === DEFAULT_METER ? `${level}%` : `${METER_INFO[meter].emoji} ${level}%`,
-      description: meterText(t, meter).levels[level],
+      description: meterText(t, meter).levels[level][0],
       url: `${pagePath(lang, level, meter)}?show=1`,
       icons: [{ src: asset(`icons/shortcut-${level}.png`), sizes: "96x96", type: "image/png" }],
     })),
@@ -306,7 +320,7 @@ for (const name of assetNames) {
   let data = await readFile(join(ROOT, "src/assets", name));
   if (name === "app.js") {
     let src = data.toString();
-    for (const dep of ["shared.js", "eggs.js"]) {
+    for (const dep of ["shared.js", "looks.js", "eggs.js"]) {
       if (!src.includes(`from "./${dep}"`)) throw new Error(`app.js must import "./${dep}"`);
       src = src.replace(`from "./${dep}"`, `from "${asset(dep)}"`);
     }
@@ -356,18 +370,18 @@ if (process.env.SW_KILL === "1") {
   await out("sw.js", `const VERSION = ${JSON.stringify(version)};\nconst PRECACHE = ${JSON.stringify(precache, null, 1)};\n\n${template}`);
 }
 
-let images = 0;
+// ---------- share images ----------
+// Drawn in parallel by a few threads (scripts/og-worker.js).
+const jobs = [];
 if (!SKIP_OG) {
-  for (const lang of LANGS) {
-    for (const meter of METERS) {
-      const t = meterText(i18n[lang], meter);
-      for (const theme of THEME_IDS) {
-        for (const level of LEVELS) {
-          await out(ogPath(lang, theme, level, meter).slice(1), await renderOg({ lang, theme, level, t }));
-          images++;
-        }
-      }
-    }
-  }
+  for (const lang of LANGS) for (const meter of METERS) for (const look of LOOKS[meter].length ? LOOKS[meter] : [undefined])
+    for (const theme of THEME_IDS) for (const level of LEVELS)
+      jobs.push({ lang, meter, look, theme, level, file: join(DIST, ogPath(lang, theme, level, meter, look)) });
+  const threads = Math.min(4, availableParallelism());
+  await Promise.all(Array.from({ length: threads }, (_, i) => new Promise((resolve, reject) => {
+    const worker = new Worker(new URL("./og-worker.js", import.meta.url), { workerData: { i18n, jobs: jobs.filter((_, j) => j % threads === i) } });
+    worker.on("error", reject);
+    worker.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`share image thread exited with ${code}`))));
+  })));
 }
-console.log(`built ${LANGS.length * METERS.length * (LEVELS.length + 1) + 1} pages, ${images} share images in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${SITE}`);
+console.log(`built ${LANGS.length * METERS.length * (LEVELS.length + 1) + 1} pages, ${jobs.length} share images in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${SITE}`);

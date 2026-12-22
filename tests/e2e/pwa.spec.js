@@ -41,7 +41,7 @@ test("works offline, on pages never visited, in any theme", async ({ page }) => 
   await expect(page.locator("#readout")).toContainText("Instalando");
   expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "Comic Neue"'); })).toBe(true);
 
-  await page.goto(server.url + "/en/50/");
+  await page.goto(server.url + "/en/50/?s=1");
   await expect(page.locator("#phrase")).toHaveText("Only with people I already know.");
 
   await page.goto(server.url + "/pt/25/?s=1&t=pirate");

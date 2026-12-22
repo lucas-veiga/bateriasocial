@@ -16,7 +16,16 @@ export const METER_INFO = {
   patience: { emoji: "⏳", cli: "patience" },
   charisma: { emoji: "✨", cli: "charisma" },
 };
+// How a meter is drawn (src/assets/looks.js), the first being the default. The social
+// battery is always a battery, styled by each theme in CSS.
+export const LOOKS = { social: [], patience: ["fuse", "thermometer", "cooker"], charisma: ["face", "mask"] };
+// File name of a share image: 25.png, patience-25.png, patience-cooker-25.png.
+export const ogName = (level, meter = DEFAULT_METER, look = LOOKS[meter][0]) =>
+  `${[...(meter === DEFAULT_METER ? [] : [meter]), ...(look === LOOKS[meter][0] ? [] : [look]), level].join("-")}.png`;
 export const meterSlug = (t, meter) => (meter === DEFAULT_METER ? null : t.meters[meter].slug);
+// Each level has a few phrases; the first is the one in the page's title and in links
+// without ?p=. The page draws one at random and shared links carry its number.
+export const phraseIndex = (t, level, p) => (/^\d$/.test(p ?? "") && Number(p) < t.levels[level].length ? Number(p) : 0);
 // A language's texts for one meter, in the shape of the social battery's (siteName
 // becomes the meter's name). meterId says which meter it is.
 export function meterText(t, meter = DEFAULT_METER) {

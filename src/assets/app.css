@@ -5,7 +5,7 @@
   --font: "Nunito", system-ui, sans-serif; --title-font: var(--font); --readout-font: var(--font);
   --btn-bg: #fff; --btn-ink: var(--ink); --btn-primary: var(--accent); --btn-primary-ink: #fff;
   --c-full: #2fbf4a; --c-good: #7ccf3a; --c-mid: #f2c230; --c-low: #f28a30; --c-critical: #e5383b; --c-empty: #9a9a9a;
-  --fill: var(--c-good); --level: 75;
+  --fill: var(--c-good); --level: 75; --paper: var(--card);
   color-scheme: light;
 }
 html[data-tier="full"] { --fill: var(--c-full); }
@@ -103,6 +103,21 @@ html[data-level="0"] .fill { width: 0; }
 .segments { position: absolute; inset: 6px; display: none; }
 .cap { width: 4.5%; height: 38%; background: var(--border); border-radius: 0 8px 8px 0; }
 
+/* The other meters are drawings (src/assets/looks.js), in the theme's colors. */
+.drawing { position: relative; flex: 1; min-width: 0; }
+.drawing svg { display: block; width: 100%; height: auto; overflow: visible; }
+.spark { transform-box: fill-box; transform-origin: center; animation: spark .5s steps(2) infinite; }
+.steam { animation: steam 1.6s ease-in-out infinite; }
+@keyframes spark { 50% { transform: scale(1.25) rotate(20deg); } }
+@keyframes steam { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .spark, .steam { animation: none; } }
+.looks { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+.looks button {
+  padding: .3em .75em; cursor: pointer; font-weight: 800; font-size: .85rem; font-family: "Nunito", system-ui, sans-serif;
+  border: 2px solid var(--border); border-radius: 999px; background: var(--btn-bg); color: var(--btn-ink);
+}
+.looks button[aria-pressed="true"] { background: var(--accent); color: var(--btn-primary-ink); }
+
 .readout { margin: 0; font-family: var(--readout-font); font-size: clamp(3rem, 15vw, 6rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .phrase { margin: 0; font-size: clamp(1.15rem, 4.2vw, 1.6rem); font-weight: 800; line-height: 1.3; max-width: 30ch; min-height: 2.6em; }
 
@@ -177,7 +192,7 @@ html[data-theme="cherry"] .msg span, html[data-theme="pocket"] .msg span, html[d
 .chooser .lang-list a { display: block; padding: .7em; border: 3px solid var(--border); border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 800; }
 
 /* ---------- show mode: just the meter, as big as possible ---------- */
-html.showing .topbar, html.showing .theme-panel, html.showing .steps, html.showing .meters, html.showing .actions, html.showing .msg,
+html.showing .topbar, html.showing .theme-panel, html.showing .steps, html.showing .meters, html.showing .looks, html.showing .actions, html.showing .msg,
 html.showing .toast, html.showing .about, html.showing .shared-banner, html.showing .arrow { display: none !important; }
 html.showing body { justify-content: center; cursor: pointer; }
 html.showing .stage { max-width: none; min-height: 100svh; justify-content: center; padding: 1rem; }
@@ -264,7 +279,7 @@ html[data-theme="desktop"] .stage { padding-bottom: 1rem; } html[data-theme="des
 /* ---------- Dragon Ball (power-level visor HUD) ---------- */
 html[data-theme="power"] {
   color-scheme: dark;
-  --bg: #06130a; --card: #0b2a12cc; --ink: #7dff8a; --border: #36ff5a; --accent: #36ff5a; --radius: 60px; --border-w: 3px;
+  --bg: #06130a; --card: #0b2a12cc; --paper: #0b2a12; --ink: #7dff8a; --border: #36ff5a; --accent: #36ff5a; --radius: 60px; --border-w: 3px;
   --font: "Nunito", sans-serif; --title-font: "Anton", sans-serif; --readout-font: "Anton", sans-serif;
   --btn-bg: #0b2a12; --btn-primary: #36ff5a; --btn-primary-ink: #06130a;
   --c-full: #36ff5a; --c-good: #36ff5a; --c-mid: #36ff5a; --c-low: #36ff5a; --c-critical: #ff4040; --c-empty: #1f5a28;
@@ -388,7 +403,7 @@ html[data-theme="classic"] .btn, html[data-theme="classic"] .step { box-shadow: 
 /* ---------- retro synth (sunset, chrome, neon grid) ---------- */
 html[data-theme="synth"] {
   color-scheme: dark;
-  --bg: #1a0b2e; --card: #2b1055cc; --ink: #ffe6ff; --border: #ff2fd6; --accent: #29f0ff; --radius: 14px; --border-w: 3px;
+  --bg: #1a0b2e; --card: #2b1055cc; --paper: #2b1055; --ink: #ffe6ff; --border: #ff2fd6; --accent: #29f0ff; --radius: 14px; --border-w: 3px;
   --font: "Nunito", sans-serif; --title-font: "Audiowide", sans-serif; --readout-font: "Audiowide", sans-serif;
   --btn-bg: #1a0b2e; --btn-ink: #ffe6ff; --btn-primary: #ff2fd6; --btn-primary-ink: #1a0b2e;
   --c-full: #29f0ff; --c-good: #29f0ff; --c-mid: #ff2fd6; --c-low: #ff2fd6; --c-critical: #ffb84d; --c-empty: #4a1466;
@@ -498,7 +513,7 @@ html[data-theme="wizard"] .about, html[data-theme="wizard"] .msg, html[data-them
 /* ---------- Stranger Things (christmas lights, red glowing serif) ---------- */
 html[data-theme="spooky"] {
   color-scheme: dark;
-  --bg: #050505; --card: #0a0a0acc; --ink: #ff2a1a; --border: #ff2a1a; --accent: #ff2a1a; --radius: 0px; --border-w: 2px;
+  --bg: #050505; --card: #0a0a0acc; --paper: #0a0a0a; --ink: #ff2a1a; --border: #ff2a1a; --accent: #ff2a1a; --radius: 0px; --border-w: 2px;
   --font: "Libre Baskerville", Georgia, serif; --title-font: "Libre Baskerville", serif; --readout-font: "Libre Baskerville", serif;
   --btn-bg: #050505; --btn-primary: #ff2a1a; --btn-primary-ink: #050505;
   --c-full: #ff2a1a; --c-good: #ff2a1a; --c-mid: #ff2a1a; --c-low: #ff2a1a; --c-critical: #ff2a1a; --c-empty: #3a0a05;
@@ -614,7 +629,7 @@ html[data-theme="receipt"] .about, html[data-theme="receipt"] .msg, html[data-th
 /* ---------- aquarium (bubbles, fish, water level) ---------- */
 html[data-theme="aquarium"] {
   color-scheme: dark;
-  --bg: #0b5c8a; --card: #d9f4fbdd; --ink: #063a57; --border: #fff; --accent: #ff8c42; --radius: 36px; --border-w: 4px;
+  --bg: #0b5c8a; --card: #d9f4fbdd; --paper: #d9f4fb; --ink: #063a57; --border: #fff; --accent: #ff8c42; --radius: 36px; --border-w: 4px;
   --font: "Fredoka", "Nunito", sans-serif; --btn-bg: #d9f4fb; --btn-ink: #063a57; --btn-primary: #ff8c42; --btn-primary-ink: #fff;
   --c-full: #2aa7e0; --c-good: #2aa7e0; --c-mid: #2aa7e0; --c-low: #2aa7e0; --c-critical: #2aa7e0; --c-empty: #2aa7e0;
   --bg-image: linear-gradient(180deg, #3bb6e6 0%, #0b5c8a 55%, #063a57 100%);
@@ -657,6 +672,9 @@ html[data-theme="farm"] .step { font-weight: 400; }
 html[data-theme="farm"] .btn, html[data-theme="farm"] .step { box-shadow: inset 0 -3px 0 #d9863a; }
 html[data-theme="farm"] .msg span { background: var(--card); padding: .1em .5em; border-radius: 6px; align-self: flex-start; }
 
+/* Themes that leave room for a label beside the battery don't need it for a drawing. */
+html[data-theme][data-look] .meter { padding-left: 0; }
+
 /* ---------- easter eggs (src/assets/eggs.js) ---------- */
 .btn.icon { padding: .55em .6em; }
 .topbar #sound-btn { margin-left: auto; }
@@ -686,9 +704,10 @@ html.egg-fuse .card { animation: fuse .9s ease-out; }
 }
 /* pushing past 100% */
 html.egg-overcharge .battery { animation: swell 1.6s ease-in-out; border-color: #e5383b; }
+html.egg-overcharge .drawing { animation: swell 1.6s ease-in-out; }
 @keyframes swell { 0%, 100% { transform: none; } 20%, 60% { transform: scale(1.08, 1.18) rotate(-1deg); } 40%, 80% { transform: scale(1.1, 1.22) rotate(1deg); } }
 /* hidden recharge */
-html.egg-charging .battery::after { content: "⚡"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; animation: blink .5s steps(1) infinite; pointer-events: none; }
+html.egg-charging .battery::after, html.egg-charging .drawing::after { content: "⚡"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; animation: blink .5s steps(1) infinite; pointer-events: none; }
 html.egg-charging .fill { animation: blink .5s steps(1) infinite; }
 /* Dragon Ball at 100% */
 html.egg-aura .card { animation: aura 1.8s ease-out; }
@@ -706,7 +725,7 @@ html.egg-upside .stage { animation: flicker-slow 2s ease-in-out 1; }
 /* shake */
 html.egg-shake .card { animation: shake .15s linear 4; }
 /* airplane mode (Konami code) */
-html.egg-airplane .battery, html.egg-airplane .arrow, html.egg-airplane .steps, html.egg-airplane .meter-row { display: none; }
+html.egg-airplane .looks, html.egg-airplane .battery, html.egg-airplane .arrow, html.egg-airplane .steps, html.egg-airplane .meter-row { display: none; }
 html.egg-airplane .readout { font-size: clamp(4rem, 20vw, 8rem); cursor: pointer; }
 /* Windows XP balloon */
 .egg-balloon {
@@ -731,7 +750,7 @@ html.egg-airplane .readout { font-size: clamp(4rem, 20vw, 8rem); cursor: pointer
 html.egg-saver { filter: grayscale(1); transition: filter 1.5s; }
 /* 20 fast taps: confetti */
 .egg-confetti { position: fixed; z-index: 50; width: 9px; height: 14px; margin: -7px 0 0 -4px; border-radius: 2px; pointer-events: none; }
-html.egg-burst .battery { animation: swell .5s ease-out; }
+html.egg-burst .battery, html.egg-burst .drawing { animation: swell .5s ease-out; }
 /* pill box leaflet */
 .egg-leaflet-btn { margin-top: .6rem; }
 .egg-dev.egg-leaflet { background: #fff; color: #1b2a4a; border-color: #1b2a4a; border-top: 10px solid #e30613; font: 400 .95rem/1.45 "Nunito", system-ui, sans-serif; }

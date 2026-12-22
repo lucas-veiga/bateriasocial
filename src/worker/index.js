@@ -3,8 +3,9 @@
 // straight from the static assets.
 // Shared links carry the theme (?t=) and an optional message (?m=). Link-preview
 // crawlers don't run JavaScript, so the preview tags are rewritten here: the
-// image follows the theme and the description leads with the message.
-import { DEFAULT_LEVEL, LANGS, LEVELS, SOS, THEMES, meterText } from "../shared.js";
+// image follows the theme and the drawing (?d=), the title shows the phrase that was
+// shared (?p=) and the description leads with the message.
+import { DEFAULT_LEVEL, DEFAULT_METER, LANGS, LEVELS, LOOKS, SOS, THEMES, meterText, ogName, phraseIndex } from "../shared.js";
 import pt from "../i18n/pt.json" with { type: "json" };
 import en from "../i18n/en.json" with { type: "json" };
 import es from "../i18n/es.json" with { type: "json" };
@@ -21,6 +22,14 @@ export const sharedDescription = (msg, lang, meter) => (SOS.test(msg) ? `“${ms
 const PATH = new RegExp(`^/(${LANGS.join("|")})/(?:([a-z]+)/)?(?:(\\d+)/?)?$`);
 // Meter by slug, per language: { pt: { paciencia: "patience", … }, … }.
 const SLUGS = Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(Object.entries(I18N[l].meters).map(([id, m]) => [m.slug, id]))]));
+
+// The page's own title and description lead with the level's first phrase; these are
+// the same with the phrase that was shared.
+export function sharedPhrase(lang, meter, level, p) {
+  const t = meterText(I18N[lang], meter);
+  const phrase = t.levels[level][phraseIndex(t, level, p)];
+  return { title: `${t.levelTitle.replace("{level}", level)} — ${phrase}`, description: `${phrase} ${t.description}` };
+}
 
 const setContent = (value) => ({ element: (el) => el.setAttribute("content", value) });
 const prefixContent = (prefix) => ({
@@ -51,18 +60,32 @@ async function handle(request, next) {
   const match = url.pathname.match(PATH);
   const theme = url.searchParams.get("t");
   const msg = (url.searchParams.get("m") ?? "").trim().slice(0, 80);
-  if (!match || (!THEMES[theme] && !msg)) return next();
+  const p = url.searchParams.get("p");
+  const look = url.searchParams.get("d");
+  if (!match || (!THEMES[theme] && !msg && !p && !look)) return next();
 
   const res = await next();
   if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return res;
 
   const [, lang, slug, levelStr] = match;
   if (slug && !SLUGS[lang][slug]) return res;
-  const meter = slug ? SLUGS[lang][slug] : undefined;
+  const meter = slug ? SLUGS[lang][slug] : DEFAULT_METER;
   const level = levelStr == null ? DEFAULT_LEVEL : Number(levelStr);
   if (!LEVELS.includes(level)) return res;
 
   let rw = new HTMLRewriter().on('meta[property="og:url"]', setContent(url.href));
+  if (levelStr != null && p) {
+    const shared = sharedPhrase(lang, meter, level, p);
+    rw = rw
+      .on('meta[property="og:title"]', setContent(shared.title))
+      .on('meta[property="og:description"]', setContent(shared.description))
+      .on('meta[name="description"]', setContent(shared.description));
+  }
+  if (LOOKS[meter].includes(look)) {
+    rw = rw.on('meta[property="og:image"]', {
+      element: (el) => el.setAttribute("content", (el.getAttribute("content") ?? "").replace(/[^/]+\.png/, ogName(level, meter, look))),
+    });
+  }
   if (THEMES[theme]) {
     // Keep the page's image URL (host, level and ?v= version); swap only the theme.
     rw = rw.on('meta[property="og:image"]', {

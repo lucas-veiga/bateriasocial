@@ -7,12 +7,42 @@
   "h1": "Mi batería social",
   "levelTitle": "Batería social al {level}%",
   "levels": {
-    "100": "Carga completa. Invítame a todo.",
-    "75": "Me apunto a planes. Pero karaoke no.",
-    "50": "Solo con gente que ya conozco.",
-    "25": "Estoy aquí, pero no me saques conversación.",
-    "5": "Batería baja. Me voy sin despedirme.",
-    "0": "Apagado. Vuelve a intentarlo mañana."
+    "0": [
+      "Apagado. Vuelve a intentarlo mañana.",
+      "El cuerpo sigue aquí. El resto ya se fue.",
+      "Fuera de cobertura.",
+      "No eres tú. Es todo el mundo."
+    ],
+    "5": [
+      "Batería baja. Me voy sin despedirme.",
+      "Si desaparezco, fue a propósito.",
+      "Ya me he despedido de todos, mentalmente.",
+      "A partir de ahora solo hablo con el perro."
+    ],
+    "25": [
+      "Estoy aquí, pero no me saques conversación.",
+      "Asiento con la cabeza. Cuenta como conversación.",
+      "Ya sé dónde está la salida.",
+      "En silencio. Vibro, pero no sueno."
+    ],
+    "50": [
+      "Solo con gente que ya conozco.",
+      "Media carga. Mesa pequeña, buena charla.",
+      "Voy si hay dónde sentarse.",
+      "Un café, sí. Una fiesta, no."
+    ],
+    "75": [
+      "Me apunto a planes. Pero karaoke no.",
+      "Voy, pero ya sé a qué hora me vuelvo.",
+      "Invítame. Con previo aviso.",
+      "Me apunto. Pero sin micrófono."
+    ],
+    "100": [
+      "Carga completa. Invítame a todo.",
+      "Hoy abro y cierro la fiesta.",
+      "Vamos. Ni he preguntado adónde.",
+      "Hablo hasta con la gente de la fila."
+    ]
   },
   "ui": {
     "theme": "Tema",
@@ -121,6 +151,14 @@
     "patience": "Paciencia",
     "charisma": "Carisma"
   },
+  "looks": {
+    "label": "Dibujo",
+    "fuse": "Mecha",
+    "thermometer": "Termómetro",
+    "cooker": "Olla a presión",
+    "face": "Carita",
+    "mask": "Máscara"
+  },
   "meters": {
     "patience": {
       "slug": "paciencia",
@@ -131,12 +169,42 @@
       "description": "Un medidor inútil (pero muy sincero). Elige tu nivel de paciencia, gira el móvil hacia alguien o envía el enlace.",
       "levelTitle": "Paciencia al {level}%",
       "levels": {
-        "100": "Paciencia de monje. Explícamelo otra vez, con calma.",
-        "75": "Tranquilo. Aguanto unas cuantas preguntas más.",
-        "50": "Respirando hondo. Ve al grano.",
-        "25": "Contando hasta diez. Voy por el ocho.",
-        "5": "Pendiendo de un hilo. No preguntes si estoy bien.",
-        "0": "Se acabó. No. Simplemente no."
+        "0": [
+          "Se acabó. No. Simplemente no.",
+          "Vuelve mañana. O pasado. O no.",
+          "La respuesta es no. ¿Cuál era la pregunta?",
+          "Agotada. Sin fecha de reposición."
+        ],
+        "5": [
+          "Pendiendo de un hilo. No preguntes si estoy bien.",
+          "Un “es un momentito” más y exploto.",
+          "Cuidado: contenido a presión.",
+          "Elige bien tus próximas palabras."
+        ],
+        "25": [
+          "Contando hasta diez. Voy por el ocho.",
+          "“Solo una preguntita” ya es demasiado.",
+          "Esta reunión podía ser un correo.",
+          "Me ha empezado a temblar el ojo izquierdo."
+        ],
+        "50": [
+          "Respirando hondo. Ve al grano.",
+          "En una frase, por favor.",
+          "Audios, solo a velocidad 2x.",
+          "Todavía aguanto. No lo pongas a prueba."
+        ],
+        "75": [
+          "Tranquilo. Aguanto unas cuantas preguntas más.",
+          "Pregunta. Hasta dos veces.",
+          "Aún escucho audios de tres minutos.",
+          "Respiro, sonrío y sigo."
+        ],
+        "100": [
+          "Paciencia de monje. Explícamelo otra vez, con calma.",
+          "¿Llegas tarde? Espero con una sonrisa.",
+          "Lo explico las veces que haga falta.",
+          "Hoy ni el papeleo me altera."
+        ]
       },
       "meter": "Nivel de paciencia",
       "sharedWithYou": "Alguien compartió su nivel de paciencia contigo",
@@ -168,7 +236,8 @@
         "news0": "ÚLTIMA HORA: persona pierde la paciencia en directo",
         "signature": "— enviado desde mi última gota de paciencia",
         "sos": "🆘 Petición de auxilio recibida. Envía silencio, algo de picar y ninguna pregunta repetida.",
-        "tooMuch": "{n}% no existe. Nadie tiene tanta paciencia."
+        "tooMuch": "{n}% no existe. Nadie tiene tanta paciencia.",
+        "pop": "💥 ¡Pum! Explotó. Ya la cambiamos."
       }
     },
     "charisma": {
@@ -180,12 +249,42 @@
       "description": "Un medidor inútil (pero muy sincero). Muestra cuánto de tu versión simpática sigue encendida: gira el móvil hacia alguien o envía el enlace.",
       "levelTitle": "Carisma al {level}%",
       "levels": {
-        "100": "Simpatía al máximo. Sonrisas, chistes y preguntas de vuelta.",
-        "75": "Modo agradable activado. Hasta saco tema.",
-        "50": "Educado, pero sin espectáculo.",
-        "25": "Respuestas cortas. No eres tú, es la batería.",
-        "5": "Monosílabos. “Ajá.” “Ya.” “Sí.”",
-        "0": "Modo simpatía apagado. Cara seria no es enfado, es cansancio."
+        "0": [
+          "Modo simpatía apagado. Cara seria no es enfado, es cansancio.",
+          "No pasa nada. Es mi cara, sin más.",
+          "El modo simpatía se fue sin dejar recado.",
+          "Me caes bien. Solo que no avisé a mi cara."
+        ],
+        "5": [
+          "Monosílabos. “Ajá.” “Ya.” “Sí.”",
+          "Mi cara ya no me sigue. Perdón.",
+          "Un pulgar arriba es todo lo que tengo.",
+          "La última sonrisa del día ya se fue."
+        ],
+        "25": [
+          "Respuestas cortas. No eres tú, es la batería.",
+          "Ese “jaja” lo escribí sin mover la cara.",
+          "Sonrisa cargando… puede tardar.",
+          "Parece frialdad. Es ahorro de energía."
+        ],
+        "50": [
+          "Educado, pero sin espectáculo.",
+          "Sonrisa de ascensor.",
+          "“Qué bien” es mi máximo ahora mismo.",
+          "Simpatía en plan básico, sin extras."
+        ],
+        "75": [
+          "Modo agradable activado. Hasta saco tema.",
+          "Sonrisa de verdad, por tiempo limitado.",
+          "Me río de los chistes. De los buenos.",
+          "Pregunto por tu fin de semana y escucho la respuesta."
+        ],
+        "100": [
+          "Simpatía al máximo. Sonrisas, chistes y preguntas de vuelta.",
+          "Hoy elogio hasta la foto de tu carné.",
+          "Me río hasta de los chistes malos.",
+          "Recuerdo tu nombre y el de tu perro."
+        ]
       },
       "meter": "Nivel de carisma",
       "sharedWithYou": "Alguien compartió su nivel de carisma contigo",
@@ -217,7 +316,8 @@
         "news0": "ÚLTIMA HORA: avistan a una persona con cara seria; fuentes aseguran que solo está cansada",
         "signature": "— enviado sin emojis, con el modo simpatía apagado",
         "sos": "🆘 Petición de auxilio recibida. Acepta respuestas cortas y no exijas sonrisas.",
-        "tooMuch": "{n}% no existe. Nadie es tan simpático."
+        "tooMuch": "{n}% no existe. Nadie es tan simpático.",
+        "pop": "💥 ¡Pum! Explotó. Ya la cambiamos."
       }
     }
   },

@@ -7,12 +7,42 @@
   "h1": "Ma batterie sociale",
   "levelTitle": "Batterie sociale à {level} %",
   "levels": {
-    "100": "Chargée à bloc. Invitez-moi partout.",
-    "75": "Partant pour sortir. Mais pas de karaoké.",
-    "50": "Seulement avec des gens que je connais.",
-    "25": "Je suis là, mais ne me parlez pas.",
-    "5": "Batterie faible. Je vais filer à l’anglaise.",
-    "0": "Éteint. Réessayez demain."
+    "0": [
+      "Éteint. Réessayez demain.",
+      "Le corps est resté. Le reste est parti.",
+      "Hors zone de couverture.",
+      "Ce n’est pas toi. C’est tout le monde."
+    ],
+    "5": [
+      "Batterie faible. Je vais filer à l’anglaise.",
+      "Si je disparais, c’est fait exprès.",
+      "J’ai déjà dit au revoir à tous, dans ma tête.",
+      "Désormais, je ne parle qu’au chien."
+    ],
+    "25": [
+      "Je suis là, mais ne me parlez pas.",
+      "Je hoche la tête. Ça compte comme une conversation.",
+      "Je sais déjà où est la sortie.",
+      "En silencieux. Je vibre, mais je ne sonne pas."
+    ],
+    "50": [
+      "Seulement avec des gens que je connais.",
+      "À moitié chargée. Petite table, bonne discussion.",
+      "Je viens s’il y a une chaise.",
+      "Un café, oui. Une fête, non."
+    ],
+    "75": [
+      "Partant pour sortir. Mais pas de karaoké.",
+      "Je viens, mais je sais déjà quand je repars.",
+      "Invitez-moi. Avec un préavis.",
+      "J’en suis. Mais gardez le micro."
+    ],
+    "100": [
+      "Chargée à bloc. Invitez-moi partout.",
+      "Ce soir, j’ouvre et je ferme la fête.",
+      "On y va. Je n’ai même pas demandé où.",
+      "Je discute même dans les files d’attente."
+    ]
   },
   "ui": {
     "theme": "Thème",
@@ -121,6 +151,14 @@
     "patience": "Patience",
     "charisma": "Charisme"
   },
+  "looks": {
+    "label": "Dessin",
+    "fuse": "Mèche",
+    "thermometer": "Thermomètre",
+    "cooker": "Cocotte-minute",
+    "face": "Visage",
+    "mask": "Masque"
+  },
   "meters": {
     "patience": {
       "slug": "patience",
@@ -131,12 +169,42 @@
       "description": "Une jauge inutile (mais très sincère). Choisissez votre niveau de patience, tournez votre téléphone vers quelqu’un ou envoyez le lien.",
       "levelTitle": "Patience à {level} %",
       "levels": {
-        "100": "Patience de moine. Réexplique-moi tranquillement.",
-        "75": "Ça va. Je supporte encore quelques questions.",
-        "50": "Grande inspiration. Va droit au but.",
-        "25": "Je compte jusqu’à dix. J’en suis à huit.",
-        "5": "Ça tient à un fil. Ne demande pas si ça va.",
-        "0": "Terminé. Non. Juste non."
+        "0": [
+          "Terminé. Non. Juste non.",
+          "Reviens demain. Ou après. Ou pas.",
+          "La réponse est non. C’était quoi, la question ?",
+          "Rupture de stock. Pas de réassort prévu."
+        ],
+        "5": [
+          "Ça tient à un fil. Ne demande pas si ça va.",
+          "Encore un « vite fait » et j’explose.",
+          "Attention : contenu sous pression.",
+          "Choisis bien tes prochains mots."
+        ],
+        "25": [
+          "Je compte jusqu’à dix. J’en suis à huit.",
+          "« Juste une petite question », c’est déjà trop.",
+          "Cette réunion aurait pu être un e-mail.",
+          "Mon œil gauche commence à trembler."
+        ],
+        "50": [
+          "Grande inspiration. Va droit au but.",
+          "En une phrase, s’il te plaît.",
+          "Les vocaux, seulement en vitesse 2x.",
+          "Ça tient encore. Ne teste pas."
+        ],
+        "75": [
+          "Ça va. Je supporte encore quelques questions.",
+          "Pose ta question. Même deux fois.",
+          "J’écoute encore les vocaux de trois minutes.",
+          "Je respire, je souris, je continue."
+        ],
+        "100": [
+          "Patience de moine. Réexplique-moi tranquillement.",
+          "En retard ? J’attends avec le sourire.",
+          "J’explique autant de fois qu’il faut.",
+          "Même la préfecture ne m’atteint pas aujourd’hui."
+        ]
       },
       "meter": "Niveau de patience",
       "sharedWithYou": "Quelqu’un a partagé son niveau de patience avec vous",
@@ -168,7 +236,8 @@
         "news0": "URGENT : une personne perd patience en direct",
         "signature": "— envoyé depuis ma dernière goutte de patience",
         "sos": "🆘 Appel à l’aide reçu. Envoyez du silence, un goûter et aucune question répétée.",
-        "tooMuch": "{n} % n’existe pas. Personne n’a autant de patience."
+        "tooMuch": "{n} % n’existe pas. Personne n’a autant de patience.",
+        "pop": "💥 Pop ! Ça a éclaté. On a tout remplacé."
       }
     },
     "charisma": {
@@ -180,12 +249,42 @@
       "description": "Une jauge inutile (mais très sincère). Montrez combien de votre version aimable est encore allumée : tournez votre téléphone vers quelqu’un ou envoyez le lien.",
       "levelTitle": "Charisme à {level} %",
       "levels": {
-        "100": "Amabilité au max. Sourires, blagues et questions en retour.",
-        "75": "Mode agréable activé. Je lance même la conversation.",
-        "50": "Poli, mais sans spectacle.",
-        "25": "Réponses courtes. Ce n’est pas toi, c’est la batterie.",
-        "5": "Monosyllabes. « Mmh. » « Ouais. » « OK. »",
-        "0": "Mode aimable éteint. Visage fermé = fatigue, pas colère."
+        "0": [
+          "Mode aimable éteint. Visage fermé = fatigue, pas colère.",
+          "Tout va bien. C’est juste ma tête.",
+          "Le mode aimable est parti sans laisser de message.",
+          "Je t’aime bien. Mon visage n’est pas au courant."
+        ],
+        "5": [
+          "Monosyllabes. « Mmh. » « Ouais. » « OK. »",
+          "Mon visage ne suit plus. Pardon.",
+          "Un pouce levé, c’est tout ce qu’il me reste.",
+          "Le dernier sourire du jour est déjà parti."
+        ],
+        "25": [
+          "Réponses courtes. Ce n’est pas toi, c’est la batterie.",
+          "Ce « haha » a été tapé sans sourire.",
+          "Sourire en chargement… ça peut être long.",
+          "On dirait de la froideur. C’est l’économie d’énergie."
+        ],
+        "50": [
+          "Poli, mais sans spectacle.",
+          "Sourire d’ascenseur.",
+          "« Ah, sympa », c’est mon maximum.",
+          "Amabilité en formule de base, sans options."
+        ],
+        "75": [
+          "Mode agréable activé. Je lance même la conversation.",
+          "Vrai sourire, pour une durée limitée.",
+          "Je ris aux blagues. Aux bonnes.",
+          "Je demande comment était ton week-end, et j’écoute."
+        ],
+        "100": [
+          "Amabilité au max. Sourires, blagues et questions en retour.",
+          "Aujourd’hui, je complimente même ta photo d’identité.",
+          "Je ris même aux mauvaises blagues.",
+          "Je me souviens de ton nom et de celui de ton chien."
+        ]
       },
       "meter": "Niveau de charisme",
       "sharedWithYou": "Quelqu’un a partagé son niveau de charisme avec vous",
@@ -217,7 +316,8 @@
         "news0": "URGENT : une personne aperçue le visage fermé ; selon nos sources, elle est juste fatiguée",
         "signature": "— envoyé sans emoji, mode aimable éteint",
         "sos": "🆘 Appel à l’aide reçu. Acceptez les réponses courtes et n’exigez pas de sourire.",
-        "tooMuch": "{n} % n’existe pas. Personne n’est aussi aimable."
+        "tooMuch": "{n} % n’existe pas. Personne n’est aussi aimable.",
+        "pop": "💥 Pop ! Ça a éclaté. On a tout remplacé."
       }
     }
   },
