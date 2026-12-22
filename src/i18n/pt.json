@@ -167,7 +167,8 @@
         "farm0": "Você desmaiou. Acordou em casa e perdeu 10% da sua paciência, que já era zero.",
         "news0": "URGENTE: pessoa perde a paciência ao vivo",
         "signature": "— enviado da minha última gota de paciência",
-        "sos": "🆘 Pedido de socorro recebido. Envie silêncio, um lanche e nenhuma pergunta repetida."
+        "sos": "🆘 Pedido de socorro recebido. Envie silêncio, um lanche e nenhuma pergunta repetida.",
+        "tooMuch": "{n}% não existe. Ninguém tem tanta paciência assim."
       }
     },
     "charisma": {
@@ -215,8 +216,11 @@
         "farm0": "Você desmaiou. Acordou em casa e perdeu um coração de amizade com todo mundo.",
         "news0": "URGENTE: pessoa é vista de cara fechada; fontes dizem que é só cansaço",
         "signature": "— enviado sem emoji, com a persona desligada",
-        "sos": "🆘 Pedido de socorro recebido. Aceite respostas curtas e não cobre sorrisos."
+        "sos": "🆘 Pedido de socorro recebido. Aceite respostas curtas e não cobre sorrisos.",
+        "tooMuch": "{n}% não existe. Ninguém é tão simpático assim."
       }
     }
-  }
+  },
+  "translateNote": "Achou um erro de tradução ou uma frase estranha no seu idioma? Correções e melhorias são bem-vindas:",
+  "translateLink": "como contribuir"
 }

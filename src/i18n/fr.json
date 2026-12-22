@@ -2,7 +2,7 @@
   "langName": "Français",
   "siteName": "Batterie Sociale",
   "fileName": "batterie_sociale",
-  "title": "Batterie Sociale — montrez combien d'énergie sociale il vous reste",
+  "title": "Batterie Sociale — montrez combien d’énergie sociale il vous reste",
   "description": "Une jauge inutile (mais très honnête). Choisissez votre niveau de batterie sociale, retournez votre téléphone ou envoyez le lien.",
   "h1": "Ma batterie sociale",
   "levelTitle": "Batterie sociale à {level} %",
@@ -11,19 +11,19 @@
     "75": "Partant pour sortir. Mais pas de karaoké.",
     "50": "Seulement avec des gens que je connais.",
     "25": "Je suis là, mais ne me parlez pas.",
-    "5": "Batterie faible. Je vais filer à l'anglaise.",
+    "5": "Batterie faible. Je vais filer à l’anglaise.",
     "0": "Éteint. Réessayez demain."
   },
   "ui": {
     "theme": "Thème",
     "language": "Langue",
     "show": "Montrer",
-    "showHint": "Touchez n'importe où pour quitter",
+    "showHint": "Touchez n’importe où pour quitter",
     "share": "Partager",
     "copied": "Lien copié !",
     "message": "Message facultatif",
-    "messagePlaceholder": "ex. : jusqu'à 22 h",
-    "sharedWithYou": "Quelqu'un a partagé sa batterie sociale avec vous",
+    "messagePlaceholder": "ex. : jusqu’à 22 h",
+    "sharedWithYou": "Quelqu’un a partagé sa batterie sociale avec vous",
     "mine": "Mesurer la mienne",
     "less": "Moins",
     "more": "Plus",
@@ -36,38 +36,38 @@
     "offline": "Vous êtes hors ligne"
   },
   "about": {
-    "h2": "Qu'est-ce que la batterie sociale ?",
-    "p1": "La batterie sociale, c'est l'idée qu'être avec les autres consomme de l'énergie — plus vite chez certains que chez d'autres. Quand elle est vide, on ne veut que du silence, un plaid et zéro notification.",
-    "p2": "Ce site ne fait qu'une chose : vous laisser dire ce qu'il en reste sans avoir à vous justifier. Choisissez le niveau et le thème puis tournez votre téléphone vers la personne à côté de vous, ou touchez Partager pour envoyer un lien avec aperçu."
+    "h2": "Qu’est-ce que la batterie sociale ?",
+    "p1": "La batterie sociale, c’est l’idée qu’être avec les autres consomme de l’énergie — plus vite chez certains que chez d’autres. Quand elle est vide, on ne veut que du silence, un plaid et zéro notification.",
+    "p2": "Ce site ne fait qu’une chose : vous laisser dire ce qu’il en reste sans avoir à vous justifier. Choisissez le niveau et le thème puis tournez votre téléphone vers la personne à côté de vous, ou touchez Partager pour envoyer un lien avec aperçu."
   },
   "faq": [
     {
-      "q": "La batterie sociale, c'est un terme scientifique ?",
-      "a": "Non. C'est une métaphore populaire, pas un diagnostic. Elle décrit ce que beaucoup de gens ressentent : après un moment avec les autres, l'énergie s'épuise et il faut un peu de solitude pour récupérer."
+      "q": "La batterie sociale, c’est un terme scientifique ?",
+      "a": "Non. C’est une métaphore populaire, pas un diagnostic. Elle décrit ce que beaucoup de gens ressentent : après un moment avec les autres, l’énergie s’épuise et il faut un peu de solitude pour récupérer."
     },
     {
       "q": "Seuls les introvertis ont-ils une batterie sociale ?",
-      "a": "Tout le monde en a une. Les introvertis la vident souvent plus vite dans les groupes nombreux ou bruyants, et les extravertis se rechargent parfois au milieu des gens, mais n'importe qui peut tomber à 0 % après une journée pleine de réunions, de fêtes ou de conversations."
+      "a": "Tout le monde en a une. Les introvertis la vident souvent plus vite dans les groupes nombreux ou bruyants, et les extravertis se rechargent parfois au milieu des gens, mais n’importe qui peut tomber à 0 % après une journée pleine de réunions, de fêtes ou de conversations."
     },
     {
       "q": "Comment recharger sa batterie sociale ?",
-      "a": "Chacun a sa méthode, mais les plus courantes sont : du temps seul, un bon sommeil, couper les notifications, un loisir calme ou la compagnie de quelqu'un qui n'exige pas de parler."
+      "a": "Chacun a sa méthode, mais les plus courantes sont : du temps seul, un bon sommeil, couper les notifications, un loisir calme ou la compagnie de quelqu’un qui n’exige pas de parler."
     },
     {
       "q": "Comment dire que ma batterie est vide sans être impoli ?",
-      "a": "C'est à ça que sert ce site : choisissez le niveau, tournez le téléphone vers la personne ou envoyez le lien. Un chiffre et une phrase drôle le disent sans avoir à se justifier."
+      "a": "C’est à ça que sert ce site : choisissez le niveau, tournez le téléphone vers la personne ou envoyez le lien. Un chiffre et une phrase drôle le disent sans avoir à se justifier."
     }
   ],
-  "footer": "Fait partie du web inutile. Pas de compte, pas de cookies, rien d'enregistré à part vos choix dans ce navigateur.",
+  "footer": "Fait partie du web inutile. Pas de compte, pas de cookies, rien d’enregistré à part vos choix dans ce navigateur.",
   "disclaimer": "Projet de fan sans aucun lien avec les entreprises ou marques citées. Tous les noms, marques et images appartiennent à leurs propriétaires respectifs.",
   "chooseLanguage": "Choisissez votre langue",
   "eggs": {
     "overcharge": "⚠️ Surcharge sociale. Déconseillé.",
     "charging": "🔌 Chargement… charge émotionnelle insuffisante.",
-    "panic": "C'était beaucoup trop rapide. Qui a fait ça ?",
+    "panic": "C’était beaucoup trop rapide. Qui a fait ça ?",
     "xpTitle": "Batterie sociale faible",
-    "xpText": "Votre batterie sociale est extrêmement faible. Enregistrez vos conversations et filez à l'anglaise.",
-    "sudo": "Permission denied : vous n'êtes pas l'administrateur de cette personne.",
+    "xpText": "Votre batterie sociale est extrêmement faible. Enregistrez vos conversations et filez à l’anglaise.",
+    "sudo": "Permission denied : vous n’êtes pas l’administrateur de cette personne.",
     "over9000": "PLUS DE 8000 !",
     "wild": "Un INTROVERTI sauvage apparaît !",
     "change": "MONNAIE : 0 de patience",
@@ -77,9 +77,9 @@
     "devToast": "Vous êtes maintenant développeur ! 🛠️",
     "devTitle": "Mode développeur",
     "dev": [
-      "Interactions sociales aujourd'hui : {n}. Recommandé : 0.",
+      "Interactions sociales aujourd’hui : {n}. Recommandé : 0.",
       "Excuses toutes prêtes en stock : {e}.",
-      "Chances qu'un « on se fait un truc » devienne un plan : {p} %.",
+      "Chances qu’un « on se fait un truc » devienne un plan : {p} %.",
       "Temps moyen avant de vouloir partir : {m} min."
     ],
     "introvertDay": "Joyeuse Journée mondiale des introvertis ! 🎉 Fêtez-la en silence.",
@@ -87,19 +87,19 @@
     "mute": "Couper les effets",
     "unmute": "Activer les effets sonores",
     "saver": "🪫 Mode économie de batterie sociale activé.",
-    "pop": "💥 Pop ! La batterie a éclaté. On l'a remplacée.",
+    "pop": "💥 Pop ! La batterie a éclaté. On l’a remplacée.",
     "friday": "100 % un vendredi soir ? Qui es-tu ?",
     "monday": "Normal. On est lundi.",
-    "away": "{t} d'absence. Recharge terminée ?",
+    "away": "{t} d’absence. Recharge terminée ?",
     "birthday": {
-      "one": "🎂 Batterie Sociale a {n} an aujourd'hui ! À fêter sans fête.",
-      "other": "🎂 Batterie Sociale a {n} ans aujourd'hui ! À fêter sans fête."
+      "one": "🎂 Batterie Sociale a {n} an aujourd’hui ! À fêter sans fête.",
+      "other": "🎂 Batterie Sociale a {n} ans aujourd’hui ! À fêter sans fête."
     },
     "signature": "— envoyé depuis ma batterie sociale",
-    "sneakOut": "👋 Filé à l'anglaise",
+    "sneakOut": "👋 Filé à l’anglaise",
     "console": "Curieux ? 🔋 Le code est ouvert et accueille de nouveaux thèmes : {repo}",
     "farm0": "Évanouissement. Réveil à la maison, et 10 % de ton argent social en moins.",
-    "orkut100": "💬 Quelqu'un t'a écrit un témoignage : « personne très sociable ❤️ »",
+    "orkut100": "💬 Quelqu’un t’a écrit un témoignage : « personne très sociable ❤️ »",
     "orkut0": "Tu as 0 fan.",
     "news0": "URGENT : une personne annule tous ses rendez-vous",
     "leafletBtn": "📄 Notice",
@@ -107,11 +107,11 @@
     "leaflet": [
       "Indications : longues journées, grands groupes, « juste une minute ».",
       "Contre-indications : fêtes surprises, appels vidéo imprévus, vocaux de 5 minutes.",
-      "Posologie : 1 sortie par semaine, à 7 jours d'intervalle minimum.",
+      "Posologie : 1 sortie par semaine, à 7 jours d’intervalle minimum.",
       "Effets indésirables : envie soudaine de partir."
     ],
     "sos": "🆘 Appel au secours social reçu. Envoyez du silence, un goûter et aucune question.",
-    "tooMuch": "{n} % n'existe pas. Personne n'a autant d'énergie.",
+    "tooMuch": "{n} % n’existe pas. Personne n’a autant d’énergie.",
     "fuse": "💥 Patience épuisée. Reculez lentement.",
     "cha": "✨ Mode aimable activé !"
   },
@@ -131,8 +131,8 @@
       "description": "Une jauge inutile (mais très sincère). Choisissez votre niveau de patience, tournez votre téléphone vers quelqu’un ou envoyez le lien.",
       "levelTitle": "Patience à {level} %",
       "levels": {
-        "100": "Patience de moine. Réexplique-moi, tranquillement.",
-        "75": "Ça va. Je tiens encore quelques questions.",
+        "100": "Patience de moine. Réexplique-moi tranquillement.",
+        "75": "Ça va. Je supporte encore quelques questions.",
         "50": "Grande inspiration. Va droit au but.",
         "25": "Je compte jusqu’à dix. J’en suis à huit.",
         "5": "Ça tient à un fil. Ne demande pas si ça va.",
@@ -151,7 +151,7 @@
           "a": "À dire avec humour combien vous pouvez encore supporter avant de perdre votre calme, sans discours. Un chiffre et une phrase suffisent."
         },
         {
-          "q": "Comment retrouver patience ?",
+          "q": "Comment retrouver la patience ?",
           "a": "Manger, dormir, quitter un moment la conversation et respirer profondément aident souvent. Mettre le groupe familial en sourdine aussi."
         },
         {
@@ -167,7 +167,8 @@
         "farm0": "Vous vous êtes évanoui. Réveil à la maison avec 10 % de patience en moins, alors qu’elle était déjà à zéro.",
         "news0": "URGENT : une personne perd patience en direct",
         "signature": "— envoyé depuis ma dernière goutte de patience",
-        "sos": "🆘 Appel à l’aide reçu. Envoyez du silence, un goûter et aucune question répétée."
+        "sos": "🆘 Appel à l’aide reçu. Envoyez du silence, un goûter et aucune question répétée.",
+        "tooMuch": "{n} % n’existe pas. Personne n’a autant de patience."
       }
     },
     "charisma": {
@@ -184,7 +185,7 @@
         "50": "Poli, mais sans spectacle.",
         "25": "Réponses courtes. Ce n’est pas toi, c’est la batterie.",
         "5": "Monosyllabes. « Mmh. » « Ouais. » « OK. »",
-        "0": "Persona éteinte. Visage fermé = fatigue, pas colère."
+        "0": "Mode aimable éteint. Visage fermé = fatigue, pas colère."
       },
       "meter": "Niveau de charisme",
       "sharedWithYou": "Quelqu’un a partagé son niveau de charisme avec vous",
@@ -209,14 +210,17 @@
       ],
       "eggs": {
         "overcharge": "⚠️ Trop d’amabilité. On dirait un vendeur.",
-        "xpTitle": "Persona aimable",
-        "xpText": "La persona aimable s’est fermée de façon inattendue. Réponses monosyllabiques à partir de maintenant.",
+        "xpTitle": "Mode aimable",
+        "xpText": "Le mode aimable s’est arrêté de façon inattendue. Réponses monosyllabiques à partir de maintenant.",
         "saver": "🪫 Mode économie d’amabilité activé.",
         "farm0": "Vous vous êtes évanoui. Réveil à la maison avec un cœur d’amitié en moins auprès de tout le monde.",
-        "news0": "URGENT : une personne vue le visage fermé ; selon nos sources, elle est juste fatiguée",
-        "signature": "— envoyé sans emoji, persona éteinte",
-        "sos": "🆘 Appel à l’aide reçu. Acceptez les réponses courtes et n’exigez pas de sourire."
+        "news0": "URGENT : une personne aperçue le visage fermé ; selon nos sources, elle est juste fatiguée",
+        "signature": "— envoyé sans emoji, mode aimable éteint",
+        "sos": "🆘 Appel à l’aide reçu. Acceptez les réponses courtes et n’exigez pas de sourire.",
+        "tooMuch": "{n} % n’existe pas. Personne n’est aussi aimable."
       }
     }
-  }
+  },
+  "translateNote": "Une erreur de traduction ou une phrase bizarre dans votre langue ? Corrections et améliorations bienvenues :",
+  "translateLink": "comment contribuer"
 }

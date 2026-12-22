@@ -142,7 +142,7 @@
       "sharedWithYou": "Alguien compartió su nivel de paciencia contigo",
       "about": {
         "h2": "¿Qué es el medidor de paciencia?",
-        "p1": "Hay días en que la paciencia dura toda la mañana y días en que se acaba con el primer mensaje del grupo. Avisar antes nos ahorra a todos.",
+        "p1": "Hay días en que la paciencia dura toda la mañana y días en que se acaba con el primer mensaje del grupo. Avisar antes nos ahorra problemas a todos.",
         "p2": "Elige el nivel y el tema y gira el móvil hacia la persona de al lado, o toca Compartir para enviar un enlace con vista previa."
       },
       "faq": [
@@ -167,7 +167,8 @@
         "farm0": "Te desmayaste. Despertaste en casa y perdiste el 10% de tu paciencia, que ya era cero.",
         "news0": "ÚLTIMA HORA: persona pierde la paciencia en directo",
         "signature": "— enviado desde mi última gota de paciencia",
-        "sos": "🆘 Petición de auxilio recibida. Envía silencio, algo de picar y ninguna pregunta repetida."
+        "sos": "🆘 Petición de auxilio recibida. Envía silencio, algo de picar y ninguna pregunta repetida.",
+        "tooMuch": "{n}% no existe. Nadie tiene tanta paciencia."
       }
     },
     "charisma": {
@@ -184,7 +185,7 @@
         "50": "Educado, pero sin espectáculo.",
         "25": "Respuestas cortas. No eres tú, es la batería.",
         "5": "Monosílabos. “Ajá.” “Ya.” “Sí.”",
-        "0": "Persona apagada. Cara seria no es enfado, es cansancio."
+        "0": "Modo simpatía apagado. Cara seria no es enfado, es cansancio."
       },
       "meter": "Nivel de carisma",
       "sharedWithYou": "Alguien compartió su nivel de carisma contigo",
@@ -209,14 +210,17 @@
       ],
       "eggs": {
         "overcharge": "⚠️ Demasiada simpatía. Ya pareces vendedor.",
-        "xpTitle": "Persona simpática",
-        "xpText": "La persona simpática se cerró inesperadamente. Respuestas monosilábicas a partir de ahora.",
+        "xpTitle": "Modo simpatía",
+        "xpText": "El modo simpatía se cerró inesperadamente. Respuestas monosilábicas a partir de ahora.",
         "saver": "🪫 Modo ahorro de simpatía activado.",
         "farm0": "Te desmayaste. Despertaste en casa y perdiste un corazón de amistad con todo el mundo.",
-        "news0": "ÚLTIMA HORA: ven a una persona con cara seria; fuentes dicen que solo está cansada",
-        "signature": "— enviado sin emojis, con la persona apagada",
-        "sos": "🆘 Petición de auxilio recibida. Acepta respuestas cortas y no exijas sonrisas."
+        "news0": "ÚLTIMA HORA: avistan a una persona con cara seria; fuentes aseguran que solo está cansada",
+        "signature": "— enviado sin emojis, con el modo simpatía apagado",
+        "sos": "🆘 Petición de auxilio recibida. Acepta respuestas cortas y no exijas sonrisas.",
+        "tooMuch": "{n}% no existe. Nadie es tan simpático."
       }
     }
-  }
+  },
+  "translateNote": "¿Has visto un error de traducción o una frase que suena rara en tu idioma? Las correcciones y mejoras son bienvenidas:",
+  "translateLink": "cómo contribuir"
 }

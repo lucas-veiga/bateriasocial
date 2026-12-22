@@ -13,6 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const SITE = (process.env.SITE_URL ?? "https://bateriasocial.lucasveiga.dev").replace(/\/$/, "");
 const SKIP_OG = process.env.SKIP_OG === "1";
+const REPO = "https://github.com/lucas-veiga/bateriasocial";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const jsonForScript = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
@@ -191,6 +192,7 @@ function appPage(lang, level, meter = DEFAULT_METER) {
       ${t.faq.map(({ q, a }) => `<h3>${esc(q)}</h3>\n      <p>${esc(a)}</p>`).join("\n      ")}
       <footer>
         <p>${esc(t.footer)}</p>
+        <p>${esc(t.translateNote)} <a href="${REPO}/blob/main/CONTRIBUTING.md#translations" rel="noopener">${esc(t.translateLink)}</a>.</p>
         <p class="disclaimer">${esc(t.disclaimer)}</p>
       </footer>
     </article>
@@ -229,9 +231,10 @@ function rootPage() {
 `;
 }
 
-// Levels offered as app shortcuts (long-press on the icon). Android launchers often
-// show only the first 4, so the order matters.
-const SHORTCUT_LEVELS = [0, 25, 50, 75, 100];
+// App shortcuts (long-press on the icon): a meter at a level, opened in show mode.
+// Android launchers often show only the first 4, so the order matters.
+const SHORTCUTS = [["social", 0], ["social", 25], ["patience", 0], ["charisma", 0], ["social", 100]];
+const SHORTCUT_LEVELS = [...new Set(SHORTCUTS.map(([, level]) => level))];
 
 function manifest(lang) {
   const t = i18n[lang];
@@ -253,11 +256,11 @@ function manifest(lang) {
       { src: asset("icons/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
       { src: asset("icons/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
-    shortcuts: SHORTCUT_LEVELS.map((level) => ({
-      name: `${t.ui.show} ${level}%`,
-      short_name: `${level}%`,
-      description: t.levels[level],
-      url: `/${lang}/${level}/?show=1`,
+    shortcuts: SHORTCUTS.map(([meter, level]) => ({
+      name: meter === DEFAULT_METER ? `${t.ui.show} ${level}%` : `${meterText(t, meter).siteName} ${level}%`,
+      short_name: meter === DEFAULT_METER ? `${level}%` : `${METER_INFO[meter].emoji} ${level}%`,
+      description: meterText(t, meter).levels[level],
+      url: `${pagePath(lang, level, meter)}?show=1`,
       icons: [{ src: asset(`icons/shortcut-${level}.png`), sizes: "96x96", type: "image/png" }],
     })),
   }, null, 2);
@@ -322,7 +325,7 @@ for (const lang of LANGS) {
 await out("404.html", `<!DOCTYPE html>
 <html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 — 0%</title><link rel="stylesheet" href="${asset("fonts.css")}"><link rel="stylesheet" href="${asset("app.css")}"></head>
 <body><main class="stage"><section class="card"><p class="card-title">user@social:~$ cd ???: page not found</p><p class="readout">404</p><p class="phrase">${LANGS.map((l) => `<a href="/${l}/" lang="${l}" style="color:inherit;margin:0 .4em">${esc(i18n[l].siteName)}</a>`).join(" ")}</p></section></main>
-<script>(function(){var T=${jsonForScript(Object.fromEntries(LANGS.map((l) => [l, i18n[l].eggs.tooMuch])))};var s=location.pathname.split("/"),l=s[1],n=Number(s[2]);if(!T[l]||!(n>100)||s.length>4||(s.length===4&&s[3]))return;document.documentElement.lang=l;document.title=n+"%";document.querySelector(".readout").textContent=n+"%";var p=document.createElement("p");p.className="phrase";p.textContent=T[l].replace("{n}",n);document.querySelector(".readout").after(p)})()</script></body></html>
+<script>(function(){var T=${jsonForScript(Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(METERS.map((m) => [meterSlug(i18n[l], m) ?? "", meterText(i18n[l], m).eggs.tooMuch]))])))};var s=location.pathname.split("/");if(s[s.length-1]==="")s.pop();var l=s[1],k=s.length===4?s[2]:"",n=Number(s[s.length-1]);if(!T[l]||T[l][k]==null||!(n>100)||s.length<3||s.length>4)return;document.documentElement.lang=l;document.title=n+"%";document.querySelector(".readout").textContent=n+"%";var p=document.createElement("p");p.className="phrase";p.textContent=T[l][k].replace("{n}",n);document.querySelector(".readout").after(p)})()</script></body></html>
 `);
 await out("sitemap.xml", sitemap());
 await out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -34,6 +34,15 @@ Themes are **tributes and parodies**. A theme may carry the name of the franchis
 
 All names and trademarks belong to their owners; see the disclaimer in the README.
 
+## Translations
+
+The site speaks six languages (pt, en, es, fr, de, it), and most of it was written by people who are not native speakers of all of them. **Fixes and improvements to any translation are very welcome**: a wrong word, a stiff sentence, a joke that doesn't land, a missing accent.
+
+- Every text lives in `src/i18n/<lang>.json`: the social battery at the top level, the other meters under `meters` (`patience`, `charisma`), and the easter eggs under `eggs` (each meter can override some of them in its own `eggs`).
+- Keep the meaning and the tone (short, funny, a bit dry) rather than translating word for word. Placeholders like `{level}`, `{n}` or `{time}` must stay as they are.
+- Level phrases also go on the share images: keep them about as long as the other languages' so they fit.
+- A small PR is perfect, even for one line. If you'd rather not touch the code, open an issue with the page, the current text and your suggestion.
+
 ## Adding a language
 
 1. Copy `src/i18n/en.json` to `src/i18n/<code>.json` and translate it (keep it funny rather than literal).
