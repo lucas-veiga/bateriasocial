@@ -113,9 +113,7 @@
     "sos": "🆘 Richiesta di soccorso sociale ricevuta. Manda silenzio, uno spuntino e nessuna domanda.",
     "tooMuch": "{n}% non esiste. Nessuno ha così tanta energia.",
     "fuse": "💥 Pazienza esaurita. Allontanarsi lentamente.",
-    "cha": "✨ +5 di Carisma!",
-    "rpgCha100": "20 naturale. Oggi convinco chiunque.",
-    "rpgCha0": "Modalità PNG: ripeto sempre la stessa battuta."
+    "cha": "✨ Modalità simpatia attiva!"
   },
   "meterMenu": {
     "label": "Misuratore",
@@ -167,36 +165,36 @@
       "name": "Carisma",
       "fileName": "carisma",
       "h1": "Il mio carisma",
-      "title": "Misuratore di Carisma — mostra quanto carisma hai oggi",
-      "description": "Un misuratore inutile (ma molto sincero). Scegli il tuo livello di carisma, gira il telefono verso qualcuno o manda il link.",
+      "title": "Misuratore di Carisma — avvisa quando la simpatia è finita",
+      "description": "Un misuratore inutile (ma molto sincero). Mostra quanta della tua versione simpatica è ancora accesa: gira il telefono verso qualcuno o manda il link.",
       "levelTitle": "Carisma al {level}%",
       "levels": {
-        "100": "Carisma al massimo. Oggi convinco chiunque.",
-        "75": "Abbastanza affascinante da ottenere uno sconto.",
-        "50": "Simpatico, con moderazione.",
-        "25": "Ci provo, ma la battuta non è riuscita.",
-        "5": "Oggi faccio la comparsa.",
-        "0": "Carisma in manutenzione. Torna più tardi."
+        "100": "Simpatia al massimo. Sorrisi, battute e domande di ritorno.",
+        "75": "Modalità gentile attiva. Attacco pure bottone.",
+        "50": "Educato, ma senza spettacolo.",
+        "25": "Risposte brevi. Non sei tu, è la batteria.",
+        "5": "Monosillabi. “Mh.” “Sì.” “Ok.”",
+        "0": "Persona spenta. Faccia seria non è litigio, è stanchezza."
       },
       "meter": "Livello di carisma",
       "sharedWithYou": "Qualcuno ha condiviso con te il suo livello di carisma",
       "about": {
-        "h2": "Cos’è il misuratore di carisma?",
-        "p1": "Ci sono giorni in cui entri in una stanza e tutti sorridono, e giorni in cui anche il “buongiorno” esce storto. Nei giochi di ruolo il carisma è una caratteristica; qui ha una barra.",
-        "p2": "Scegli il livello e il tema e gira il telefono verso la persona accanto, oppure tocca Condividi per mandare un link con anteprima."
+        "h2": "Cosa vuol dire essere senza carisma?",
+        "p1": "Quasi tutti accendono una modalità un po’ più curata ed espansiva quando stanno con gli altri: sorridono di più, fanno conversazione, ricambiano le domande. Questa modalità consuma energia.",
+        "p2": "Dire che sei senza carisma è un avviso onesto: oggi non riesci a sostenere la versione più vivace e sembrerai più neutro, monosillabico o serio. Scegli il livello e gira il telefono verso la persona accanto, oppure manda il link."
       },
       "faq": [
         {
-          "q": "Si può misurare davvero il carisma?",
-          "a": "No. Qui è tutto per gioco: scegli il numero che si adatta alla tua giornata. Nessun test, nessun calcolo."
+          "q": "Essere senza carisma vuol dire essere di cattivo umore?",
+          "a": "Non per forza. È solo la versione simpatica ed espansiva che è rimasta senza energia. Le persone ti piacciono ancora; risponderai solo con meno entusiasmo."
         },
         {
-          "q": "Cos’è il carisma in un gioco di ruolo?",
-          "a": "Nei giochi di ruolo da tavolo, il carisma è la caratteristica di presenza, persuasione e forza di personalità. Fare 20 sul dado a venti facce è il miglior risultato possibile."
+          "q": "Che differenza c’è con la batteria sociale?",
+          "a": "La batteria sociale misura quanta compagnia riesci ancora a reggere. Il carisma misura come ti presenterai: puoi esserci, con la batteria, ma senza l’energia per la versione vivace."
         },
         {
-          "q": "Come aumentare il carisma?",
-          "a": "Dormire bene, ridere di sé stessi e ricordare i nomi delle persone aiutano più di qualsiasi oggetto magico."
+          "q": "Come recuperare il carisma?",
+          "a": "Tempo senza dover piacere a nessuno: stare da soli, dormire bene o stare con chi ti accetta in modalità neutra."
         }
       ]
     }

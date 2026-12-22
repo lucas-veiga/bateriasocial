@@ -113,9 +113,7 @@
     "sos": "🆘 Sozialer Notruf erhalten. Schick Ruhe, einen Snack und keine Fragen.",
     "tooMuch": "{n} % gibt es nicht. So viel Energie hat niemand.",
     "fuse": "💥 Geduld am Ende. Langsam zurücktreten.",
-    "cha": "✨ +5 Charisma!",
-    "rpgCha100": "Natürliche 20. Heute überzeuge ich jeden.",
-    "rpgCha0": "NPC-Modus: Ich sage immer denselben Satz."
+    "cha": "✨ Freundlicher Modus an!"
   },
   "meterMenu": {
     "label": "Anzeige",
@@ -167,36 +165,36 @@
       "name": "Charisma",
       "fileName": "charisma",
       "h1": "Mein Charisma",
-      "title": "Charisma-Anzeige — zeig, wie viel Charisma du heute hast",
-      "description": "Eine nutzlose (aber sehr ehrliche) Anzeige. Wähle deinen Charisma-Stand, dreh dein Handy zu jemandem oder schick den Link.",
+      "title": "Charisma-Anzeige — sag Bescheid, wenn die Freundlichkeit aufgebraucht ist",
+      "description": "Eine nutzlose (aber sehr ehrliche) Anzeige. Zeig, wie viel deiner freundlichen Seite noch eingeschaltet ist: dreh dein Handy zu jemandem oder schick den Link.",
       "levelTitle": "Charisma bei {level} %",
       "levels": {
-        "100": "Charisma auf Anschlag. Heute überzeuge ich jeden.",
-        "75": "Charmant genug für einen Rabatt.",
-        "50": "Freundlich, in Maßen.",
-        "25": "Ich versuch’s, aber der Witz zündet nicht.",
-        "5": "Heute bin ich Statist.",
-        "0": "Charisma in Wartung. Bitte später wiederkommen."
+        "100": "Volle Freundlichkeit. Lächeln, Witze und Gegenfragen.",
+        "75": "Freundlicher Modus an. Ich fange sogar Gespräche an.",
+        "50": "Höflich, aber ohne Show.",
+        "25": "Kurze Antworten. Liegt nicht an dir, sondern am Akku.",
+        "5": "Einsilbig. „Mhm.“ „Ja.“ „Okay.“",
+        "0": "Persona aus. Ernstes Gesicht = müde, nicht sauer."
       },
       "meter": "Charisma-Stand",
       "sharedWithYou": "Jemand hat seinen Charisma-Stand mit dir geteilt",
       "about": {
-        "h2": "Was ist die Charisma-Anzeige?",
-        "p1": "Manchmal betrittst du einen Raum und alle lächeln, manchmal kommt sogar das „Guten Morgen“ schief raus. In Rollenspielen ist Charisma ein Attribut; hier hat es einen Balken.",
-        "p2": "Wähle Stand und Design und dreh dein Handy zur Person neben dir, oder tippe auf Teilen, um einen Link mit Vorschau zu schicken."
+        "h2": "Was heißt es, kein Charisma mehr zu haben?",
+        "p1": "Fast alle schalten unter Menschen einen etwas höflicheren, offeneren Modus ein: mehr lächeln, Gespräche anstoßen, Gegenfragen stellen. Dieser Modus kostet Energie.",
+        "p2": "Zu sagen, dass das Charisma leer ist, ist eine ehrliche Vorwarnung: Heute schaffst du die munterere Version nicht und wirkst neutraler, einsilbiger oder ernster. Wähle den Stand und dreh dein Handy zur Person neben dir, oder schick den Link."
       },
       "faq": [
         {
-          "q": "Kann man Charisma wirklich messen?",
-          "a": "Nein. Hier ist alles Spaß: Du wählst die Zahl, die zu deinem Tag passt. Kein Test, keine Rechnung."
+          "q": "Heißt kein Charisma schlechte Laune?",
+          "a": "Nicht unbedingt. Nur die freundliche, offene Version hat keine Energie mehr. Du magst die Leute trotzdem; du antwortest nur mit weniger Begeisterung."
         },
         {
-          "q": "Was ist Charisma im Rollenspiel?",
-          "a": "In Pen-and-Paper-Rollenspielen steht Charisma für Ausstrahlung, Überzeugungskraft und Persönlichkeit. Eine 20 auf dem zwanzigseitigen Würfel ist das bestmögliche Ergebnis."
+          "q": "Was ist der Unterschied zum sozialen Akku?",
+          "a": "Der soziale Akku misst, wie viel Gesellschaft du noch aushältst. Charisma misst, wie du darin auftrittst: Du kannst dabei sein, mit Akku, aber ohne Energie für die munterere Version."
         },
         {
-          "q": "Wie steigere ich mein Charisma?",
-          "a": "Gut schlafen, über sich selbst lachen und sich Namen merken hilft mehr als jeder magische Gegenstand."
+          "q": "Wie bekomme ich mein Charisma zurück?",
+          "a": "Zeit, in der du niemandem gefallen musst: allein sein, gut schlafen oder bei Menschen sein, die dich im neutralen Modus nehmen, wie du bist."
         }
       ]
     }

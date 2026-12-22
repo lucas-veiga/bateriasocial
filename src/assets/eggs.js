@@ -147,9 +147,6 @@ export function initEggs(ctx) {
     if (t < sudoUntil && theme === "terminal") phrase(E.sudo);
     else if (t < panicUntil && level === 0) phrase(E.panic);
     else if (theme === "farm" && level === 0) phrase(E.farm0);
-    // The dice jokes only make sense on the RPG sheet.
-    else if (theme === "rpg" && app.meterId === "charisma" && level === 100) phrase(E.rpgCha100);
-    else if (theme === "rpg" && app.meterId === "charisma" && level === 0) phrase(E.rpgCha0);
     else if (theme === "newspaper" && level === 0) phrase(E.news0);
     else if (!showing() && level === 0 && isMondayMorning(d)) phrase(E.monday);
     else if (!showing() && level === 100 && isLateNight(d)) {
@@ -225,7 +222,7 @@ export function initEggs(ctx) {
     const theme = getTheme();
     if (to === 100) {
       at100 = Date.now();
-      // Charisma maxed out: a level up.
+      // Charisma maxed out: the friendly self is fully on.
       if (app.meterId === "charisma") {
         confetti(["#ffd700", "#fff3b0", "#ffb3e6", "#ffffff"]);
         toast(E.cha);

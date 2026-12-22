@@ -48,26 +48,17 @@ test("themes follow the meter", async ({ page }) => {
   await expect(page.locator("#card-title")).toHaveText("user@social:~$ patience --status");
 });
 
-test("patience at 0% blows up; charisma at 100% levels up", async ({ page }) => {
+test("patience at 0% blows up; charisma at 100% switches the friendly mode on", async ({ page }) => {
   await open(page, "/pt/paciencia/50/");
   await page.locator('.step[data-level="0"]').click();
   await expect(page.locator("html")).toHaveClass(/egg-fuse/);
   await expect(page.locator("#toast")).toHaveText(/Paciência esgotada/);
   await open(page, "/pt/carisma/50/");
   await page.locator('.step[data-level="100"]').click();
-  await expect(page.locator("#toast")).toHaveText("✨ +5 de Carisma!");
+  await expect(page.locator("#toast")).toHaveText("✨ Modo simpatia ativado!");
 });
 
 test("unknown meter slugs are not found", async ({ page }) => {
   const res = await open(page, "/pt/patience/");
   expect(res.status()).toBe(404);
-});
-
-test("the dice jokes for charisma show only on the RPG sheet", async ({ page }) => {
-  await page.clock.install({ time: new Date("2027-03-10T12:00:00Z") }); // a Wednesday noon: no late-night or Friday jokes
-  await open(page, "/pt/carisma/100/");
-  await expect(page.locator("#phrase")).toHaveText("Carisma no máximo. Hoje eu convenço qualquer um.");
-  await page.evaluate(() => localStorage.setItem("theme", "rpg"));
-  await page.reload();
-  await expect(page.locator("#phrase")).toHaveText("Tirei 20 no dado. Hoje eu convenço qualquer um.");
 });

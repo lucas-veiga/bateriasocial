@@ -113,9 +113,7 @@
     "sos": "🆘 Pedido de socorro social recebido. Envie silêncio, um lanche e nenhuma pergunta.",
     "tooMuch": "{n}% não existe. Ninguém tem tanta energia assim.",
     "fuse": "💥 Paciência esgotada. Afaste-se devagar.",
-    "cha": "✨ +5 de Carisma!",
-    "rpgCha100": "Tirei 20 no dado. Hoje eu convenço qualquer um.",
-    "rpgCha0": "Modo NPC: só repito a mesma fala."
+    "cha": "✨ Modo simpatia ativado!"
   },
   "meterMenu": {
     "label": "Medidor",
@@ -167,36 +165,36 @@
       "name": "Carisma",
       "fileName": "carisma",
       "h1": "Meu carisma",
-      "title": "Medidor de Carisma — mostre quanto carisma você tem hoje",
-      "description": "Um medidor inútil (mas muito sincero). Escolha seu nível de carisma, vire o celular pra alguém ou mande o link.",
+      "title": "Medidor de Carisma — avise quando a simpatia acabou",
+      "description": "Um medidor inútil (mas muito sincero). Mostre quanto da sua versão simpática ainda está ligada: vire o celular pra alguém ou mande o link.",
       "levelTitle": "Carisma em {level}%",
       "levels": {
-        "100": "Carisma no máximo. Hoje eu convenço qualquer um.",
-        "75": "Charmoso o bastante pra ganhar desconto.",
-        "50": "Simpático, com moderação.",
-        "25": "Tô tentando, mas a piada não saiu.",
-        "5": "Hoje eu sou figurante.",
-        "0": "Carisma em manutenção. Volte mais tarde."
+        "100": "Simpatia no máximo. Sorriso, piada e pergunta de volta.",
+        "75": "Modo agradável ligado. Até puxo assunto.",
+        "50": "Educado, mas sem show.",
+        "25": "Respostas curtas. Não é com você, é a bateria.",
+        "5": "Monossílabos. “Aham.” “Sei.” “Uhum.”",
+        "0": "Persona desligada. Cara fechada não é briga, é cansaço."
       },
       "meter": "Nível de carisma",
       "sharedWithYou": "Alguém compartilhou o nível de carisma com você",
       "about": {
-        "h2": "O que é o medidor de carisma?",
-        "p1": "Tem dia em que você entra na sala e todo mundo sorri, e dia em que até o “bom dia” sai torto. Nos jogos de RPG, carisma é um atributo; aqui ele ganhou uma barra.",
-        "p2": "Escolha o nível e o tema e vire o celular pra pessoa perto de você, ou toque em Compartilhar para mandar um link com prévia."
+        "h2": "O que é estar sem carisma?",
+        "p1": "Quase todo mundo liga um modo um pouco mais polido e expansivo quando está com outras pessoas: sorri mais, puxa assunto, pergunta de volta. Esse modo gasta energia.",
+        "p2": "Dizer que está sem carisma é um aviso honesto: hoje você não consegue sustentar essa versão mais animada e vai aparecer mais neutro, monossilábico ou de cara fechada. Escolha o nível e vire o celular pra pessoa perto de você, ou mande o link."
       },
       "faq": [
         {
-          "q": "Dá pra medir carisma de verdade?",
-          "a": "Não. Aqui é tudo brincadeira: você escolhe o número que combina com o seu dia. Nenhum teste, nenhum cálculo."
+          "q": "Estar sem carisma é estar de mau humor?",
+          "a": "Não necessariamente. É só a versão simpática e expansiva que ficou sem energia. Você continua gostando das pessoas; só vai responder com menos entusiasmo."
         },
         {
-          "q": "O que é carisma no RPG?",
-          "a": "Em jogos de RPG de mesa, carisma é o atributo de presença, persuasão e força de personalidade. Tirar 20 no dado de 20 lados é o melhor resultado possível."
+          "q": "Qual a diferença para a bateria social?",
+          "a": "A bateria social mede quanto convívio você ainda aguenta. O carisma mede como você vai aparecer nele: dá pra estar presente, com bateria, mas sem energia para ser a versão animada."
         },
         {
-          "q": "Como aumentar o carisma?",
-          "a": "Dormir bem, rir de si mesmo e lembrar o nome das pessoas ajudam mais que qualquer item mágico."
+          "q": "Como recuperar o carisma?",
+          "a": "Tempo sem precisar agradar ninguém: ficar sozinho, dormir bem ou estar com quem aceita você no modo neutro."
         }
       ]
     }
