@@ -222,7 +222,7 @@ export function initEggs(ctx) {
     const theme = getTheme();
     if (to === 100) {
       at100 = Date.now();
-      // Charisma maxed out: a level up.
+      // Charisma maxed out: the friendly self is fully on.
       if (app.meterId === "charisma") {
         confetti(["#ffd700", "#fff3b0", "#ffb3e6", "#ffffff"]);
         toast(E.cha);

@@ -113,7 +113,7 @@
     "sos": "🆘 Social SOS received. Send silence, a snack and no questions.",
     "tooMuch": "{n}% doesn't exist. Nobody has that much energy.",
     "fuse": "💥 Out of patience. Step away slowly.",
-    "cha": "✨ +5 Charisma!"
+    "cha": "✨ Friendly mode on!"
   },
   "meterMenu": {
     "label": "Meter",
@@ -165,36 +165,36 @@
       "name": "Charisma",
       "fileName": "charisma",
       "h1": "My charisma",
-      "title": "Charisma Meter — show how much charisma you have today",
-      "description": "A useless (but very honest) meter. Pick your charisma level, turn your phone to someone or send the link.",
+      "title": "Charisma Meter — say when your friendly mode has run out",
+      "description": "A useless (but very honest) meter. Show how much of your friendly self is still switched on: turn your phone to someone or send the link.",
       "levelTitle": "Charisma at {level}%",
       "levels": {
-        "100": "Natural 20. I could talk anyone into anything today.",
-        "75": "Charming enough to get a discount.",
-        "50": "Friendly, in moderation.",
-        "25": "I'm trying, but the joke didn't land.",
-        "5": "Today I'm an extra.",
-        "0": "NPC mode: I only repeat the same line."
+        "100": "Fully charming. Smiles, jokes and follow-up questions.",
+        "75": "Friendly mode on. I might even start a conversation.",
+        "50": "Polite, but no show.",
+        "25": "Short answers. It's not you, it's the battery.",
+        "5": "Monosyllables. “Mhm.” “Yeah.” “Sure.”",
+        "0": "Persona switched off. A blank face isn't a fight, it's fatigue."
       },
       "meter": "Charisma level",
       "sharedWithYou": "Someone shared their charisma level with you",
       "about": {
-        "h2": "What is the charisma meter?",
-        "p1": "Some days you walk into a room and everyone smiles; some days even “good morning” comes out wrong. In role-playing games charisma is a stat; here it got a bar.",
-        "p2": "Pick a level and a theme and turn your phone to the person next to you, or tap Share to send a link with a preview."
+        "h2": "What does being out of charisma mean?",
+        "p1": "Almost everyone switches on a slightly more polished, outgoing mode around other people: smiling more, making conversation, asking questions back. That mode uses energy.",
+        "p2": "Saying you're out of charisma is an honest heads-up: today you can't keep up the upbeat version, so you'll come across as more neutral, monosyllabic or straight-faced. Pick a level and turn your phone to the person next to you, or send the link."
       },
       "faq": [
         {
-          "q": "Can you really measure charisma?",
-          "a": "No. It's all for fun: you pick the number that matches your day. No test, no math."
+          "q": "Is being out of charisma the same as being in a bad mood?",
+          "a": "Not necessarily. It's just the friendly, outgoing version that ran out of energy. You still like people; you'll just answer with less enthusiasm."
         },
         {
-          "q": "What is charisma in an RPG?",
-          "a": "In tabletop role-playing games, charisma is the stat for presence, persuasion and force of personality. Rolling a 20 on the twenty-sided die is the best possible result."
+          "q": "How is it different from the social battery?",
+          "a": "The social battery measures how much company you can still take. Charisma measures how you'll show up in it: you can be there, with battery left, but without the energy to be the upbeat version."
         },
         {
-          "q": "How do I raise my charisma?",
-          "a": "Good sleep, laughing at yourself and remembering people's names help more than any magic item."
+          "q": "How do I get my charisma back?",
+          "a": "Time without having to please anyone: being alone, sleeping well, or being with people who accept you in neutral mode."
         }
       ]
     }

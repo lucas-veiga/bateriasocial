@@ -113,7 +113,7 @@
     "sos": "🆘 Appel au secours social reçu. Envoyez du silence, un goûter et aucune question.",
     "tooMuch": "{n} % n'existe pas. Personne n'a autant d'énergie.",
     "fuse": "💥 Patience épuisée. Reculez lentement.",
-    "cha": "✨ +5 en Charisme !"
+    "cha": "✨ Mode aimable activé !"
   },
   "meterMenu": {
     "label": "Jauge",
@@ -165,36 +165,36 @@
       "name": "Charisme",
       "fileName": "charisme",
       "h1": "Mon charisme",
-      "title": "Jauge de Charisme — montrez combien de charisme vous avez aujourd’hui",
-      "description": "Une jauge inutile (mais très sincère). Choisissez votre niveau de charisme, tournez votre téléphone vers quelqu’un ou envoyez le lien.",
+      "title": "Jauge de Charisme — prévenez quand l’amabilité est à plat",
+      "description": "Une jauge inutile (mais très sincère). Montrez combien de votre version aimable est encore allumée : tournez votre téléphone vers quelqu’un ou envoyez le lien.",
       "levelTitle": "Charisme à {level} %",
       "levels": {
-        "100": "20 naturel. Aujourd’hui je convaincs n’importe qui.",
-        "75": "Assez charmant pour obtenir une réduction.",
-        "50": "Sympathique, avec modération.",
-        "25": "J’essaie, mais la blague est tombée à plat.",
-        "5": "Aujourd’hui je suis figurant.",
-        "0": "Mode PNJ : je répète la même réplique."
+        "100": "Amabilité au max. Sourires, blagues et questions en retour.",
+        "75": "Mode agréable activé. Je lance même la conversation.",
+        "50": "Poli, mais sans spectacle.",
+        "25": "Réponses courtes. Ce n’est pas toi, c’est la batterie.",
+        "5": "Monosyllabes. « Mmh. » « Ouais. » « OK. »",
+        "0": "Persona éteinte. Visage fermé = fatigue, pas colère."
       },
       "meter": "Niveau de charisme",
       "sharedWithYou": "Quelqu’un a partagé son niveau de charisme avec vous",
       "about": {
-        "h2": "Qu’est-ce que la jauge de charisme ?",
-        "p1": "Certains jours vous entrez dans une pièce et tout le monde sourit, d’autres même le « bonjour » sort de travers. Dans les jeux de rôle, le charisme est une caractéristique ; ici, il a sa jauge.",
-        "p2": "Choisissez le niveau et le thème et tournez votre téléphone vers la personne à côté, ou touchez Partager pour envoyer un lien avec aperçu."
+        "h2": "Être à court de charisme, c’est quoi ?",
+        "p1": "Presque tout le monde active un mode un peu plus poli et expansif avec les autres : sourire davantage, relancer la conversation, poser des questions en retour. Ce mode consomme de l’énergie.",
+        "p2": "Dire qu’on est à court de charisme, c’est prévenir honnêtement : aujourd’hui, impossible de tenir cette version enjouée, vous paraîtrez plus neutre, monosyllabique ou fermé. Choisissez le niveau et tournez votre téléphone vers la personne à côté, ou envoyez le lien."
       },
       "faq": [
         {
-          "q": "Peut-on vraiment mesurer le charisme ?",
-          "a": "Non. Tout est pour rire : vous choisissez le chiffre qui colle à votre journée. Aucun test, aucun calcul."
+          "q": "Être à court de charisme, c’est être de mauvaise humeur ?",
+          "a": "Pas forcément. C’est juste la version aimable et expansive qui n’a plus d’énergie. Vous appréciez toujours les gens ; vous répondrez simplement avec moins d’enthousiasme."
         },
         {
-          "q": "Qu’est-ce que le charisme dans un jeu de rôle ?",
-          "a": "Dans les jeux de rôle sur table, le charisme mesure la présence, la persuasion et la force de caractère. Faire 20 au dé à vingt faces est le meilleur résultat possible."
+          "q": "Quelle différence avec la batterie sociale ?",
+          "a": "La batterie sociale mesure combien de compagnie vous supportez encore. Le charisme mesure comment vous y apparaîtrez : on peut être là, avec de la batterie, mais sans l’énergie d’être la version enjouée."
         },
         {
-          "q": "Comment augmenter son charisme ?",
-          "a": "Bien dormir, rire de soi et retenir le prénom des gens aident plus que n’importe quel objet magique."
+          "q": "Comment retrouver son charisme ?",
+          "a": "Du temps sans avoir à plaire à personne : être seul, bien dormir ou être avec ceux qui vous acceptent en mode neutre."
         }
       ]
     }

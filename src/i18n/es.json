@@ -113,7 +113,7 @@
     "sos": "🆘 Pedido de auxilio social recibido. Envía silencio, algo de comer y ninguna pregunta.",
     "tooMuch": "{n}% no existe. Nadie tiene tanta energía.",
     "fuse": "💥 Paciencia agotada. Aléjate despacio.",
-    "cha": "✨ ¡+5 de Carisma!"
+    "cha": "✨ ¡Modo simpatía activado!"
   },
   "meterMenu": {
     "label": "Medidor",
@@ -165,36 +165,36 @@
       "name": "Carisma",
       "fileName": "carisma",
       "h1": "Mi carisma",
-      "title": "Medidor de Carisma — muestra cuánto carisma tienes hoy",
-      "description": "Un medidor inútil (pero muy sincero). Elige tu nivel de carisma, gira el móvil hacia alguien o envía el enlace.",
+      "title": "Medidor de Carisma — avisa cuando se acabó la simpatía",
+      "description": "Un medidor inútil (pero muy sincero). Muestra cuánto de tu versión simpática sigue encendida: gira el móvil hacia alguien o envía el enlace.",
       "levelTitle": "Carisma al {level}%",
       "levels": {
-        "100": "Saqué un 20 en el dado. Hoy convenzo a cualquiera.",
-        "75": "Lo bastante encantador como para conseguir descuento.",
-        "50": "Simpático, con moderación.",
-        "25": "Lo intento, pero el chiste no salió.",
-        "5": "Hoy soy un extra.",
-        "0": "Modo PNJ: solo repito la misma frase."
+        "100": "Simpatía al máximo. Sonrisas, chistes y preguntas de vuelta.",
+        "75": "Modo agradable activado. Hasta saco tema.",
+        "50": "Educado, pero sin espectáculo.",
+        "25": "Respuestas cortas. No eres tú, es la batería.",
+        "5": "Monosílabos. “Ajá.” “Ya.” “Sí.”",
+        "0": "Persona apagada. Cara seria no es enfado, es cansancio."
       },
       "meter": "Nivel de carisma",
       "sharedWithYou": "Alguien compartió su nivel de carisma contigo",
       "about": {
-        "h2": "¿Qué es el medidor de carisma?",
-        "p1": "Hay días en que entras en una sala y todos sonríen, y días en que hasta el “buenos días” sale torcido. En los juegos de rol el carisma es un atributo; aquí tiene barra.",
-        "p2": "Elige el nivel y el tema y gira el móvil hacia la persona de al lado, o toca Compartir para enviar un enlace con vista previa."
+        "h2": "¿Qué es quedarse sin carisma?",
+        "p1": "Casi todo el mundo enciende un modo un poco más pulido y expansivo cuando está con otras personas: sonríe más, saca tema, pregunta de vuelta. Ese modo gasta energía.",
+        "p2": "Decir que estás sin carisma es un aviso honesto: hoy no puedes sostener esa versión más animada y vas a parecer más neutro, monosilábico o serio. Elige el nivel y gira el móvil hacia la persona de al lado, o envía el enlace."
       },
       "faq": [
         {
-          "q": "¿Se puede medir el carisma de verdad?",
-          "a": "No. Aquí todo es broma: eliges el número que va con tu día. Sin test, sin cálculos."
+          "q": "¿Estar sin carisma es estar de mal humor?",
+          "a": "No necesariamente. Solo se quedó sin energía la versión simpática y expansiva. Sigues apreciando a la gente; solo responderás con menos entusiasmo."
         },
         {
-          "q": "¿Qué es el carisma en un juego de rol?",
-          "a": "En los juegos de rol de mesa, el carisma es el atributo de presencia, persuasión y fuerza de personalidad. Sacar un 20 en el dado de veinte caras es el mejor resultado posible."
+          "q": "¿En qué se diferencia de la batería social?",
+          "a": "La batería social mide cuánta compañía aguantas todavía. El carisma mide cómo vas a estar en ella: puedes estar presente, con batería, pero sin energía para ser la versión animada."
         },
         {
-          "q": "¿Cómo subir el carisma?",
-          "a": "Dormir bien, reírte de ti mismo y recordar el nombre de la gente ayudan más que cualquier objeto mágico."
+          "q": "¿Cómo recuperar el carisma?",
+          "a": "Tiempo sin tener que agradar a nadie: estar a solas, dormir bien o estar con quien te acepta en modo neutro."
         }
       ]
     }

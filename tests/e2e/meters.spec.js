@@ -48,14 +48,14 @@ test("themes follow the meter", async ({ page }) => {
   await expect(page.locator("#card-title")).toHaveText("user@social:~$ patience --status");
 });
 
-test("patience at 0% blows up; charisma at 100% levels up", async ({ page }) => {
+test("patience at 0% blows up; charisma at 100% switches the friendly mode on", async ({ page }) => {
   await open(page, "/pt/paciencia/50/");
   await page.locator('.step[data-level="0"]').click();
   await expect(page.locator("html")).toHaveClass(/egg-fuse/);
   await expect(page.locator("#toast")).toHaveText(/Paciência esgotada/);
   await open(page, "/pt/carisma/50/");
   await page.locator('.step[data-level="100"]').click();
-  await expect(page.locator("#toast")).toHaveText("✨ +5 de Carisma!");
+  await expect(page.locator("#toast")).toHaveText("✨ Modo simpatia ativado!");
 });
 
 test("unknown meter slugs are not found", async ({ page }) => {
