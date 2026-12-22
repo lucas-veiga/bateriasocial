@@ -119,8 +119,10 @@ html[data-level="0"] .fill { width: 0; }
 }
 .step::after { content: "%"; }
 .step[aria-current="true"] { background: var(--accent); color: var(--btn-primary-ink); }
-/* Phones: all six levels on one line. */
+/* Phones: the three meters on one line, and all six levels on another. */
 @media (max-width: 440px) {
+  .meters { gap: .25rem; flex-wrap: nowrap; }
+  .meters a { padding: .4em .5em; font-size: clamp(.68rem, 3.5vw, .85rem); white-space: nowrap; }
   .steps { gap: .25rem; flex-wrap: nowrap; }
   .step { min-width: 0; flex: 1 1 auto; padding: .45em .2em; font-size: .85rem; }
 }

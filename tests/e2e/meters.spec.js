@@ -103,6 +103,14 @@ test("on a phone, the six levels fit on one line", async ({ page }) => {
   expect(tops).toBe(1);
 });
 
+test("the meter menu names the social battery in full and fits one line on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "/de/");
+  await expect(page.locator('.meters a[data-meter="social"]')).toHaveText("🔋 Soziale Batterie");
+  const tops = await page.locator(".meters a").evaluateAll((els) => new Set(els.map((e) => e.offsetTop)).size);
+  expect(tops).toBe(1);
+});
+
 test("the footer invites translation fixes", async ({ page }) => {
   await open(page, "/de/");
   await expect(page.locator(".about footer a")).toHaveAttribute("href", /CONTRIBUTING\.md#translations$/);
