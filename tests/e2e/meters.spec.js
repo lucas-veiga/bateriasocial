@@ -140,6 +140,38 @@ test("tapping along the fuse sets the level where the finger is", async ({ page 
   await expect(page.locator("#readout")).toHaveText("100%");
 });
 
+test("the cooker is dragged up and down, even on a shared link; the mask falls with the finger", async ({ page }) => {
+  const drag = async (path, from, to) => {
+    await open(page, path);
+    const box = await page.locator("#drawing").boundingBox();
+    const at = ([x, y]) => [box.x + box.width * x, box.y + box.height * y];
+    await page.mouse.move(...at(from));
+    await page.mouse.down();
+    const seen = [await page.locator("#readout").textContent()];
+    for (let i = 1; i <= 20; i++) {
+      await page.mouse.move(...at([0, 1].map((k) => from[k] + ((to[k] - from[k]) * i) / 20)));
+      seen.push(await page.locator("#readout").textContent());
+    }
+    await page.mouse.up();
+    return [...new Set(seen)];
+  };
+  const down = ["100%", "75%", "50%", "25%", "5%", "0%"];
+  // Up is more pressure, so less patience. The banner of a shared link goes away mid-drag.
+  expect(await drag("/pt/paciencia/50/?s=1&d=cooker", [0.5, 0.86], [0.5, 0.45])).toEqual(down);
+  await expect(page.locator("#meter")).toHaveAttribute("aria-orientation", "vertical");
+  expect(await drag("/pt/carisma/50/?s=1&d=mask", [0.6, 0.5], [0.2, 0.5])).toEqual(down);
+});
+
+test("show mode on a phone on its side keeps the title and the phrase on screen", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  for (const path of ["/pt/25/?t=newspaper", "/pt/paciencia/25/?t=desktop", "/pt/carisma/25/?t=receipt"]) {
+    await open(page, path);
+    await page.locator("#show-btn").click();
+    await expect(page.locator("#card-title")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#phrase")).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("a level never shows the same phrase twice in a row", async ({ page }) => {
   await open(page, "/pt/50/");
   const options = texts("pt").levels[50];

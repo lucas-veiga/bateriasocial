@@ -1,5 +1,5 @@
 import { DEFAULT_THEME, LEVELS, LOOKS, SOS, THEMES, THEME_IDS, TIER_COLORS, phraseIndex, tier } from "./shared.js";
-import { LOOK_RANGE, lookSvg } from "./looks.js";
+import { LOOK_DRAG, lookSvg } from "./looks.js";
 import { initEggs, isIntrovertDay } from "./eggs.js";
 
 const app = window.__APP__;
@@ -87,7 +87,10 @@ function render() {
   for (const b of document.querySelectorAll(".theme-chip")) {
     b.setAttribute("aria-pressed", String(b.dataset.themeId === theme));
   }
-  if (look) root.dataset.look = look;
+  if (look) {
+    root.dataset.look = look;
+    meter.setAttribute("aria-orientation", LOOK_DRAG[look].axis === "y" ? "vertical" : "horizontal");
+  }
   for (const b of document.querySelectorAll(".looks button")) {
     b.setAttribute("aria-pressed", String(b.dataset.look === look));
   }
@@ -141,12 +144,13 @@ $("meter").addEventListener("keydown", (e) => {
   if (e.key === "Home") setLevel(LEVELS.at(-1));
   if (e.key === "End") setLevel(LEVELS[0]);
 });
-// Tap or drag on the battery: pick the level nearest to the pointer.
+// Tap or drag on the battery or drawing: pick the level nearest to the pointer.
 const meter = $("meter");
-const pick = (e) => {
-  const r = meter.querySelector(".battery, .drawing").getBoundingClientRect();
-  const [zero, full] = look ? LOOK_RANGE[look] : [0, 1]; // where 0% and 100% are, across the drawing
-  const pct = Math.min(100, Math.max(0, (((e.clientX - r.left) / r.width - zero) / (full - zero)) * 100));
+const meterBox = () => meter.querySelector(".battery, .drawing").getBoundingClientRect();
+const pick = (e, r) => {
+  const { axis, zero, full } = look ? LOOK_DRAG[look] : { axis: "x", zero: 0, full: 1 };
+  const at = axis === "y" ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+  const pct = Math.min(100, Math.max(0, ((at - zero) / (full - zero)) * 100));
   const near = LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a));
   setLevel(near);
   return near;
@@ -154,10 +158,19 @@ const pick = (e) => {
 meter.addEventListener("pointerdown", (e) => {
   if (root.classList.contains("showing")) return;
   const before = level;
-  if (pick(e) === before && before === LEVELS[0]) eggs?.onEdge();
-  const move = (ev) => pick(ev);
+  // One box for the whole drag: the first touch may hide the "shared with you" banner,
+  // which moves the meter under the finger.
+  const box = meterBox();
+  if (pick(e, box) === before && before === LEVELS[0]) eggs?.onEdge();
+  const move = (ev) => pick(ev, box);
   meter.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", () => meter.removeEventListener("pointermove", move), { once: true });
+  // Keep following outside the meter; stop on release or when the touch turns into a scroll.
+  meter.setPointerCapture?.(e.pointerId);
+  const stop = () => {
+    meter.removeEventListener("pointermove", move);
+    for (const ev of ["pointerup", "pointercancel"]) window.removeEventListener(ev, stop);
+  };
+  for (const ev of ["pointerup", "pointercancel"]) window.addEventListener(ev, stop);
 });
 for (const a of document.querySelectorAll(".step")) {
   a.addEventListener("click", (e) => {
@@ -221,8 +234,26 @@ document.querySelector(".lang nav").addEventListener("click", (e) => {
 
 // ---------- show mode: full screen, screen kept awake ----------
 let wakeLock = null;
+// Themes add their own frames and labels, so a card can be taller than a phone on its
+// side: shrink it just enough for the phrase to stay on screen.
+function fitShow() {
+  const card = document.querySelector(".card");
+  card.style.zoom = "";
+  if (!root.classList.contains("showing")) return;
+  // What the page keeps for itself: the stage's padding and, on Windows XP, the taskbar.
+  const px = (el, side) => parseFloat(getComputedStyle(el)[side]);
+  const stage = card.parentElement;
+  const room = innerHeight - px(stage, "paddingTop") - px(stage, "paddingBottom") - px(document.body, "paddingBottom");
+  for (let zoom = 1; zoom > 0.4 && card.getBoundingClientRect().height > room;) {
+    zoom -= 0.05;
+    card.style.zoom = zoom;
+  }
+}
+window.addEventListener("resize", fitShow);
+document.fonts?.ready.then(fitShow);
 async function enterShow() {
   root.classList.add("showing");
+  fitShow();
   $("theme-btn").setAttribute("aria-expanded", "false");
   panel.hidden = true;
   try { await document.documentElement.requestFullscreen?.({ navigationUI: "hide" }); } catch {}
@@ -230,6 +261,7 @@ async function enterShow() {
 }
 function exitShow() {
   root.classList.remove("showing");
+  fitShow();
   maybeShowUpdate();
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   wakeLock?.release?.().catch(() => {});

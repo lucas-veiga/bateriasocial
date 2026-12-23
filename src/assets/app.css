@@ -105,6 +105,8 @@ html[data-level="0"] .fill { width: 0; }
 
 /* The other meters are drawings (src/assets/looks.js), in the theme's colors. */
 .drawing { position: relative; flex: 1; min-width: 0; }
+/* Dragged up and down: the page must not scroll instead. */
+html[data-look="cooker"] .meter { touch-action: none; cursor: ns-resize; }
 .drawing svg { display: block; width: 100%; height: auto; overflow: visible; }
 .spark { transform-box: fill-box; transform-origin: center; animation: spark .5s steps(2) infinite; }
 .steam { animation: steam 1.6s ease-in-out infinite; }
@@ -200,6 +202,14 @@ html.showing .card { max-width: min(96vw, 1100px); padding: 2rem 1.5rem; gap: 1.
 html.showing .meter { max-width: 900px; }
 html.showing .readout { font-size: clamp(4rem, 22vw, 11rem); }
 html.showing .phrase { font-size: clamp(1.5rem, 6vw, 3rem); }
+/* A phone on its side: size everything by the height, so the phrase stays on screen. */
+@media (orientation: landscape) {
+  html.showing .stage { padding-block: 8px; }
+  html.showing .card { padding: 3svh 1.5rem; gap: 2svh; }
+  html.showing .meter { max-width: min(900px, 90svh); }
+  html.showing .readout { font-size: min(11rem, 22vw, 22svh); }
+  html.showing .phrase { font-size: min(3rem, 6vw, 7svh); max-width: none; min-height: 0; }
+}
 html.showing .show-hint {
   display: block; position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); left: 0; right: 0; margin: 0; z-index: 2;
   text-align: center; font-weight: 800; font-family: "Nunito", system-ui, sans-serif; color: var(--ink); opacity: 0; animation: hint 3.5s ease forwards;
@@ -263,6 +273,8 @@ html[data-theme="desktop"] .card { padding: 0 0 1.4rem; border-radius: 9px 9px 4
 html[data-theme="desktop"] .card-head { justify-content: space-between; padding: .45rem .5rem .45rem .8rem; background: linear-gradient(180deg, #3d95ff 0%, #0a58ca 45%, #0842a8 100%); }
 html[data-theme="desktop"] .card-title { color: #fff; font-size: 1.05rem; font-weight: 700; text-shadow: 1px 1px #0a246a; }
 html[data-theme="desktop"] .card-title::before { content: "🔋 "; }
+html[data-theme="desktop"][data-look] .card-title::before { content: "⚙️ "; }
+html[data-theme="desktop"].showing .stage { min-height: calc(100svh - 40px); }
 html[data-theme="desktop"] .win-btns { display: flex; gap: 3px; }
 html[data-theme="desktop"] .win-btns i { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; font-style: normal; font-weight: 900; color: #fff; background: linear-gradient(#5aa0ff, #1660d8); border: 2px solid #fff; border-radius: 4px; font-size: .9rem; }
 html[data-theme="desktop"] .win-btns i:last-child { background: linear-gradient(#f08a64, #d43c1a); }

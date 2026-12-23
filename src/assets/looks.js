@@ -5,8 +5,8 @@
 // Each drawing is a function of the level (any number from 0 to 100, so the page can
 // animate between levels) and of the theme's colors: `ink` (lines), `fill` (the
 // level's color), `hot` (what 0% burns with) and `paper` (the card behind).
-// The box is 480×240 and, where it moves sideways, 0% is on the left and 100% on the
-// right, so dragging across the drawing follows the pointer.
+// The box is 480×240. Where it moves sideways, 0% is on the left and 100% on the right,
+// so dragging follows the pointer (see LOOK_DRAG).
 
 const n = (v) => Math.round(v * 10) / 10;
 const mix = (a, b, k) => a + (b - a) * k;
@@ -103,21 +103,27 @@ function face(level, c) {
     + (level > 90 ? line("M100 62l-22-14M84 116H58M380 62l22-14M396 116h26", c.ink, 9) : "");
 }
 
-// The smiling mask slides off the tired face behind it, and ends up on the floor.
+// The smiling mask slides off the tired face behind it, to the left like every falling level.
 function mask(level, c) {
   const { ink, fill, paper } = c;
   const k = 1 - level / 100;
-  const dx = mix(0, 142, k), dy = mix(0, 22, k * k), turn = mix(0, 38, k), size = mix(1, 0.78, k);
+  const dx = mix(0, -180, k), dy = mix(0, 22, k * k), turn = mix(0, -38, k), size = mix(1, 0.78, k);
   const tired = faceParts(210, 0, { ink, fill: paper, paper });
   const smiling = `<path d="M116 34q94-34 188 0v78q0 92-94 122q-94-30-94-122z" fill="${paper}"/><path d="M116 34q94-34 188 0v78q0 92-94 122q-94-30-94-122z" fill="${fill}" fill-opacity=".5" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/>`
     + line("M146 88q22-26 44 0M230 88q22-26 44 0", ink, 9)
     + `<path d="M152 132q58 26 116 0q-6 62-58 62t-58-62z" fill="${ink}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`;
-  return `<g transform="translate(${n(mix(30, -50, k))} 0)">${tired}<g transform="translate(${n(dx * 1.35)} ${n(dy)}) rotate(${n(turn)} 210 130) translate(${n(210 * (1 - size))} ${n(130 * (1 - size))}) scale(${n(size * 100) / 100})">${smiling}</g></g>`;
+  return `<g transform="translate(${n(mix(30, 100, k))} 0)">${tired}<g transform="translate(${n(dx)} ${n(dy)}) rotate(${n(turn)} 210 130) translate(${n(210 * (1 - size))} ${n(130 * (1 - size))}) scale(${n(size * 100) / 100})">${smiling}</g></g>`;
 }
 
-// Where 0% and 100% fall across the box, as fractions of its width.
-export const LOOK_RANGE = {
-  fuse: [FUSE_START / 480, FUSE_END / 480], thermometer: [34 / 480, 346 / 480], cooker: [0.2, 0.8], face: [0.2, 0.8], mask: [0.2, 0.8],
+// Dragging follows what moves in the drawing: along which axis, and where 0% and 100%
+// fall in the box (fractions of its width or height). In the cooker the pressure rises
+// as patience runs out, so 0% is at the top.
+export const LOOK_DRAG = {
+  fuse: { axis: "x", zero: FUSE_START / 480, full: FUSE_END / 480 },
+  thermometer: { axis: "x", zero: 34 / 480, full: 346 / 480 },
+  cooker: { axis: "y", zero: 110 / 240, full: 206 / 240 },
+  face: { axis: "x", zero: 0.2, full: 0.8 },
+  mask: { axis: "x", zero: 0.2, full: 0.6 },
 };
 
 const DRAW = { fuse, thermometer, cooker, face, mask };
