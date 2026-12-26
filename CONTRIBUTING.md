@@ -40,7 +40,7 @@ The site speaks six languages (pt, en, es, fr, de, it), and most of it was writt
 
 - Every text lives in `src/i18n/<lang>.json`: the social battery at the top level, the other meters under `meters` (`patience`, `charisma`), and the easter eggs under `eggs` (each meter can override some of them in its own `eggs`).
 - Keep the meaning and the tone (short, funny, a bit dry) rather than translating word for word. Placeholders like `{level}`, `{n}` or `{time}` must stay as they are.
-- Level phrases also go on the share images: keep them about as long as the other languages' so they fit.
+- Each level has four phrases, picked at random. Links refer to them by position, so edit them in place instead of reordering; the first one is also the page's title. Keep them short: they are shown big.
 - A small PR is perfect, even for one line. If you'd rather not touch the code, open an issue with the page, the current text and your suggestion.
 
 ## Adding a language

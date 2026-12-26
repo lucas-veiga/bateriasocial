@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
+import { lookSvg } from "../src/assets/looks.js";
 import { THEMES, TIER_COLORS, tier } from "../src/shared.js";
 import { FONTS, fontFile } from "./fonts.js";
 
@@ -20,25 +21,27 @@ const h = (type, style, ...children) => ({ type, props: { style: { display: "fle
 const MONO = new Set(["power", "mecha", "terminal", "pocket"]);
 const pocketColor = (level) => (level > 50 ? "#30c048" : level > 20 ? "#f8b800" : "#f83800");
 
-export async function renderOg({ lang, theme, level, t }) {
+// No phrase in the image: a level has several, and the link's title shows the one shared.
+export async function renderOg({ lang, theme, level, look, t }) {
   const th = THEMES[theme];
   const o = th.og;
   const fill = o.fill ?? (theme === "pocket" ? pocketColor(level) : MONO.has(theme) ? o.accent : TIER_COLORS[tier(level)]);
   const pixel = theme === "pocket";
   const big = theme === "cdrom" ? 76 : { "Press Start 2P": 56, VT323: 120, Anton: 110, Bangers: 110, "Pirata One": 92, Orbitron: 92, Audiowide: 96 }[th.font] ?? 104;
-  const bodyFont = th.bodyFont ?? th.font;
   const headSize = pixel ? 26 : th.font === "VT323" ? 52 : theme === "pirate" ? 84 : theme === "wizard" || theme === "newspaper" ? 64 : 42;
-  const phraseSize = pixel ? 22 : th.font === "VT323" ? 48 : 38;
   const header = th.header(t, level, lang, th);
 
-  const battery = h("div", { alignItems: "center" },
+  const drawing = look
+    ? { type: "img", props: { width: 560, height: 280, src: `data:image/svg+xml;base64,${Buffer.from(lookSvg(look, level, { ink: o.ink, fill, hot: o.fill ?? TIER_COLORS.critical, paper: o.card })).toString("base64")}` } }
+    : null;
+  const battery = drawing ?? h("div", { alignItems: "center" },
     h("div", {
-      width: 700, height: 150, border: `${pixel ? 8 : 10}px ${theme === "receipt" ? "dashed" : "solid"} ${o.frame ?? o.border}`, borderRadius: Math.min(o.radius, 28),
+      width: 760, height: 210, border: `${pixel ? 8 : 10}px ${theme === "receipt" ? "dashed" : "solid"} ${o.frame ?? o.border}`, borderRadius: Math.min(o.radius, 28),
       padding: 10, backgroundColor: theme === "terminal" ? "#000" : "transparent",
     },
       h("div", { width: `${Math.max(level, 2)}%`, height: "100%", backgroundColor: fill, borderRadius: Math.min(o.radius, 16) }),
     ),
-    h("div", { width: 26, height: 64, backgroundColor: o.frame ?? o.border, borderRadius: "0 10px 10px 0" }),
+    h("div", { width: 28, height: 84, backgroundColor: o.frame ?? o.border, borderRadius: "0 10px 10px 0" }),
   );
 
   const win95 = o.titlebar === "95";
@@ -69,7 +72,6 @@ export async function renderOg({ lang, theme, level, t }) {
       o.titlebar ? null : h("div", { fontSize: headSize, fontWeight: 800, color: o.accent, letterSpacing: theme === "mecha" ? 6 : 0, textShadow: theme === "spooky" || theme === "synth" ? `0 0 24px ${o.accent}` : "none" }, header),
       battery,
       h("div", { fontSize: big, fontWeight: 900, lineHeight: 1, fontFamily: theme === "wizard" ? "Playfair Display" : th.font, color: theme === "pirate" ? o.accent : o.ink }, th.readout(level, lang, th)),
-      h("div", { fontSize: phraseSize, fontWeight: 800, textAlign: "center", maxWidth: 960, lineHeight: 1.25, fontFamily: bodyFont }, t.levels[level]),
     ),
     ...stripeBottom,
   );

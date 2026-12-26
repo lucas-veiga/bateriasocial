@@ -1,4 +1,5 @@
-import { DEFAULT_THEME, LEVELS, SOS, THEMES, THEME_IDS, TIER_COLORS, tier } from "./shared.js";
+import { DEFAULT_THEME, LEVELS, LOOKS, SOS, THEMES, THEME_IDS, TIER_COLORS, phraseIndex, tier } from "./shared.js";
+import { LOOK_DRAG, lookSvg } from "./looks.js";
 import { initEggs, isIntrovertDay } from "./eggs.js";
 
 const app = window.__APP__;
@@ -23,8 +24,43 @@ if (!levelInPath && !isShared) {
   if (LEVELS.includes(saved) && store.get(levelKey) !== null) level = saved;
   else if (app.meterId === "social" && isIntrovertDay(new Date())) level = 5; // World Introvert Day starts low
 }
+// How the meter is drawn: the sender's choice in a shared link, else your own.
+const looks = LOOKS[app.meterId];
+const lookKey = `look:${app.meterId}`;
+let look = [params.get("d"), store.get(lookKey)].find((l) => looks.includes(l)) ?? looks[0];
+
+// Which of the level's phrases is showing: a shared link pins it (?p=), otherwise one
+// is drawn on every arrival at a level, never the same twice in a row.
+const lastPhrase = {};
+function drawPhrase() {
+  const options = app.levels[level].map((_, i) => i).filter((i) => i !== lastPhrase[level]);
+  return (lastPhrase[level] = options[Math.floor(Math.random() * options.length)]);
+}
+let phrase = isShared ? phraseIndex(app, level, params.get("p")) : drawPhrase();
+const phraseText = () => app.levels[level][phrase];
 let eggs = null;
 store.set("lang", lang);
+
+// ---------- the drawing (patience and charisma) ----------
+// It slides from the level on screen to the new one, unless motion is reduced.
+const LOOK_COLORS = { ink: "var(--ink)", fill: "var(--fill)", hot: "var(--c-critical)", paper: "var(--paper)" };
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let drawn = null; // { look, level } on screen
+let frame = 0;
+function draw() {
+  if (!look || (drawn?.look === look && drawn.target === level)) return;
+  cancelAnimationFrame(frame);
+  const from = drawn?.look === look && !calm.matches ? drawn.level : level;
+  const start = performance.now();
+  drawn = { look, target: level, level: from };
+  const paint = (now) => {
+    const k = from === level ? 1 : Math.min(1, Math.max(0, now - start) / 350);
+    drawn.level = from + (level - from) * (1 - (1 - k) ** 3);
+    $("drawing").innerHTML = lookSvg(look, drawn.level, LOOK_COLORS);
+    if (k < 1) frame = requestAnimationFrame(paint);
+  };
+  paint(start);
+}
 
 // ---------- render ----------
 function render() {
@@ -37,11 +73,12 @@ function render() {
 
   $("card-title").textContent = theme === DEFAULT_THEME ? app.h1 : th.header(app, level, lang, th);
   $("readout").textContent = th.readout(level, lang, th);
-  $("phrase").textContent = app.levels[level];
+  $("phrase").textContent = phraseText();
+  draw();
 
   const meter = $("meter");
   meter.setAttribute("aria-valuenow", level);
-  meter.setAttribute("aria-valuetext", `${level}% — ${app.levels[level]}`);
+  meter.setAttribute("aria-valuetext", `${level}% — ${phraseText()}`);
   $("less").disabled = level === LEVELS.at(-1);
   $("more").disabled = level === LEVELS[0];
   for (const a of document.querySelectorAll(".step")) {
@@ -49,6 +86,13 @@ function render() {
   }
   for (const b of document.querySelectorAll(".theme-chip")) {
     b.setAttribute("aria-pressed", String(b.dataset.themeId === theme));
+  }
+  if (look) {
+    root.dataset.look = look;
+    meter.setAttribute("aria-orientation", LOOK_DRAG[look].axis === "y" ? "vertical" : "horizontal");
+  }
+  for (const b of document.querySelectorAll(".looks button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.look === look));
   }
   for (const a of document.querySelectorAll(".lang nav a")) {
     a.href = `${app.bases[a.hreflang]}${level}/`;
@@ -60,6 +104,7 @@ function setLevel(next, { user = true } = {}) {
   if (!LEVELS.includes(next) || next === level) return;
   const from = level;
   level = next;
+  phrase = drawPhrase();
   if (user) {
     store.set(levelKey, level);
     if (isShared) hideShared();
@@ -84,7 +129,10 @@ if (isShared) {
   $("shared-banner").hidden = false;
   const msg = (params.get("m") ?? "").trim().slice(0, 80);
   if (msg) { $("shared-msg").textContent = msg; $("shared-msg").hidden = false; }
-  $("mine-link").addEventListener("click", () => store.set("theme", theme));
+  $("mine-link").addEventListener("click", () => {
+    store.set("theme", theme);
+    if (look) store.set(lookKey, look);
+  });
 }
 
 // ---------- controls ----------
@@ -96,11 +144,13 @@ $("meter").addEventListener("keydown", (e) => {
   if (e.key === "Home") setLevel(LEVELS.at(-1));
   if (e.key === "End") setLevel(LEVELS[0]);
 });
-// Tap or drag on the battery: pick the level nearest to the pointer.
+// Tap or drag on the battery or drawing: pick the level nearest to the pointer.
 const meter = $("meter");
-const pick = (e) => {
-  const r = meter.querySelector(".battery").getBoundingClientRect();
-  const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+const meterBox = () => meter.querySelector(".battery, .drawing").getBoundingClientRect();
+const pick = (e, r) => {
+  const { axis, zero, full } = look ? LOOK_DRAG[look] : { axis: "x", zero: 0, full: 1 };
+  const at = axis === "y" ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+  const pct = Math.min(100, Math.max(0, ((at - zero) / (full - zero)) * 100));
   const near = LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a));
   setLevel(near);
   return near;
@@ -108,10 +158,19 @@ const pick = (e) => {
 meter.addEventListener("pointerdown", (e) => {
   if (root.classList.contains("showing")) return;
   const before = level;
-  if (pick(e) === before && before === LEVELS[0]) eggs?.onEdge();
-  const move = (ev) => pick(ev);
+  // One box for the whole drag: the first touch may hide the "shared with you" banner,
+  // which moves the meter under the finger.
+  const box = meterBox();
+  if (pick(e, box) === before && before === LEVELS[0]) eggs?.onEdge();
+  const move = (ev) => pick(ev, box);
   meter.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", () => meter.removeEventListener("pointermove", move), { once: true });
+  // Keep following outside the meter; stop on release or when the touch turns into a scroll.
+  meter.setPointerCapture?.(e.pointerId);
+  const stop = () => {
+    meter.removeEventListener("pointermove", move);
+    for (const ev of ["pointerup", "pointercancel"]) window.removeEventListener(ev, stop);
+  };
+  for (const ev of ["pointerup", "pointercancel"]) window.addEventListener(ev, stop);
 });
 for (const a of document.querySelectorAll(".step")) {
   a.addEventListener("click", (e) => {
@@ -153,6 +212,16 @@ function setTheme(id) {
   render();
   eggs?.onTheme(from, theme);
 }
+// ---------- drawings ----------
+document.querySelector(".looks")?.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  look = b.dataset.look;
+  store.set(lookKey, look);
+  // Like the theme: a shared link pins the sender's drawing until you pick your own.
+  if (sharedVisible) { hideShared(); history.replaceState(null, "", `${base}${level}/`); }
+  render();
+});
 // Shortcut for the curious: T cycles themes.
 document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() !== "t" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input")) return;
@@ -165,8 +234,26 @@ document.querySelector(".lang nav").addEventListener("click", (e) => {
 
 // ---------- show mode: full screen, screen kept awake ----------
 let wakeLock = null;
+// Themes add their own frames and labels, so a card can be taller than a phone on its
+// side: shrink it just enough for the phrase to stay on screen.
+function fitShow() {
+  const card = document.querySelector(".card");
+  card.style.zoom = "";
+  if (!root.classList.contains("showing")) return;
+  // What the page keeps for itself: the stage's padding and, on Windows XP, the taskbar.
+  const px = (el, side) => parseFloat(getComputedStyle(el)[side]);
+  const stage = card.parentElement;
+  const room = innerHeight - px(stage, "paddingTop") - px(stage, "paddingBottom") - px(document.body, "paddingBottom");
+  for (let zoom = 1; zoom > 0.4 && card.getBoundingClientRect().height > room;) {
+    zoom -= 0.05;
+    card.style.zoom = zoom;
+  }
+}
+window.addEventListener("resize", fitShow);
+document.fonts?.ready.then(fitShow);
 async function enterShow() {
   root.classList.add("showing");
+  fitShow();
   $("theme-btn").setAttribute("aria-expanded", "false");
   panel.hidden = true;
   try { await document.documentElement.requestFullscreen?.({ navigationUI: "hide" }); } catch {}
@@ -174,6 +261,7 @@ async function enterShow() {
 }
 function exitShow() {
   root.classList.remove("showing");
+  fitShow();
   maybeShowUpdate();
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   wakeLock?.release?.().catch(() => {});
@@ -200,9 +288,11 @@ function toast(text) {
 $("share-btn").addEventListener("click", async () => {
   const msg = $("msg").value.trim().slice(0, 80);
   const q = new URLSearchParams({ s: "1", t: theme });
+  if (look && look !== looks[0]) q.set("d", look);
+  if (phrase) q.set("p", phrase);
   if (msg) q.set("m", msg);
   const url = `${location.origin}${base}${level}/?${q}`;
-  const text = `${app.siteName}: ${level}% — ${app.levels[level]}${msg ? `\n“${msg}”` : ""}`;
+  const text = `${app.siteName}: ${level}% — ${phraseText()}${msg ? `\n“${msg}”` : ""}`;
   const mobile = matchMedia("(pointer: coarse)").matches;
   if (navigator.share && mobile) {
     try { await navigator.share({ title: app.siteName, text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -245,6 +335,7 @@ $("ios-hint-close").addEventListener("click", (e) => {
 eggs = initEggs({
   app, root, $, store, toast, THEMES, LEVELS, SOS,
   getLevel: () => level, getTheme: () => theme, setLevel, rerender: () => render(),
+  lookIcon: (l) => (look ? { key: look, svg: lookSvg(look, l, { ink: "#1d1d1f", fill: TIER_COLORS[tier(l)], hot: TIER_COLORS.critical, paper: "#fff" }) } : null),
   tierColor: (l) => TIER_COLORS[tier(l)],
 });
 render();

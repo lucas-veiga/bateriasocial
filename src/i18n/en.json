@@ -7,12 +7,42 @@
   "h1": "My social battery",
   "levelTitle": "Social battery at {level}%",
   "levels": {
-    "100": "Fully charged. Invite me to everything.",
-    "75": "Up for plans. Just not karaoke.",
-    "50": "Only with people I already know.",
-    "25": "I'm here, but please don't start a conversation.",
-    "5": "Low battery. Leaving soon, without saying goodbye.",
-    "0": "Shut down. Try again tomorrow."
+    "0": [
+      "Shut down. Try again tomorrow.",
+      "My body stayed. The rest has left.",
+      "Out of coverage area.",
+      "It's not you. It's everyone."
+    ],
+    "5": [
+      "Low battery. Leaving soon, without saying goodbye.",
+      "If I vanish, it was on purpose.",
+      "I've already said goodbye to everyone, in my head.",
+      "Only talking to the dog from now on."
+    ],
+    "25": [
+      "I'm here, but please don't start a conversation.",
+      "I'm nodding. That counts as a conversation.",
+      "I already know where the exit is.",
+      "On silent. I vibrate, but I don't ring."
+    ],
+    "50": [
+      "Only with people I already know.",
+      "Half charged. Small table, good talk.",
+      "I'll go if there's a chair.",
+      "Coffee, yes. Party, no."
+    ],
+    "75": [
+      "Up for plans. Just not karaoke.",
+      "I'll come, but I already know when I'm leaving.",
+      "Invite me. With advance notice.",
+      "I'm in. Just keep the microphone away."
+    ],
+    "100": [
+      "Fully charged. Invite me to everything.",
+      "I'm opening and closing the party tonight.",
+      "Let's go. I didn't even ask where.",
+      "I'll chat with strangers in line."
+    ]
   },
   "ui": {
     "theme": "Theme",
@@ -121,6 +151,14 @@
     "patience": "Patience",
     "charisma": "Charisma"
   },
+  "looks": {
+    "label": "Drawing",
+    "fuse": "Fuse",
+    "thermometer": "Thermometer",
+    "cooker": "Pressure cooker",
+    "face": "Face",
+    "mask": "Mask"
+  },
   "meters": {
     "patience": {
       "slug": "patience",
@@ -131,12 +169,42 @@
       "description": "A useless (but very honest) meter. Pick your patience level, turn your phone to someone or send the link.",
       "levelTitle": "Patience at {level}%",
       "levels": {
-        "100": "Patience of a monk. Explain it again, slowly.",
-        "75": "All good. I can take a few more questions.",
-        "50": "Deep breaths. Get to the point.",
-        "25": "Counting to ten. I'm at eight.",
-        "5": "Hanging by a thread. Don't ask if I'm okay.",
-        "0": "Done. No. Just no."
+        "0": [
+          "Done. No. Just no.",
+          "Come back tomorrow. Or later. Or don't.",
+          "The answer is no. What was the question?",
+          "Out of stock. No restock date."
+        ],
+        "5": [
+          "Hanging by a thread. Don't ask if I'm okay.",
+          "One more “real quick” and I'll blow.",
+          "Caution: contents under pressure.",
+          "Choose your next words carefully."
+        ],
+        "25": [
+          "Counting to ten. I'm at eight.",
+          "“Just a quick question” is already too much.",
+          "This meeting could have been an email.",
+          "My left eye has started twitching."
+        ],
+        "50": [
+          "Deep breaths. Get to the point.",
+          "One sentence, please.",
+          "Voice messages at 2x speed only.",
+          "Still holding. Don't test it."
+        ],
+        "75": [
+          "All good. I can take a few more questions.",
+          "Ask away. Twice, even.",
+          "Still listening to three-minute voice messages.",
+          "Breathe, smile, carry on."
+        ],
+        "100": [
+          "Patience of a monk. Explain it again, slowly.",
+          "Running late? I'll wait with a smile.",
+          "I'll explain it as many times as you need.",
+          "Not even the DMV could shake me today."
+        ]
       },
       "meter": "Patience level",
       "sharedWithYou": "Someone shared their patience level with you",
@@ -168,7 +236,8 @@
         "news0": "BREAKING: person loses patience live on air",
         "signature": "— sent from my last drop of patience",
         "sos": "🆘 SOS received. Send silence, a snack and no repeated questions.",
-        "tooMuch": "{n}% doesn't exist. Nobody has that much patience."
+        "tooMuch": "{n}% doesn't exist. Nobody has that much patience.",
+        "pop": "💥 Pop! It burst. We swapped in a new one."
       }
     },
     "charisma": {
@@ -180,12 +249,42 @@
       "description": "A useless (but very honest) meter. Show how much of your friendly self is still switched on: turn your phone to someone or send the link.",
       "levelTitle": "Charisma at {level}%",
       "levels": {
-        "100": "Fully charming. Smiles, jokes and follow-up questions.",
-        "75": "Friendly mode on. I might even start a conversation.",
-        "50": "Polite, but no show.",
-        "25": "Short answers. It's not you, it's the battery.",
-        "5": "Monosyllables. “Mhm.” “Yeah.” “Sure.”",
-        "0": "Persona switched off. A blank face doesn't mean I'm mad, just tired."
+        "0": [
+          "Persona switched off. A blank face doesn't mean I'm mad, just tired.",
+          "Nothing's wrong. This is just my face.",
+          "Friendly mode left without a message.",
+          "I like you. I just haven't told my face."
+        ],
+        "5": [
+          "Monosyllables. “Mhm.” “Yeah.” “Sure.”",
+          "My face has stopped keeping up. Sorry.",
+          "A thumbs up is all I've got.",
+          "Today's last smile is already gone."
+        ],
+        "25": [
+          "Short answers. It's not you, it's the battery.",
+          "That “haha” was typed with a straight face.",
+          "Smile loading… this may take a while.",
+          "It looks cold. It's just power saving."
+        ],
+        "50": [
+          "Polite, but no show.",
+          "Elevator smile.",
+          "“Oh, nice” is my maximum right now.",
+          "Friendliness on the basic plan, no extras."
+        ],
+        "75": [
+          "Friendly mode on. I might even start a conversation.",
+          "Genuine smile, for a limited time.",
+          "I laugh at jokes. The good ones.",
+          "I'll ask about your weekend and listen to the answer."
+        ],
+        "100": [
+          "Fully charming. Smiles, jokes and follow-up questions.",
+          "I'd compliment your passport photo today.",
+          "Laughing even at the bad jokes.",
+          "I remember your name and your dog's."
+        ]
       },
       "meter": "Charisma level",
       "sharedWithYou": "Someone shared their charisma level with you",
@@ -217,7 +316,8 @@
         "news0": "BREAKING: person seen with a straight face; sources say they're just tired",
         "signature": "— sent without emoji, persona switched off",
         "sos": "🆘 SOS received. Accept short answers and don't ask for smiles.",
-        "tooMuch": "{n}% doesn't exist. Nobody is that charming."
+        "tooMuch": "{n}% doesn't exist. Nobody is that charming.",
+        "pop": "💥 Pop! It burst. We swapped in a new one."
       }
     }
   },

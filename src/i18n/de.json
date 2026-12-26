@@ -7,12 +7,42 @@
   "h1": "Meine soziale Batterie",
   "levelTitle": "Soziale Batterie bei {level} %",
   "levels": {
-    "100": "Voll geladen. Ladet mich zu allem ein.",
-    "75": "Bin dabei. Nur kein Karaoke.",
-    "50": "Nur mit Leuten, die ich schon kenne.",
-    "25": "Ich bin da, aber bitte kein Smalltalk.",
-    "5": "Akku schwach. Ich verschwinde gleich ohne Tschüss.",
-    "0": "Ausgeschaltet. Versuch's morgen wieder."
+    "0": [
+      "Ausgeschaltet. Versuch's morgen wieder.",
+      "Der Körper ist noch da. Der Rest ist weg.",
+      "Kein Netz.",
+      "Es liegt nicht an dir. Es liegt an allen."
+    ],
+    "5": [
+      "Akku schwach. Ich verschwinde gleich ohne Tschüss.",
+      "Wenn ich verschwinde, war es Absicht.",
+      "Im Kopf hab ich mich schon verabschiedet.",
+      "Ab jetzt rede ich nur noch mit dem Hund."
+    ],
+    "25": [
+      "Ich bin da, aber bitte kein Smalltalk.",
+      "Ich nicke. Das zählt als Gespräch.",
+      "Ich weiß schon, wo der Ausgang ist.",
+      "Lautlos. Ich vibriere, aber ich klingle nicht."
+    ],
+    "50": [
+      "Nur mit Leuten, die ich schon kenne.",
+      "Halb geladen. Kleiner Tisch, gutes Gespräch.",
+      "Ich komme, wenn es einen Stuhl gibt.",
+      "Kaffee ja. Party nein."
+    ],
+    "75": [
+      "Bin dabei. Nur kein Karaoke.",
+      "Ich komme, weiß aber schon, wann ich gehe.",
+      "Ladet mich ein. Mit Vorankündigung.",
+      "Bin dabei. Nur ohne Mikrofon."
+    ],
+    "100": [
+      "Voll geladen. Ladet mich zu allem ein.",
+      "Heute eröffne und beende ich die Party.",
+      "Los geht’s. Ich hab nicht mal gefragt, wohin.",
+      "Ich quatsche sogar in der Warteschlange."
+    ]
   },
   "ui": {
     "theme": "Design",
@@ -121,6 +151,14 @@
     "patience": "Geduld",
     "charisma": "Charisma"
   },
+  "looks": {
+    "label": "Zeichnung",
+    "fuse": "Lunte",
+    "thermometer": "Thermometer",
+    "cooker": "Schnellkochtopf",
+    "face": "Gesicht",
+    "mask": "Maske"
+  },
   "meters": {
     "patience": {
       "slug": "geduld",
@@ -131,12 +169,42 @@
       "description": "Eine nutzlose (aber sehr ehrliche) Anzeige. Wähle deinen Geduldsstand, dreh dein Handy zu jemandem oder schick den Link.",
       "levelTitle": "Geduld bei {level} %",
       "levels": {
-        "100": "Geduld eines Mönchs. Erklär’s ruhig nochmal.",
-        "75": "Alles gut. Ein paar Fragen gehen noch.",
-        "50": "Tief durchatmen. Komm zum Punkt.",
-        "25": "Ich zähle bis zehn. Bin bei acht.",
-        "5": "Am seidenen Faden. Frag nicht, ob alles okay ist.",
-        "0": "Aus. Nein. Einfach nein."
+        "0": [
+          "Aus. Nein. Einfach nein.",
+          "Komm morgen wieder. Oder später. Oder gar nicht.",
+          "Die Antwort ist nein. Was war die Frage?",
+          "Ausverkauft. Nachschub nicht in Sicht."
+        ],
+        "5": [
+          "Am seidenen Faden. Frag nicht, ob alles okay ist.",
+          "Noch ein „nur ganz kurz“ und ich platze.",
+          "Vorsicht: Inhalt steht unter Druck.",
+          "Wähl deine nächsten Worte gut."
+        ],
+        "25": [
+          "Ich zähle bis zehn. Bin bei acht.",
+          "„Nur eine kurze Frage“ ist schon zu viel.",
+          "Dieses Meeting hätte eine E-Mail sein können.",
+          "Mein linkes Auge zuckt schon."
+        ],
+        "50": [
+          "Tief durchatmen. Komm zum Punkt.",
+          "In einem Satz, bitte.",
+          "Sprachnachrichten nur in 2x.",
+          "Es hält noch. Teste es nicht."
+        ],
+        "75": [
+          "Alles gut. Ein paar Fragen gehen noch.",
+          "Frag ruhig. Auch zweimal.",
+          "Ich höre noch Sprachnachrichten von drei Minuten.",
+          "Atmen, lächeln, weitermachen."
+        ],
+        "100": [
+          "Geduld eines Mönchs. Erklär’s ruhig nochmal.",
+          "Zu spät? Ich warte mit einem Lächeln.",
+          "Ich erklär’s, so oft du willst.",
+          "Heute bringt mich nicht mal das Amt aus der Ruhe."
+        ]
       },
       "meter": "Geduldsstand",
       "sharedWithYou": "Jemand hat seinen Geduldsstand mit dir geteilt",
@@ -168,7 +236,8 @@
         "news0": "EILMELDUNG: Person verliert live die Geduld",
         "signature": "— gesendet mit meinem letzten Tropfen Geduld",
         "sos": "🆘 Hilferuf empfangen. Schick Stille, einen Snack und keine wiederholten Fragen.",
-        "tooMuch": "{n} % gibt es nicht. So viel Geduld hat niemand."
+        "tooMuch": "{n} % gibt es nicht. So viel Geduld hat niemand.",
+        "pop": "💥 Peng! Geplatzt. Wir haben Ersatz geholt."
       }
     },
     "charisma": {
@@ -180,12 +249,42 @@
       "description": "Eine nutzlose (aber sehr ehrliche) Anzeige. Zeig, wie viel deiner freundlichen Seite noch eingeschaltet ist: dreh dein Handy zu jemandem oder schick den Link.",
       "levelTitle": "Charisma bei {level} %",
       "levels": {
-        "100": "Volle Freundlichkeit. Lächeln, Witze und Gegenfragen.",
-        "75": "Freundlicher Modus an. Ich fange sogar Gespräche an.",
-        "50": "Höflich, aber ohne Show.",
-        "25": "Kurze Antworten. Liegt nicht an dir, sondern am Akku.",
-        "5": "Einsilbig. „Mhm.“ „Ja.“ „Okay.“",
-        "0": "Charme-Modus aus. Ernstes Gesicht = müde, nicht sauer."
+        "0": [
+          "Charme-Modus aus. Ernstes Gesicht = müde, nicht sauer.",
+          "Alles gut. Das ist einfach mein Gesicht.",
+          "Der Charme-Modus ist gegangen, ohne Nachricht.",
+          "Ich mag dich. Mein Gesicht weiß es nur nicht."
+        ],
+        "5": [
+          "Einsilbig. „Mhm.“ „Ja.“ „Okay.“",
+          "Mein Gesicht kommt nicht mehr mit. Sorry.",
+          "Ein Daumen hoch ist alles, was ich habe.",
+          "Das letzte Lächeln für heute ist schon weg."
+        ],
+        "25": [
+          "Kurze Antworten. Liegt nicht an dir, sondern am Akku.",
+          "Das „haha“ kam ohne jede Miene.",
+          "Lächeln lädt… das kann dauern.",
+          "Wirkt kühl. Ist nur der Energiesparmodus."
+        ],
+        "50": [
+          "Höflich, aber ohne Show.",
+          "Fahrstuhl-Lächeln.",
+          "„Ach, schön“ ist gerade mein Maximum.",
+          "Freundlichkeit im Basistarif, ohne Extras."
+        ],
+        "75": [
+          "Freundlicher Modus an. Ich fange sogar Gespräche an.",
+          "Echtes Lächeln, nur für kurze Zeit.",
+          "Ich lache über Witze. Über gute.",
+          "Ich frage nach deinem Wochenende und höre sogar zu."
+        ],
+        "100": [
+          "Volle Freundlichkeit. Lächeln, Witze und Gegenfragen.",
+          "Heute lobe ich sogar dein Passfoto.",
+          "Ich lache sogar über schlechte Witze.",
+          "Ich weiß deinen Namen und den deines Hundes."
+        ]
       },
       "meter": "Charisma-Stand",
       "sharedWithYou": "Jemand hat seinen Charisma-Stand mit dir geteilt",
@@ -217,7 +316,8 @@
         "news0": "EILMELDUNG: Person mit ernstem Gesicht gesichtet; Quellen sagen, sie ist nur müde",
         "signature": "— gesendet ohne Emoji, Charme-Modus aus",
         "sos": "🆘 Hilferuf empfangen. Kurze Antworten akzeptieren, kein Lächeln verlangen.",
-        "tooMuch": "{n} % gibt es nicht. So charmant ist niemand."
+        "tooMuch": "{n} % gibt es nicht. So charmant ist niemand.",
+        "pop": "💥 Peng! Geplatzt. Wir haben Ersatz geholt."
       }
     }
   },

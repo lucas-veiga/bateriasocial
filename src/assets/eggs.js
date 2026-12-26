@@ -18,7 +18,7 @@ const birthdayAge = (d) => (d.getMonth() === 11 && d.getDate() === 21 ? d.getFul
 const REPO = "https://github.com/lucas-veiga/bateriasocial";
 
 export function initEggs(ctx) {
-  const { app, root, $, store, toast, THEMES, LEVELS, SOS, getLevel, getTheme, setLevel, rerender, tierColor } = ctx;
+  const { app, root, $, store, toast, THEMES, LEVELS, SOS, getLevel, getTheme, setLevel, rerender, tierColor, lookIcon } = ctx;
   const E = app.eggs;
   const now = () => new Date();
   const showing = () => root.classList.contains("showing");
@@ -170,11 +170,13 @@ export function initEggs(ctx) {
   const icon = document.querySelector('link[rel="icon"]');
   let iconLevel = null;
   function favicon(level) {
-    if (!icon || level === iconLevel) return;
-    iconLevel = level;
+    const drawing = lookIcon(level);
+    const key = `${drawing?.key ?? ""}${level}`;
+    if (!icon || key === iconLevel) return;
+    iconLevel = key;
     const w = Math.max(1, Math.round((level / 100) * 40));
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="16" width="50" height="32" rx="6" fill="#fff" stroke="#1d1d1f" stroke-width="5"/><rect x="56" y="25" width="6" height="14" rx="2" fill="#1d1d1f"/><rect x="9" y="21" width="${w}" height="22" rx="3" fill="${tierColor(level)}"/></svg>`;
-    icon.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    icon.href = `data:image/svg+xml,${encodeURIComponent(drawing?.svg ?? svg)}`;
   }
 
   // ---------- battery saver: 2 minutes idle at 5% ----------
@@ -475,7 +477,7 @@ export function initEggs(ctx) {
     vibe([80, 30, 30]);
   }
   function confetti(colors) {
-    const r = meter.querySelector(".battery").getBoundingClientRect();
+    const r = meter.querySelector(".battery, .drawing").getBoundingClientRect();
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) {
       for (let i = 0; i < 40; i++) {
