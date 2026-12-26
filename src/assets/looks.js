@@ -43,7 +43,7 @@ function blanket(top, attrs) {
 const HEM_ZERO = 96, HEM_FULL = 206;
 function cocoon(level, { ink, fill, paper }) {
   const cloth = `fill="${fill}" stroke="${ink}" stroke-width="9" stroke-linejoin="round"`;
-  const folds = line("M146 150Q236 194 334 126M154 190Q246 222 330 170", paper, 7, 'opacity=".7"');
+  const folds = line("M146 154Q236 194 332 142M154 190Q246 222 330 170", paper, 7, 'opacity=".7"');
   if (level < 15) {
     const open = clamp(level / 5);
     return blanket(BLANKET_TOP, cloth) + folds
@@ -60,6 +60,9 @@ function cocoon(level, { ink, fill, paper }) {
   const eye = (x) => `<ellipse cx="${x}" cy="82" rx="8" ry="${n(mix(11, 4, lids))}" fill="${ink}"/>` + (lids > 0.2 ? line(`M${x - 13} ${n(mix(70, 77, lids))}h26`, ink, 6) : "");
   const arm = (s) => line(`M${240 + s * 62} 168Q${240 + s * 112} 150 ${240 + s * 126} ${n(mix(150, 66, cheer))}`, ink, 34)
     + line(`M${240 + s * 62} 168Q${240 + s * 112} 150 ${240 + s * 126} ${n(mix(150, 66, cheer))}`, paper, 17);
+  // With the arms down, both hands hold the hem, pulling the blanket up.
+  const hem = mix(HEM_ZERO, HEM_FULL, p);
+  const fist = (s) => `<g transform="translate(${240 + s * 62} ${n(hem + 6)})"><rect x="-20" y="-15" width="40" height="31" rx="14" fill="${paper}" stroke="${ink}" stroke-width="7"/>${line("M-6 2v10M6 2v10", ink, 5)}</g>`;
   return (hood > 0 ? blanket(mix(HEM_FULL, BLANKET_TOP, hood), cloth) : "")
     + (cheer > 0 ? arm(-1) + arm(1) : "")
     + `<path d="M162 220V190q0-46 50-46h56q50 0 50 46v30z" fill="${paper}" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/>`
@@ -70,7 +73,8 @@ function cocoon(level, { ink, fill, paper }) {
       ? `<path d="M214 100H266Q262 128 240 128T214 100z" fill="${ink}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`
       : line(mouth(240, 108, 18, smile), ink, 7))
     + (cheer > 0.5 ? line("M76 60L56 50M88 30L76 12M404 60l20-10M392 30l12-18", ink, 8) : "")
-    + blanket(mix(HEM_ZERO, HEM_FULL, p), cloth) + (level < 45 ? folds : "");
+    + blanket(hem, cloth) + (level < 45 ? folds : "")
+    + (cheer > 0 ? "" : fist(-1) + fist(1));
 }
 
 // ---------- patience ----------
