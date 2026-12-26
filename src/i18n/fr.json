@@ -45,6 +45,7 @@
     ]
   },
   "ui": {
+    "shuffle": "Une autre phrase",
     "theme": "Thème",
     "language": "Langue",
     "show": "Montrer",
@@ -153,6 +154,8 @@
   },
   "looks": {
     "label": "Dessin",
+    "battery": "Batterie",
+    "cocoon": "Cocon",
     "fuse": "Mèche",
     "thermometer": "Thermomètre",
     "cooker": "Cocotte-minute",

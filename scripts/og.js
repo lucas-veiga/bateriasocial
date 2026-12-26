@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import { lookSvg } from "../src/assets/looks.js";
-import { THEMES, TIER_COLORS, tier } from "../src/shared.js";
+import { BATTERY, THEMES, TIER_COLORS, tier } from "../src/shared.js";
 import { FONTS, fontFile } from "./fonts.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,7 +31,7 @@ export async function renderOg({ lang, theme, level, look, t }) {
   const headSize = pixel ? 26 : th.font === "VT323" ? 52 : theme === "pirate" ? 84 : theme === "wizard" || theme === "newspaper" ? 64 : 42;
   const header = th.header(t, level, lang, th);
 
-  const drawing = look
+  const drawing = look !== BATTERY
     ? { type: "img", props: { width: 560, height: 280, src: `data:image/svg+xml;base64,${Buffer.from(lookSvg(look, level, { ink: o.ink, fill, hot: o.fill ?? TIER_COLORS.critical, paper: o.card })).toString("base64")}` } }
     : null;
   const battery = drawing ?? h("div", { alignItems: "center" },

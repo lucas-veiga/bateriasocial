@@ -6,7 +6,7 @@ import { basename, dirname, extname, join } from "node:path";
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
-import { DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_METER, DEFAULT_THEME, LANGS, LEVELS, LOOKS, METER_INFO, METERS, THEMES, THEME_IDS, meterSlug, meterText, ogName, themeName, tier } from "../src/shared.js";
+import { BATTERY, DEFAULT_LANG, DEFAULT_LEVEL, DEFAULT_METER, DEFAULT_THEME, LANGS, LEVELS, LOOKS, METER_INFO, METERS, THEMES, THEME_IDS, meterSlug, meterText, ogName, themeName, tier } from "../src/shared.js";
 import { FONTS, fontFile, fontsCss } from "./fonts.js";
 import { appIcons, shortcutIcon } from "./icons.js";
 import { lookSvg } from "../src/assets/looks.js";
@@ -129,18 +129,18 @@ function appPage(lang, level, meter = DEFAULT_METER) {
     (m) => `<a href="${pagePath(lang, null, m)}" data-meter="${m}"${m === meter ? ' aria-current="page"' : ""}>${METER_INFO[m].emoji} ${esc(t.meterMenu[m])}</a>`,
   ).join("");
 
-  // The other meters have a drawing instead of the battery, and a choice of drawings.
+  // The battery is CSS and the rest are drawings; the social battery has both, one hidden.
   const looks = LOOKS[meter];
-  const drawing = looks.length
+  const drawn = looks[0] !== BATTERY;
+  const drawing = drawn
     ? `<div class="drawing" id="drawing" aria-hidden="true">${lookSvg(looks[0], shown, LOOK_COLORS)}</div>`
     : `<div class="battery"><div class="fill"></div><div class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="cap" aria-hidden="true"></div>`;
-  const lookButtons = looks.length
-    ? `<div class="looks" role="group" aria-label="${esc(t.looks.label)}">${looks.map((id, i) => `<button type="button" data-look="${id}" aria-pressed="${i === 0}">${esc(t.looks[id])}</button>`).join("")}</div>`
-    : "";
+            <div class="cap" aria-hidden="true"></div>
+            <div class="drawing" id="drawing" aria-hidden="true"></div>`;
+  const lookButtons = `<div class="looks" role="group" aria-label="${esc(t.looks.label)}">${looks.map((id, i) => `<button type="button" data-look="${id}" aria-pressed="${i === 0}">${esc(t.looks[id])}</button>`).join("")}</div>`;
 
   return `<!DOCTYPE html>
-<html lang="${lang}" data-theme="${DEFAULT_THEME}"${looks.length ? ` data-look="${looks[0]}"` : ""} data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
+<html lang="${lang}" data-theme="${DEFAULT_THEME}"${drawn ? ` data-look="${looks[0]}"` : ""} data-level="${shown}" data-tier="${tier(shown)}" style="--level:${shown}">
   <head>
     ${head({ lang, title, description, path, image: ogUrl(lang, DEFAULT_THEME, shown, meter), level, meter })}
     <link rel="stylesheet" href="${asset("fonts.css")}">
@@ -183,6 +183,7 @@ function appPage(lang, level, meter = DEFAULT_METER) {
         </div>
         <p class="readout" id="readout">${shown}%</p>
         <p class="phrase" id="phrase">${esc(t.levels[shown][0])}</p>
+        <button type="button" class="shuffle" id="shuffle-btn" aria-label="${esc(t.ui.shuffle)}" title="${esc(t.ui.shuffle)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8c1.1 1.6 2.3 2.6 4.3 2.6H21M3 17h3.5c2 0 3.2-1 4.3-2.6l2.4-4.8C14.3 8 15.5 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
       </section>
 
       <nav class="steps" aria-label="${esc(t.ui.meter)}">${steps}</nav>
@@ -374,7 +375,7 @@ if (process.env.SW_KILL === "1") {
 // Drawn in parallel by a few threads (scripts/og-worker.js).
 const jobs = [];
 if (!SKIP_OG) {
-  for (const lang of LANGS) for (const meter of METERS) for (const look of LOOKS[meter].length ? LOOKS[meter] : [undefined])
+  for (const lang of LANGS) for (const meter of METERS) for (const look of LOOKS[meter])
     for (const theme of THEME_IDS) for (const level of LEVELS)
       jobs.push({ lang, meter, look, theme, level, file: join(DIST, ogPath(lang, theme, level, meter, look)) });
   const threads = Math.min(4, availableParallelism());

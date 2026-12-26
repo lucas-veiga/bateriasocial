@@ -45,6 +45,7 @@
     ]
   },
   "ui": {
+    "shuffle": "Anderer Spruch",
     "theme": "Design",
     "language": "Sprache",
     "show": "Zeigen",
@@ -153,6 +154,8 @@
   },
   "looks": {
     "label": "Zeichnung",
+    "battery": "Batterie",
+    "cocoon": "Kokon",
     "fuse": "Lunte",
     "thermometer": "Thermometer",
     "cooker": "Schnellkochtopf",

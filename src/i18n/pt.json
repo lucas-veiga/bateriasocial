@@ -45,6 +45,7 @@
     ]
   },
   "ui": {
+    "shuffle": "Outra frase",
     "theme": "Tema",
     "language": "Idioma",
     "show": "Mostrar",
@@ -153,6 +154,8 @@
   },
   "looks": {
     "label": "Desenho",
+    "battery": "Bateria",
+    "cocoon": "Casulo",
     "fuse": "Pavio",
     "thermometer": "Termômetro",
     "cooker": "Panela de pressão",

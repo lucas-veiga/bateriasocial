@@ -18,7 +18,7 @@ const birthdayAge = (d) => (d.getMonth() === 11 && d.getDate() === 21 ? d.getFul
 const REPO = "https://github.com/lucas-veiga/bateriasocial";
 
 export function initEggs(ctx) {
-  const { app, root, $, store, toast, THEMES, LEVELS, SOS, getLevel, getTheme, setLevel, rerender, tierColor, lookIcon } = ctx;
+  const { app, root, $, store, toast, THEMES, LEVELS, SOS, getLevel, getTheme, setLevel, rerender, tierColor, lookIcon, isShuffled } = ctx;
   const E = app.eggs;
   const now = () => new Date();
   const showing = () => root.classList.contains("showing");
@@ -144,7 +144,8 @@ export function initEggs(ctx) {
     if (theme === "power" && level === 100) $("readout").textContent = E.over9000;
     const d = now();
     const phrase = (text) => { $("phrase").textContent = text; };
-    if (t < sudoUntil && theme === "terminal") phrase(E.sudo);
+    if (isShuffled()) { /* they asked for one of the level's own phrases */ }
+    else if (t < sudoUntil && theme === "terminal") phrase(E.sudo);
     else if (t < panicUntil && level === 0) phrase(E.panic);
     else if (theme === "farm" && level === 0) phrase(E.farm0);
     else if (theme === "newspaper" && level === 0) phrase(E.news0);
@@ -477,7 +478,7 @@ export function initEggs(ctx) {
     vibe([80, 30, 30]);
   }
   function confetti(colors) {
-    const r = meter.querySelector(".battery, .drawing").getBoundingClientRect();
+    const r = meter.querySelector(root.dataset.look ? ".drawing" : ".battery").getBoundingClientRect();
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) {
       for (let i = 0; i < 40; i++) {

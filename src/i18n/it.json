@@ -45,6 +45,7 @@
     ]
   },
   "ui": {
+    "shuffle": "Un'altra frase",
     "theme": "Tema",
     "language": "Lingua",
     "show": "Mostra",
@@ -153,6 +154,8 @@
   },
   "looks": {
     "label": "Disegno",
+    "battery": "Batteria",
+    "cocoon": "Bozzolo",
     "fuse": "Miccia",
     "thermometer": "Termometro",
     "cooker": "Pentola a pressione",

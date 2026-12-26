@@ -126,8 +126,9 @@ test("patience and charisma have drawings to choose from, remembered per meter",
   await open(page, "/pt/carisma/");
   await expect(page.locator('.looks button[aria-pressed="true"]')).toHaveText("Rostinho");
   await open(page, "/pt/");
-  await expect(page.locator(".looks")).toHaveCount(0);
+  await expect(page.locator('.looks button[aria-pressed="true"]')).toHaveText("Bateria");
   await expect(page.locator(".battery")).toBeVisible();
+  await expect(page.locator("#drawing")).toBeHidden();
 });
 
 test("tapping along the fuse sets the level where the finger is", async ({ page }) => {
@@ -201,6 +202,50 @@ test("a shared link pins the phrase and the drawing without changing the receive
     await open(page, `/pt/paciencia/25/?s=1&t=classic${q}`);
     await expect(page.locator("#phrase")).toHaveText(texts("pt").meters.patience.levels[25][0]);
   }
+});
+
+test("the social battery can be someone wrapping up in a blanket", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "/pt/100/");
+  await page.locator('.looks button[data-look="cocoon"]').click();
+  await expect(page.locator(".battery")).toBeHidden();
+  // Pulling the blanket up runs the battery down.
+  const box = await page.locator("#drawing").boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.86);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.4, { steps: 10 });
+  await page.mouse.up();
+  await expect(page.locator("#readout")).toHaveText("0%");
+  await page.locator("#share-btn").click();
+  await expect(page.locator("#toast")).toHaveText("Link copiado!");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/pt\/0\/\?s=1&t=classic&d=cocoon/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-look", "cocoon");
+  await page.locator('.looks button[data-look="battery"]').click();
+  await expect(page.locator(".battery")).toBeVisible();
+  await expect(page.locator("#drawing")).toBeHidden();
+});
+
+test("the shuffle button goes through every phrase of the level", async ({ page }) => {
+  for (const [path, options] of [["/pt/50/", texts("pt").levels[50]], ["/pt/paciencia/25/?s=1&p=2", texts("pt").meters.patience.levels[25]]]) {
+    await open(page, path);
+    const seen = [await page.locator("#phrase").textContent()];
+    for (let i = 0; i < 3; i++) {
+      await page.getByRole("button", { name: "Outra frase" }).click();
+      seen.push(await page.locator("#phrase").textContent());
+    }
+    expect([...seen].sort()).toEqual([...options].sort());
+    await page.locator("#shuffle-btn").click();
+    await expect(page.locator("#phrase")).not.toHaveText(seen.at(-1));
+  }
+  // It also replaces the phrase of a special occasion.
+  await page.evaluate(() => localStorage.setItem("theme", "newspaper"));
+  await open(page, "/pt/0/");
+  expect(texts("pt").levels[0]).not.toContain(await page.locator("#phrase").textContent());
+  await page.locator("#shuffle-btn").click();
+  expect(texts("pt").levels[0]).toContain(await page.locator("#phrase").textContent());
+  await page.locator("#show-btn").click();
+  await expect(page.locator("#shuffle-btn")).toBeHidden();
 });
 
 test("the footer invites translation fixes", async ({ page }) => {

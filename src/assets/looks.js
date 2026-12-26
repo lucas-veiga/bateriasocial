@@ -1,5 +1,6 @@
-// The drawings of the other meters: patience is a fuse, a thermometer or a pressure
-// cooker; charisma is a face or a theater mask. Used by the page (src/assets/app.js)
+// The drawings of the meters: the social battery can also be someone wrapping up in a
+// blanket; patience is a fuse, a thermometer or a pressure cooker; charisma is a face or
+// a theater mask. Used by the page (src/assets/app.js)
 // and by the share images (scripts/og.js), so both always match.
 //
 // Each drawing is a function of the level (any number from 0 to 100, so the page can
@@ -19,6 +20,62 @@ const burst = (cx, cy, r1, r2, points, attrs) => {
   });
   return `<polygon points="${pts.join(" ")}" ${attrs}/>`;
 };
+
+// ---------- social battery ----------
+// The blanket's outline, from the hem at `top` down: a round head end and a fuller bottom.
+const BLANKET_TOP = 14, BLANKET_BOTTOM = 232;
+function blanketHalf(y) {
+  const t = Math.min(1, Math.abs((2 * (y - BLANKET_TOP)) / (BLANKET_BOTTOM - BLANKET_TOP) - 1));
+  const round = y < (BLANKET_TOP + BLANKET_BOTTOM) / 2 ? 2.1 : 4;
+  return 112 * (1 - t ** round) ** (1 / round);
+}
+function blanket(top, attrs) {
+  const right = [], left = [];
+  for (let i = 0; i <= 24; i++) {
+    const y = mix(top, BLANKET_BOTTOM, (1 - Math.cos((Math.PI * i) / 24)) / 2), w = blanketHalf(y);
+    right.push(`${n(240 + w)} ${n(y)}`);
+    left.unshift(`${n(240 - w)} ${n(y)}`);
+  }
+  // The hem sags a little in the middle.
+  return `<path d="M${right.join("L")}L${left.join("L")}Q240 ${n(top + 20 * clamp((top - BLANKET_TOP) / 60))} ${right[0]}z" ${attrs}/>`;
+}
+// Out of the blanket at 100%, up to the chin at 50%, only the eyes at 5%, a cocoon at 0%.
+const HEM_ZERO = 96, HEM_FULL = 206;
+function cocoon(level, { ink, fill, paper }) {
+  const cloth = `fill="${fill}" stroke="${ink}" stroke-width="9" stroke-linejoin="round"`;
+  const folds = line("M146 154Q236 194 332 142M154 190Q246 222 330 170", paper, 7, 'opacity=".7"');
+  if (level < 15) {
+    const open = clamp(level / 5);
+    return blanket(BLANKET_TOP, cloth) + folds
+      + (level < 1
+        ? line("M204 72Q240 104 278 64M220 106Q246 116 268 96", paper, 7) + line("M374 84h24l-24 28h24M414 30h32l-32 36h32", ink, 8)
+        : `<ellipse cx="240" cy="92" rx="56" ry="${n(28 * open)}" fill="${ink}"/>`
+          + `<ellipse cx="218" cy="92" rx="10" ry="${n(12 * open)}" fill="${paper}"/><ellipse cx="262" cy="92" rx="10" ry="${n(12 * open)}" fill="${paper}"/>`);
+  }
+  const p = level / 100;
+  const hood = clamp((45 - level) / 20); // the blanket goes over the head
+  const cheer = clamp((level - 80) / 20); // arms up
+  const lids = clamp((60 - level) / 35); // sleepy eyes
+  const smile = mix(-4, 26, clamp((level - 40) / 60));
+  const eye = (x) => `<ellipse cx="${x}" cy="82" rx="8" ry="${n(mix(11, 4, lids))}" fill="${ink}"/>` + (lids > 0.2 ? line(`M${x - 13} ${n(mix(70, 77, lids))}h26`, ink, 6) : "");
+  const arm = (s) => line(`M${240 + s * 62} 168Q${240 + s * 112} 150 ${240 + s * 126} ${n(mix(150, 66, cheer))}`, ink, 34)
+    + line(`M${240 + s * 62} 168Q${240 + s * 112} 150 ${240 + s * 126} ${n(mix(150, 66, cheer))}`, paper, 17);
+  // With the arms down, both hands hold the hem, pulling the blanket up.
+  const hem = mix(HEM_ZERO, HEM_FULL, p);
+  const fist = (s) => `<g transform="translate(${240 + s * 62} ${n(hem + 6)})"><rect x="-20" y="-15" width="40" height="31" rx="14" fill="${paper}" stroke="${ink}" stroke-width="7"/>${line("M-6 2v10M6 2v10", ink, 5)}</g>`;
+  return (hood > 0 ? blanket(mix(HEM_FULL, BLANKET_TOP, hood), cloth) : "")
+    + (cheer > 0 ? arm(-1) + arm(1) : "")
+    + `<path d="M162 220V190q0-46 50-46h56q50 0 50 46v30z" fill="${paper}" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/>`
+    + `<circle cx="240" cy="86" r="56" fill="${paper}" stroke="${ink}" stroke-width="9"/>`
+    + (hood < 0.5 ? line("M240 30q-4-16 12-20M240 30q-14-10-24-6", ink, 7) : "")
+    + eye(219) + eye(261)
+    + (level > 90
+      ? `<path d="M214 100H266Q262 128 240 128T214 100z" fill="${ink}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`
+      : line(mouth(240, 108, 18, smile), ink, 7))
+    + (cheer > 0.5 ? line("M76 60L56 50M88 30L76 12M404 60l20-10M392 30l12-18", ink, 8) : "")
+    + blanket(hem, cloth) + (level < 45 ? folds : "")
+    + (cheer > 0 ? "" : fist(-1) + fist(1));
+}
 
 // ---------- patience ----------
 // The rope runs from the bomb (left) to the right: what is left of it is the level.
@@ -117,8 +174,10 @@ function mask(level, c) {
 
 // Dragging follows what moves in the drawing: along which axis, and where 0% and 100%
 // fall in the box (fractions of its width or height). In the cooker the pressure rises
-// as patience runs out, so 0% is at the top.
+// as patience runs out, and the blanket is pulled up, so 0% is at the top.
 export const LOOK_DRAG = {
+  battery: { axis: "x", zero: 0, full: 1 },
+  cocoon: { axis: "y", zero: HEM_ZERO / 240, full: HEM_FULL / 240 },
   fuse: { axis: "x", zero: FUSE_START / 480, full: FUSE_END / 480 },
   thermometer: { axis: "x", zero: 34 / 480, full: 346 / 480 },
   cooker: { axis: "y", zero: 110 / 240, full: 206 / 240 },
@@ -126,6 +185,6 @@ export const LOOK_DRAG = {
   mask: { axis: "x", zero: 0.2, full: 0.6 },
 };
 
-const DRAW = { fuse, thermometer, cooker, face, mask };
+const DRAW = { cocoon, fuse, thermometer, cooker, face, mask };
 export const lookSvg = (look, level, colors) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">${DRAW[look](level, colors)}</svg>`;
