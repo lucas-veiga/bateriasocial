@@ -80,7 +80,7 @@ function installSheet(t) {
   const first = ["safari26", "safari", "chrome", "other"].map((on) =>
     `<li data-on="${on}" hidden>${rich(s[on])}${on === "safari26" ? `<small>${rich(s.noDots)}</small>` : ""}</li>`).join("");
   return `<dialog class="sheet" id="install-sheet" aria-labelledby="sheet-title">
-      <div class="sheet-head"><img src="${asset("icons/apple-touch-icon-180.png")}" alt="" width="56" height="56" loading="lazy"><div><h2 id="sheet-title">${esc(s.title.replace("{name}", t.siteName))}</h2><p>${esc(s.why)}</p></div></div>
+      <div class="sheet-head"><img src="${asset("icons/apple-touch-icon-180.png")}" alt="" width="56" height="56" loading="lazy"><div><p class="sheet-title" id="sheet-title">${esc(s.title.replace("{name}", t.siteName))}</p><p>${esc(s.why)}</p></div></div>
       <ol>${first}<li>${rich(s.add)}<small>${rich(s.more)}</small></li><li>${rich(s.confirm)}</li></ol>
       <p class="sheet-in-app">${rich(s.inApp)}</p>
       <form method="dialog"><button class="sheet-ok">${esc(s.ok)}</button></form>
