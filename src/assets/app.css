@@ -169,15 +169,40 @@ html[data-look="cooker"] .meter, html[data-look="cocoon"] .meter { touch-action:
 
 .show-hint { display: none; }
 .topbar #theme-btn { margin-right: auto; }
-#install-btn[hidden], .ios-hint[hidden] { display: none; }
-.ios-hint {
-  position: fixed; left: .8rem; right: .8rem; bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 20;
-  display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem; border-radius: 14px;
-  background: #1d1d1f; color: #fff; font: 700 .92rem/1.35 "Nunito", system-ui, sans-serif; box-shadow: 0 8px 24px #0005;
+/* Add to the Home Screen: a quiet line, and on iPhone a sheet with the steps. */
+.install-link {
+  padding: .35em .9em; border: 0; border-radius: 999px; cursor: pointer; background: var(--btn-bg); color: var(--btn-ink);
+  font: 700 .9rem "Nunito", system-ui, sans-serif;
 }
-.ios-hint span { flex: 1; }
-.ios-hint .btn { background: #fff; color: #1d1d1f; border-color: #fff; box-shadow: none; }
-html.showing .ios-hint { display: none !important; }
+.install-link[hidden], html.showing .install-link { display: none; }
+.install-link span { text-decoration: underline; text-underline-offset: .2em; }
+.sheet {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: 480px; max-height: 92svh; margin: 0 auto; overflow: auto;
+  padding: 1.4rem 1.3rem max(1.2rem, env(safe-area-inset-bottom)); border: 0; border-radius: 24px 24px 0 0;
+  background: #fff; color: #1d1d1f; font: 600 1.05rem/1.4 "Nunito", system-ui, sans-serif; text-align: left; text-transform: none; letter-spacing: 0;
+}
+.sheet[open] { animation: sheet .28s cubic-bezier(.2,.8,.3,1); }
+@keyframes sheet { from { transform: translateY(100%); } }
+.sheet::backdrop { background: #0008; }
+.sheet-head { display: flex; align-items: center; gap: .9rem; }
+.sheet-head img { flex: none; border-radius: 13px; box-shadow: 0 1px 5px #0004; }
+.sheet h2 { margin: 0; font: 900 1.2rem/1.2 "Nunito", system-ui, sans-serif; color: inherit; }
+.sheet p { margin: .2rem 0 0; font-size: .95rem; }
+.sheet ol { list-style: none; counter-reset: step; margin: 1.2rem 0; padding: 0; display: grid; gap: .9rem; }
+.sheet li { counter-increment: step; position: relative; padding-left: 2.5rem; min-height: 1.8rem; }
+.sheet li[hidden] { display: none; }
+.sheet li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; display: grid; place-items: center;
+  border-radius: 50%; background: #1d1d1f; color: #fff; font-weight: 900; font-size: .95rem;
+}
+.sheet small { display: block; margin-top: .15rem; font-size: .88rem; color: #5a5a60; }
+.sheet .glyph {
+  width: 1.55em; height: 1.55em; padding: .2em; margin: 0 .1em; vertical-align: -.45em; border-radius: .4em; background: #eef0f4;
+  fill: none; stroke: #0a6cff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.sheet-ok { width: 100%; padding: .8em; cursor: pointer; background: #1d1d1f; color: #fff; border: 0; border-radius: 14px; font: 800 1.05rem "Nunito", system-ui, sans-serif; }
+.sheet-in-app, .sheet[data-browser="in-app"] ol { display: none; }
+.sheet[data-browser="in-app"] .sheet-in-app { display: block; margin: 1.2rem 0; font-size: 1.05rem; }
 #update-banner[hidden], #offline-pill[hidden] { display: none; }
 .update-banner {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 21;
@@ -196,9 +221,6 @@ html[data-theme="cherry"] .msg span, html[data-theme="pocket"] .msg span, html[d
   .meter-row { gap: .35rem; }
   .battery { aspect-ratio: 2.1; }
   .card { padding: 1.1rem .8rem 1.3rem; }
-  /* Phones: the install button is just its icon (the label stays for screen readers). */
-  #install-btn { padding: .55em .6em; }
-  #install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .chooser .lang-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; width: 100%; max-width: 360px; }
 .chooser .lang-list a { display: block; padding: .7em; border: 3px solid var(--border); border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 800; }

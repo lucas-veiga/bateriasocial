@@ -60,11 +60,25 @@
     "more": "Más",
     "meter": "Nivel de batería social",
     "install": "Instalar",
-    "iosHint": "Para instalar: toca el compartir del navegador (↑ en la barra de direcciones o en el menú ⋯), no el botón del sitio, y luego “Añadir a pantalla de inicio” (desplaza la lista o abre “Más”).",
     "close": "Cerrar",
     "updateAvailable": "Nueva versión disponible",
     "update": "Actualizar",
     "offline": "Estás sin conexión"
+  },
+  "installSheet": {
+    "open": "Tener en la pantalla de inicio",
+    "title": "{name} en tu pantalla de inicio",
+    "why": "Se abre a pantalla completa y funciona sin internet.",
+    "safari26": "Toca {dots} en la barra de Safari y luego **Compartir** {share}",
+    "noDots": "¿No hay {dots}? Toca directamente {share}.",
+    "safari": "Toca **Compartir** {share} en la barra de Safari",
+    "chrome": "Toca **Compartir** {share} en la barra de direcciones",
+    "other": "Abre el menú del navegador y toca **Compartir** {share}",
+    "add": "Elige **Añadir a pantalla de inicio** {plus}",
+    "more": "¿No aparece? Desplaza la lista o abre **Más**.",
+    "confirm": "Toca **Añadir**",
+    "inApp": "Abriste el sitio dentro de otra app, y desde aquí no se puede añadir. Abre esta página en **Safari** y toca otra vez “Tener en la pantalla de inicio”.",
+    "ok": "Entendido"
   },
   "about": {
     "h2": "¿Qué es la batería social?",

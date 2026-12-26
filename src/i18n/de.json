@@ -60,11 +60,25 @@
     "more": "Mehr",
     "meter": "Stand der sozialen Batterie",
     "install": "Installieren",
-    "iosHint": "Zum Installieren: Tippe auf Teilen im Browser (↑ in der Adressleiste oder im ⋯-Menü), nicht auf den Button der Seite, dann auf „Zum Home-Bildschirm“ (Liste scrollen oder „Mehr“ öffnen).",
     "close": "Schließen",
     "updateAvailable": "Neue Version verfügbar",
     "update": "Aktualisieren",
     "offline": "Du bist offline"
+  },
+  "installSheet": {
+    "open": "Auf den Home-Bildschirm",
+    "title": "{name} auf dem Home-Bildschirm",
+    "why": "Öffnet im Vollbild und funktioniert offline.",
+    "safari26": "Tippe in der Safari-Leiste auf {dots} und dann auf **Teilen** {share}",
+    "noDots": "Kein {dots}? Tippe direkt auf {share}.",
+    "safari": "Tippe in der Safari-Leiste auf **Teilen** {share}",
+    "chrome": "Tippe in der Adressleiste auf **Teilen** {share}",
+    "other": "Öffne das Browser-Menü und tippe auf **Teilen** {share}",
+    "add": "Wähle **Zum Home-Bildschirm** {plus}",
+    "more": "Nicht zu sehen? Scrolle in der Liste oder öffne **Mehr**.",
+    "confirm": "Tippe auf **Hinzufügen**",
+    "inApp": "Du hast die Seite in einer anderen App geöffnet, und dort geht das nicht. Öffne diese Seite in **Safari** und tippe noch einmal auf „Auf den Home-Bildschirm“.",
+    "ok": "Alles klar"
   },
   "about": {
     "h2": "Was ist eine soziale Batterie?",

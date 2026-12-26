@@ -246,19 +246,3 @@ test("101% does not exist", async ({ page }) => {
   await expect(page.locator(".readout")).toHaveText("101%");
   await expect(page.locator(".phrase").first()).toHaveText("101% não existe. Ninguém tem tanta energia assim.");
 });
-
-test("phones: install is just its icon; on iPhone it shows how to add to the Home Screen", async ({ browser }) => {
-  const ctx = await browser.newContext({
-    viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true,
-    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
-  });
-  const page = await ctx.newPage();
-  await page.goto(server.url + "/pt/");
-  const btn = page.locator("#install-btn");
-  await expect(btn).toBeVisible();
-  await expect(btn).toHaveAccessibleName(/Instalar/);
-  expect((await btn.boundingBox()).width).toBeLessThan(60);
-  await btn.click();
-  await expect(page.locator("#ios-hint")).toBeVisible();
-  await ctx.close();
-});

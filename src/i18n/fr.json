@@ -60,11 +60,25 @@
     "more": "Plus",
     "meter": "Niveau de batterie sociale",
     "install": "Installer",
-    "iosHint": "Pour installer : touchez le partage du navigateur (↑ dans la barre d’adresse ou le menu ⋯), pas le bouton du site, puis « Sur l’écran d’accueil » (faites défiler ou ouvrez « Plus »).",
     "close": "Fermer",
     "updateAvailable": "Nouvelle version disponible",
     "update": "Mettre à jour",
     "offline": "Vous êtes hors ligne"
+  },
+  "installSheet": {
+    "open": "Mettre sur l’écran d’accueil",
+    "title": "{name} sur l’écran d’accueil",
+    "why": "S’ouvre en plein écran et marche sans connexion.",
+    "safari26": "Touchez {dots} dans la barre de Safari, puis **Partager** {share}",
+    "noDots": "Pas de {dots} ? Touchez directement {share}.",
+    "safari": "Touchez **Partager** {share} dans la barre de Safari",
+    "chrome": "Touchez **Partager** {share} dans la barre d’adresse",
+    "other": "Ouvrez le menu du navigateur et touchez **Partager** {share}",
+    "add": "Choisissez **Sur l’écran d’accueil** {plus}",
+    "more": "Introuvable ? Faites défiler la liste ou ouvrez **Plus**.",
+    "confirm": "Touchez **Ajouter**",
+    "inApp": "Vous avez ouvert le site dans une autre app, qui ne permet pas de l’ajouter. Ouvrez cette page dans **Safari** et touchez à nouveau « Mettre sur l’écran d’accueil ».",
+    "ok": "Compris"
   },
   "about": {
     "h2": "Qu’est-ce que la batterie sociale ?",

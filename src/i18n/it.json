@@ -60,11 +60,25 @@
     "more": "Più",
     "meter": "Livello della batteria sociale",
     "install": "Installa",
-    "iosHint": "Per installare: tocca la condivisione del browser (↑ nella barra degli indirizzi o nel menu ⋯), non il pulsante del sito, poi “Aggiungi alla schermata Home” (scorri l’elenco o apri “Altro”).",
     "close": "Chiudi",
     "updateAvailable": "Nuova versione disponibile",
     "update": "Aggiorna",
     "offline": "Sei offline"
+  },
+  "installSheet": {
+    "open": "Metti nella schermata Home",
+    "title": "{name} nella schermata Home",
+    "why": "Si apre a schermo intero e funziona offline.",
+    "safari26": "Tocca {dots} nella barra di Safari e poi **Condividi** {share}",
+    "noDots": "Non c’è {dots}? Tocca direttamente {share}.",
+    "safari": "Tocca **Condividi** {share} nella barra di Safari",
+    "chrome": "Tocca **Condividi** {share} nella barra degli indirizzi",
+    "other": "Apri il menu del browser e tocca **Condividi** {share}",
+    "add": "Scegli **Aggiungi alla schermata Home** {plus}",
+    "more": "Non la vedi? Scorri l’elenco o apri **Altro**.",
+    "confirm": "Tocca **Aggiungi**",
+    "inApp": "Hai aperto il sito dentro un’altra app, e da qui non si può aggiungere. Apri questa pagina in **Safari** e tocca di nuovo “Metti nella schermata Home”.",
+    "ok": "Ho capito"
   },
   "about": {
     "h2": "Cos’è la batteria sociale?",
