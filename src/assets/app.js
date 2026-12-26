@@ -1,4 +1,4 @@
-import { DEFAULT_THEME, LEVELS, LOOKS, SOS, THEMES, THEME_IDS, TIER_COLORS, phraseIndex, tier } from "./shared.js";
+import { BATTERY, DEFAULT_THEME, LEVELS, LOOKS, SOS, THEMES, THEME_IDS, TIER_COLORS, phraseIndex, tier } from "./shared.js";
 import { LOOK_DRAG, lookSvg } from "./looks.js";
 import { initEggs, isIntrovertDay } from "./eggs.js";
 
@@ -30,25 +30,34 @@ const lookKey = `look:${app.meterId}`;
 let look = [params.get("d"), store.get(lookKey)].find((l) => looks.includes(l)) ?? looks[0];
 
 // Which of the level's phrases is showing: a shared link pins it (?p=), otherwise one
-// is drawn on every arrival at a level, never the same twice in a row.
-const lastPhrase = {};
+// is drawn on every arrival at a level and by the shuffle button. All of them show up
+// before any comes back, and never the same twice in a row.
+const seen = {}; // level → phrases shown, the current one last
 function drawPhrase() {
-  const options = app.levels[level].map((_, i) => i).filter((i) => i !== lastPhrase[level]);
-  return (lastPhrase[level] = options[Math.floor(Math.random() * options.length)]);
+  const all = app.levels[level].map((_, i) => i);
+  let past = seen[level] ?? [];
+  if (past.length >= all.length) past = past.slice(-1);
+  const options = all.filter((i) => !past.includes(i));
+  const next = options[Math.floor(Math.random() * options.length)];
+  seen[level] = [...past, next];
+  return next;
 }
-let phrase = isShared ? phraseIndex(app, level, params.get("p")) : drawPhrase();
+let phrase;
+if (isShared) seen[level] = [phrase = phraseIndex(app, level, params.get("p"))];
+else phrase = drawPhrase();
+let shuffled = false; // asked for another phrase: it wins over the ones for special occasions
 const phraseText = () => app.levels[level][phrase];
 let eggs = null;
 store.set("lang", lang);
 
-// ---------- the drawing (patience and charisma) ----------
+// ---------- the drawing (anything but the battery) ----------
 // It slides from the level on screen to the new one, unless motion is reduced.
 const LOOK_COLORS = { ink: "var(--ink)", fill: "var(--fill)", hot: "var(--c-critical)", paper: "var(--paper)" };
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let drawn = null; // { look, level } on screen
 let frame = 0;
 function draw() {
-  if (!look || (drawn?.look === look && drawn.target === level)) return;
+  if (look === BATTERY || (drawn?.look === look && drawn.target === level)) return;
   cancelAnimationFrame(frame);
   const from = drawn?.look === look && !calm.matches ? drawn.level : level;
   const start = performance.now();
@@ -87,10 +96,10 @@ function render() {
   for (const b of document.querySelectorAll(".theme-chip")) {
     b.setAttribute("aria-pressed", String(b.dataset.themeId === theme));
   }
-  if (look) {
-    root.dataset.look = look;
-    meter.setAttribute("aria-orientation", LOOK_DRAG[look].axis === "y" ? "vertical" : "horizontal");
-  }
+  // The battery is CSS, so only drawings are marked.
+  if (look === BATTERY) delete root.dataset.look;
+  else root.dataset.look = look;
+  meter.setAttribute("aria-orientation", LOOK_DRAG[look].axis === "y" ? "vertical" : "horizontal");
   for (const b of document.querySelectorAll(".looks button")) {
     b.setAttribute("aria-pressed", String(b.dataset.look === look));
   }
@@ -105,6 +114,8 @@ function setLevel(next, { user = true } = {}) {
   const from = level;
   level = next;
   phrase = drawPhrase();
+  shuffled = false;
+  $("phrase").removeAttribute("aria-live"); // the slider already reads it out
   if (user) {
     store.set(levelKey, level);
     if (isShared) hideShared();
@@ -131,7 +142,7 @@ if (isShared) {
   if (msg) { $("shared-msg").textContent = msg; $("shared-msg").hidden = false; }
   $("mine-link").addEventListener("click", () => {
     store.set("theme", theme);
-    if (look) store.set(lookKey, look);
+    store.set(lookKey, look);
   });
 }
 
@@ -146,9 +157,9 @@ $("meter").addEventListener("keydown", (e) => {
 });
 // Tap or drag on the battery or drawing: pick the level nearest to the pointer.
 const meter = $("meter");
-const meterBox = () => meter.querySelector(".battery, .drawing").getBoundingClientRect();
+const meterBox = () => meter.querySelector(look === BATTERY ? ".battery" : ".drawing").getBoundingClientRect();
 const pick = (e, r) => {
-  const { axis, zero, full } = look ? LOOK_DRAG[look] : { axis: "x", zero: 0, full: 1 };
+  const { axis, zero, full } = LOOK_DRAG[look];
   const at = axis === "y" ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
   const pct = Math.min(100, Math.max(0, ((at - zero) / (full - zero)) * 100));
   const near = LEVELS.reduce((a, b) => (Math.abs(b - pct) < Math.abs(a - pct) ? b : a));
@@ -212,8 +223,17 @@ function setTheme(id) {
   render();
   eggs?.onTheme(from, theme);
 }
+// ---------- another phrase ----------
+$("shuffle-btn").addEventListener("click", () => {
+  phrase = drawPhrase();
+  shuffled = true;
+  $("phrase").setAttribute("aria-live", "polite");
+  // Like the theme: a shared link pins the sender's phrase until you ask for another.
+  if (sharedVisible) { hideShared(); history.replaceState(null, "", `${base}${level}/`); }
+  render();
+});
 // ---------- drawings ----------
-document.querySelector(".looks")?.addEventListener("click", (e) => {
+document.querySelector(".looks").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   look = b.dataset.look;
@@ -288,7 +308,7 @@ function toast(text) {
 $("share-btn").addEventListener("click", async () => {
   const msg = $("msg").value.trim().slice(0, 80);
   const q = new URLSearchParams({ s: "1", t: theme });
-  if (look && look !== looks[0]) q.set("d", look);
+  if (look !== looks[0]) q.set("d", look);
   if (phrase) q.set("p", phrase);
   if (msg) q.set("m", msg);
   const url = `${location.origin}${base}${level}/?${q}`;
@@ -335,7 +355,8 @@ $("ios-hint-close").addEventListener("click", (e) => {
 eggs = initEggs({
   app, root, $, store, toast, THEMES, LEVELS, SOS,
   getLevel: () => level, getTheme: () => theme, setLevel, rerender: () => render(),
-  lookIcon: (l) => (look ? { key: look, svg: lookSvg(look, l, { ink: "#1d1d1f", fill: TIER_COLORS[tier(l)], hot: TIER_COLORS.critical, paper: "#fff" }) } : null),
+  isShuffled: () => shuffled,
+  lookIcon: (l) => (look !== BATTERY ? { key: look, svg: lookSvg(look, l, { ink: "#1d1d1f", fill: TIER_COLORS[tier(l)], hot: TIER_COLORS.critical, paper: "#fff" }) } : null),
   tierColor: (l) => TIER_COLORS[tier(l)],
 });
 render();

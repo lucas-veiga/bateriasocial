@@ -45,6 +45,7 @@
     ]
   },
   "ui": {
+    "shuffle": "Another phrase",
     "theme": "Theme",
     "language": "Language",
     "show": "Show",
@@ -153,6 +154,8 @@
   },
   "looks": {
     "label": "Drawing",
+    "battery": "Battery",
+    "cocoon": "Cocoon",
     "fuse": "Fuse",
     "thermometer": "Thermometer",
     "cooker": "Pressure cooker",

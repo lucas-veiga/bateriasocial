@@ -16,10 +16,11 @@ export const METER_INFO = {
   patience: { emoji: "⏳", cli: "patience" },
   charisma: { emoji: "✨", cli: "charisma" },
 };
-// How a meter is drawn (src/assets/looks.js), the first being the default. The social
-// battery is always a battery, styled by each theme in CSS.
-export const LOOKS = { social: [], patience: ["fuse", "thermometer", "cooker"], charisma: ["face", "mask"] };
-// File name of a share image: 25.png, patience-25.png, patience-cooker-25.png.
+// How a meter is drawn, the first being the default. The battery is styled by each theme
+// in CSS; every other one is a drawing in src/assets/looks.js.
+export const BATTERY = "battery";
+export const LOOKS = { social: [BATTERY, "cocoon"], patience: ["fuse", "thermometer", "cooker"], charisma: ["face", "mask"] };
+// File name of a share image: 25.png, cocoon-25.png, patience-25.png, patience-cooker-25.png.
 export const ogName = (level, meter = DEFAULT_METER, look = LOOKS[meter][0]) =>
   `${[...(meter === DEFAULT_METER ? [] : [meter]), ...(look === LOOKS[meter][0] ? [] : [look]), level].join("-")}.png`;
 export const meterSlug = (t, meter) => (meter === DEFAULT_METER ? null : t.meters[meter].slug);

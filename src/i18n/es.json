@@ -45,6 +45,7 @@
     ]
   },
   "ui": {
+    "shuffle": "Otra frase",
     "theme": "Tema",
     "language": "Idioma",
     "show": "Mostrar",
@@ -153,6 +154,8 @@
   },
   "looks": {
     "label": "Dibujo",
+    "battery": "Batería",
+    "cocoon": "Mantita",
     "fuse": "Mecha",
     "thermometer": "Termómetro",
     "cooker": "Olla a presión",

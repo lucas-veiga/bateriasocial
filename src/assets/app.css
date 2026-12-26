@@ -103,10 +103,11 @@ html[data-level="0"] .fill { width: 0; }
 .segments { position: absolute; inset: 6px; display: none; }
 .cap { width: 4.5%; height: 38%; background: var(--border); border-radius: 0 8px 8px 0; }
 
-/* The other meters are drawings (src/assets/looks.js), in the theme's colors. */
+/* Anything but the battery is a drawing (src/assets/looks.js), in the theme's colors. */
+html:not([data-look]) .drawing, html[data-look] .battery, html[data-look] .cap { display: none; }
 .drawing { position: relative; flex: 1; min-width: 0; }
 /* Dragged up and down: the page must not scroll instead. */
-html[data-look="cooker"] .meter { touch-action: none; cursor: ns-resize; }
+html[data-look="cooker"] .meter, html[data-look="cocoon"] .meter { touch-action: none; cursor: ns-resize; }
 .drawing svg { display: block; width: 100%; height: auto; overflow: visible; }
 .spark { transform-box: fill-box; transform-origin: center; animation: spark .5s steps(2) infinite; }
 .steam { animation: steam 1.6s ease-in-out infinite; }
@@ -122,6 +123,15 @@ html[data-look="cooker"] .meter { touch-action: none; cursor: ns-resize; }
 
 .readout { margin: 0; font-family: var(--readout-font); font-size: clamp(3rem, 15vw, 6rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .phrase { margin: 0; font-size: clamp(1.15rem, 4.2vw, 1.6rem); font-weight: 800; line-height: 1.3; max-width: 30ch; min-height: 2.6em; }
+
+/* Another phrase: the shuffle symbol of music players. */
+.shuffle {
+  flex: none; width: 2.5rem; height: 2.5rem; margin: -.4rem auto; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7;
+}
+.shuffle:hover, .shuffle:focus-visible { opacity: 1; }
+.shuffle:active { transform: scale(.88); }
+.shuffle svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 .meters { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
 .meters a {
@@ -195,7 +205,7 @@ html[data-theme="cherry"] .msg span, html[data-theme="pocket"] .msg span, html[d
 
 /* ---------- show mode: just the meter, as big as possible ---------- */
 html.showing .topbar, html.showing .theme-panel, html.showing .steps, html.showing .meters, html.showing .looks, html.showing .actions, html.showing .msg,
-html.showing .toast, html.showing .about, html.showing .shared-banner, html.showing .arrow { display: none !important; }
+html.showing .toast, html.showing .about, html.showing .shared-banner, html.showing .arrow, html.showing .shuffle { display: none !important; }
 html.showing body { justify-content: center; cursor: pointer; }
 html.showing .stage { max-width: none; min-height: 100svh; justify-content: center; padding: 1rem; }
 html.showing .card { max-width: min(96vw, 1100px); padding: 2rem 1.5rem; gap: 1.4rem; }
@@ -273,7 +283,7 @@ html[data-theme="desktop"] .card { padding: 0 0 1.4rem; border-radius: 9px 9px 4
 html[data-theme="desktop"] .card-head { justify-content: space-between; padding: .45rem .5rem .45rem .8rem; background: linear-gradient(180deg, #3d95ff 0%, #0a58ca 45%, #0842a8 100%); }
 html[data-theme="desktop"] .card-title { color: #fff; font-size: 1.05rem; font-weight: 700; text-shadow: 1px 1px #0a246a; }
 html[data-theme="desktop"] .card-title::before { content: "🔋 "; }
-html[data-theme="desktop"][data-look] .card-title::before { content: "⚙️ "; }
+html[data-theme="desktop"][data-look]:not([data-look="cocoon"]) .card-title::before { content: "⚙️ "; }
 html[data-theme="desktop"].showing .stage { min-height: calc(100svh - 40px); }
 html[data-theme="desktop"] .win-btns { display: flex; gap: 3px; }
 html[data-theme="desktop"] .win-btns i { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; font-style: normal; font-weight: 900; color: #fff; background: linear-gradient(#5aa0ff, #1660d8); border: 2px solid #fff; border-radius: 4px; font-size: .9rem; }
@@ -594,7 +604,7 @@ html[data-theme="cdrom"] .meter-row, html[data-theme="cdrom"] .readout, html[dat
 html[data-theme="cdrom"] .readout { font-size: clamp(1.8rem, 8vw, 3.2rem); }
 html[data-theme="cdrom"] .readout::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; border-radius: 50%; background: radial-gradient(circle, #c0c0c0 14%, #888 15% 18%, transparent 19%), conic-gradient(#ff7eb3, #ffe46b, #7effa0, #6bd5ff, #c08bff, #ff7eb3); animation: spin 1.4s linear infinite; }
 html[data-theme="cdrom"] .btn, html[data-theme="cdrom"] .step, html[data-theme="cdrom"] .arrow, html[data-theme="cdrom"] .msg input { border-radius: 0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000; }
-html[data-theme="cdrom"] .step[aria-current="true"] { background: #000080; color: #fff; }
+html[data-theme="cdrom"] .step[aria-current="true"], html[data-theme="cdrom"] .meters a[aria-current="page"], html[data-theme="cdrom"] .looks button[aria-pressed="true"], html[data-theme="cdrom"] .theme-chip[aria-pressed="true"], html[data-theme="cdrom"] .lang nav a:hover, html[data-theme="cdrom"] .lang nav a[aria-current] { background: #000080; color: #fff; }
 html[data-theme="cdrom"] .about, html[data-theme="cdrom"] .msg, html[data-theme="cdrom"] .toast { color: #fff; }
 
 /* ---------- pill box (stripe turns red when low, black when empty) ---------- */
@@ -737,7 +747,7 @@ html.egg-upside .stage { animation: flicker-slow 2s ease-in-out 1; }
 /* shake */
 html.egg-shake .card { animation: shake .15s linear 4; }
 /* airplane mode (Konami code) */
-html.egg-airplane .looks, html.egg-airplane .battery, html.egg-airplane .arrow, html.egg-airplane .steps, html.egg-airplane .meter-row { display: none; }
+html.egg-airplane .looks, html.egg-airplane .shuffle, html.egg-airplane .battery, html.egg-airplane .arrow, html.egg-airplane .steps, html.egg-airplane .meter-row { display: none; }
 html.egg-airplane .readout { font-size: clamp(4rem, 20vw, 8rem); cursor: pointer; }
 /* Windows XP balloon */
 .egg-balloon {
