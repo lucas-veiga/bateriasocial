@@ -66,6 +66,27 @@ const alternates = (level, meter) =>
 // Open Graph wants language_TERRITORY.
 const OG_LOCALE = { pt: "pt_BR", en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE", it: "it_IT" };
 
+// How to add the site to an iPhone's Home Screen, where no site can open the prompt
+// itself. The page shows the first step of the browser in use (data-on, see app.js).
+const GLYPHS = {
+  share: '<path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.5 12 3l3.5 3.5"/>',
+  plus: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+  dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.6"/>',
+};
+const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/( ?)\{(share|plus|dots)\}/g, (_, space, g) => `${space && "&nbsp;"}<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">${GLYPHS[g]}</svg>`);
+function installSheet(t) {
+  const s = t.installSheet;
+  const first = ["safari26", "safari", "chrome", "other"].map((on) =>
+    `<li data-on="${on}" hidden>${rich(s[on])}${on === "safari26" ? `<small>${rich(s.noDots)}</small>` : ""}</li>`).join("");
+  return `<dialog class="sheet" id="install-sheet" aria-labelledby="sheet-title">
+      <div class="sheet-head"><img src="${asset("icons/apple-touch-icon-180.png")}" alt="" width="56" height="56" loading="lazy"><div><p class="sheet-title" id="sheet-title">${esc(s.title.replace("{name}", t.siteName))}</p><p>${esc(s.why)}</p></div></div>
+      <ol>${first}<li>${rich(s.add)}<small>${rich(s.more)}</small></li><li>${rich(s.confirm)}</li></ol>
+      <p class="sheet-in-app">${rich(s.inApp)}</p>
+      <form method="dialog"><button class="sheet-ok">${esc(s.ok)}</button></form>
+    </dialog>`;
+}
+
 // The page's drawings take their colors from the theme.
 const LOOK_COLORS = { ink: "var(--ink)", fill: "var(--fill)", hot: "var(--c-critical)", paper: "var(--paper)" };
 
@@ -154,7 +175,6 @@ function appPage(lang, level, meter = DEFAULT_METER) {
     <header class="topbar">
       <button type="button" class="btn" id="theme-btn" aria-haspopup="true" aria-expanded="false">🎨 <span>${esc(t.ui.theme)}</span></button>
       <button type="button" class="btn icon" id="sound-btn" aria-pressed="false" aria-label="${esc(t.eggs.mute)}">🔊</button>
-      <button type="button" class="btn" id="install-btn" title="${esc(t.ui.install)}" hidden>⬇️ <span>${esc(t.ui.install)}</span></button>
       <span class="offline-pill" id="offline-pill" role="status" hidden>📴 ${esc(t.ui.offline)}</span>
       <details class="lang">
         <summary class="btn">🌐 <span>${esc(t.langName)}</span></summary>
@@ -193,6 +213,7 @@ function appPage(lang, level, meter = DEFAULT_METER) {
         <button type="button" class="btn big" id="show-btn">📱 ${esc(t.ui.show)}</button>
         <button type="button" class="btn big primary" id="share-btn">🔗 ${esc(t.ui.share)}</button>
       </div>
+      <button type="button" class="install-link" id="install-btn" hidden>📲 <span>${esc(t.ui.install)}</span></button>
       <label class="msg">
         <span>${esc(t.ui.message)}</span>
         <input id="msg" type="text" maxlength="80" placeholder="${esc(t.ui.messagePlaceholder)}" autocomplete="off">
@@ -214,8 +235,8 @@ function appPage(lang, level, meter = DEFAULT_METER) {
 
     <p class="show-hint" aria-hidden="true">${esc(t.ui.showHint)}</p>
     <div class="update-banner" id="update-banner" role="status" hidden><span>✨ ${esc(t.ui.updateAvailable)}</span><button type="button" class="btn small" id="update-btn">${esc(t.ui.update)}</button></div>
-    <div class="ios-hint" id="ios-hint" role="note" hidden><span>📲 ${esc(t.ui.iosHint)}</span><button type="button" class="btn small" id="ios-hint-close" aria-label="${esc(t.ui.close)}">×</button></div>
-    <script>window.__APP__=${jsonForScript({ lang, meterId: meter, base: pagePath(lang, null, meter), bases: Object.fromEntries(LANGS.map((l) => [l, pagePath(l, null, meter)])), level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: t.ui, eggs: t.eggs, site: SITE })}</script>
+    ${installSheet(t)}
+    <script>window.__APP__=${jsonForScript({ lang, meterId: meter, base: pagePath(lang, null, meter), bases: Object.fromEntries(LANGS.map((l) => [l, pagePath(l, null, meter)])), level: shown, levels: t.levels, siteName: t.siteName, fileName: t.fileName, h1: t.h1, ui: { ...t.ui, installPhone: t.installSheet.open }, eggs: t.eggs, site: SITE })}</script>
   </body>
 </html>
 `;

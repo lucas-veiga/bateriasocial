@@ -322,35 +322,44 @@ $("share-btn").addEventListener("click", async () => {
 });
 
 // ---------- install as an app ----------
+// A quiet line under the buttons: it opens the browser's own prompt where there is one,
+// and on iPhone and iPad, where there isn't, a sheet with the steps.
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const installBtn = $("install-btn");
+const sheet = $("install-sheet");
+const ua = navigator.userAgent;
+const isIpad = /iPad/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isIos = isIpad || /iPhone|iPod/.test(ua);
+// Where the Share button is: since Safari 26 it is usually inside the ⋯ menu (not on iPad).
+// Browsers inside other apps (Instagram, Facebook…) don't say "Safari/" and can't add it.
+function iosBrowser() {
+  if (/CriOS/.test(ua)) return "chrome";
+  if (/FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|GSA\//.test(ua)) return "other";
+  if (!/Safari\//.test(ua) || /Instagram|FBAN|FBAV|Line\//.test(ua)) return "in-app";
+  return !isIpad && Number(ua.match(/Version\/(\d+)/)?.[1]) >= 26 ? "safari26" : "safari";
+}
+if (isIos || matchMedia("(pointer: coarse)").matches) installBtn.querySelector("span").textContent = ui.installPhone;
 let installPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   installPrompt = e;
-  $("install-btn").hidden = false;
+  installBtn.hidden = false;
 });
-$("install-btn").addEventListener("click", async (e) => {
-  // iPhone/iPad: no prompt to show, so explain how to add it to the Home Screen.
-  if (!installPrompt) { e.stopPropagation(); $("ios-hint").hidden = false; return; }
+if (isIos && !standalone) {
+  installBtn.hidden = false;
+  sheet.dataset.browser = iosBrowser();
+  for (const li of sheet.querySelectorAll("[data-on]")) li.hidden = li.dataset.on !== sheet.dataset.browser;
+}
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) { sheet.showModal(); return; }
   installPrompt.prompt();
   await installPrompt.userChoice.catch(() => {});
   installPrompt = null;
-  $("install-btn").hidden = true;
+  installBtn.hidden = true;
 });
-window.addEventListener("appinstalled", () => { $("install-btn").hidden = true; });
-
-// iPhone/iPad Safari has no install prompt: from the second visit on, show how
-// to add it to the Home Screen, until dismissed.
-const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const visits = Number(store.get("visits") ?? 0) + 1;
-store.set("visits", visits);
-if (isIos && !standalone && visits >= 2 && !store.get("iosHintClosed")) $("ios-hint").hidden = false;
-if (isIos && !standalone) $("install-btn").hidden = false;
-$("ios-hint-close").addEventListener("click", (e) => {
-  e.stopPropagation();
-  $("ios-hint").hidden = true;
-  store.set("iosHintClosed", "1");
-});
+// A tap outside the sheet lands on the dialog's own backdrop.
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+window.addEventListener("appinstalled", () => { installBtn.hidden = true; });
 
 eggs = initEggs({
   app, root, $, store, toast, THEMES, LEVELS, SOS,

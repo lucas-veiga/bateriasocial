@@ -247,18 +247,48 @@ test("101% does not exist", async ({ page }) => {
   await expect(page.locator(".phrase").first()).toHaveText("101% não existe. Ninguém tem tanta energia assim.");
 });
 
-test("phones: install is just its icon; on iPhone it shows how to add to the Home Screen", async ({ browser }) => {
-  const ctx = await browser.newContext({
-    viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true,
-    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+test("iPhone: the install line opens a sheet with the steps of the browser in use", async ({ browser }) => {
+  const kit = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+  const cases = [
+    ["safari26", `${kit} Version/26.1 Mobile/15E148 Safari/604.1`, /na barra do Safari e depois em Compartilhar/],
+    ["safari", `${kit} Version/18.6 Mobile/15E148 Safari/604.1`, /^Toque em Compartilhar\s+na barra do Safari/],
+    ["chrome", `${kit} CriOS/141.0.0.0 Mobile/15E148 Safari/604.1`, /barra de endereço/],
+    ["other", `${kit} FxiOS/143.0 Mobile/15E148 Safari/605.1.15`, /menu do navegador/],
+    ["in-app", `${kit} Mobile/15E148 Instagram 400.0.0.0`, null],
+  ];
+  await Promise.all(cases.map(async ([id, userAgent, first]) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, userAgent, serviceWorkers: "block" });
+    const page = await ctx.newPage();
+    const sheet = page.locator("#install-sheet");
+    // It never opens on its own, however many visits.
+    for (let i = 0; i < 3; i++) await page.goto(server.url + "/pt/");
+    await expect(sheet).toBeHidden();
+    await page.getByRole("button", { name: "Ter na tela de início" }).click();
+    await expect(sheet).toHaveAttribute("data-browser", id);
+    if (first) {
+      await expect(sheet.locator("li:visible")).toHaveCount(3);
+      await expect(sheet.locator("li:visible").first()).toHaveText(first);
+    } else {
+      await expect(sheet.locator("li:visible")).toHaveCount(0);
+      await expect(sheet).toContainText("Abra esta página no Safari");
+    }
+    if (id === "chrome") await page.mouse.click(195, 10); // outside the sheet
+    else await sheet.getByRole("button", { name: "Entendi" }).click();
+    await expect(sheet).toBeHidden();
+    await ctx.close();
+  }));
+});
+
+test("where the browser has its own install prompt, the line opens it", async ({ page }) => {
+  await page.goto(server.url + "/en/");
+  await page.evaluate(() => {
+    const e = new Event("beforeinstallprompt", { cancelable: true });
+    e.prompt = () => { window.prompted = true; };
+    e.userChoice = Promise.resolve({ outcome: "accepted" });
+    window.dispatchEvent(e);
   });
-  const page = await ctx.newPage();
-  await page.goto(server.url + "/pt/");
-  const btn = page.locator("#install-btn");
-  await expect(btn).toBeVisible();
-  await expect(btn).toHaveAccessibleName(/Instalar/);
-  expect((await btn.boundingBox()).width).toBeLessThan(60);
-  await btn.click();
-  await expect(page.locator("#ios-hint")).toBeVisible();
-  await ctx.close();
+  await page.getByRole("button", { name: "Install" }).click();
+  expect(await page.evaluate(() => window.prompted)).toBe(true);
+  await expect(page.locator("#install-sheet")).toBeHidden();
+  await expect(page.locator("#install-btn")).toBeHidden();
 });

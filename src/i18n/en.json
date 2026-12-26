@@ -60,11 +60,25 @@
     "more": "More",
     "meter": "Social battery level",
     "install": "Install",
-    "iosHint": "To install: tap the browser’s share icon (↑ in the address bar or the ⋯ menu), not the site’s button, then “Add to Home Screen” (scroll the list or open “More”).",
     "close": "Close",
     "updateAvailable": "New version available",
     "update": "Update",
     "offline": "You're offline"
+  },
+  "installSheet": {
+    "open": "Add to home screen",
+    "title": "{name} on your home screen",
+    "why": "Opens full screen and works offline.",
+    "safari26": "Tap {dots} in Safari’s bar, then **Share** {share}",
+    "noDots": "No {dots}? Tap {share} directly.",
+    "safari": "Tap **Share** {share} in Safari’s bar",
+    "chrome": "Tap **Share** {share} in the address bar",
+    "other": "Open the browser’s menu and tap **Share** {share}",
+    "add": "Choose **Add to Home Screen** {plus}",
+    "more": "Can’t see it? Scroll the list or open **More**.",
+    "confirm": "Tap **Add**",
+    "inApp": "You opened the site inside another app, which can’t add it. Open this page in **Safari** and tap “Add to home screen” again.",
+    "ok": "Got it"
   },
   "about": {
     "h2": "What is a social battery?",
